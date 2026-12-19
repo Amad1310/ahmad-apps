@@ -1,0 +1,15 @@
+{
+  "id": "./english.html",
+  "name": "American English",
+  "short_name": "English",
+  "start_url": "./english.html",
+  "scope": "./english",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1F3A93",
+  "lang": "ar",
+  "icons": [
+    {"src": "icon-english.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-english.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
