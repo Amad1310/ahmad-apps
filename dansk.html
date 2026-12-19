@@ -2546,6 +2546,105 @@ const APFREQ={"sulten|efter":3,"gift|med":5,"fornærmet|på":2,"skuffet|over":5,
 
 </script>
 <script>
+// More adjective + preposition combinations (Dec 2026).
+const ADJPREP3 = `
+😒|sur|surt|sure|متجهّم / منزعج|over|منزعج من (أمر)|Han er *sur over*, at han ikke måtte komme med.|هو منزعج لأنه لم يُسمح له بالمجيء.
+🤒|syg|sygt|syge|مريض|af|مريض من (بسبب)|Hun var *syg af* bekymring.|كانت مريضة من القلق.
+😢|trist|trist|triste|حزين|over|حزين على|Vi er alle *triste over* nyheden.|كلنا حزينون بسبب الخبر.
+💔|såret|såret|sårede|مجروح المشاعر|over|مجروح بسبب|Hun var *såret over* hans ord.|كانت مجروحة بسبب كلماته.
+😊|lykkelig|lykkeligt|lykkelige|سعيد جداً|for|سعيد بـ / من أجل|Jeg er så *lykkelig for* min familie.|أنا سعيد جداً بعائلتي.
+😡|rød|rødt|røde|أحمر|af|أحمر من (الغضب أو الخجل)|Han blev *rød af* vrede.|احمرّ من الغضب.
+😨|bleg|blegt|blege|شاحب|af|شاحب من|Hun var *bleg af* skræk.|كانت شاحبة من الرعب.
+💦|våd|vådt|våde|مبلّل|af|مبلّل بـ|Han var *våd af* sved efter løbet.|كان مبلّلاً بالعرق بعد الجري.
+🏜️|tør|tørt|tørre|جاف|i|جاف في|Jeg er helt *tør i* halsen.|حلقي جاف تماماً.
+🙂|flink|flinkt|flinke|لطيف|over for|لطيف مع|Hun er altid *flink over for* de nye elever.|هي دائماً لطيفة مع التلاميذ الجدد.
+🍬|sød|sødt|søde|لطيف / حلو|over for|لطيف مع|Vær *sød over for* din lillesøster.|كن لطيفاً مع أختك الصغيرة.
+🤝|venlig|venligt|venlige|ودود|over for|ودود مع|Personalet var meget *venligt over for* os.|كان الموظفون ودودين جداً معنا.
+😠|uvenlig|uvenligt|uvenlige|غير ودود|mod|غير ودود مع|Naboen var *uvenlig mod* børnene.|كان الجار غير ودود مع الأطفال.
+📏|streng|strengt|strenge|صارم|mod|صارم مع|Læreren var *streng mod* eleverne.|كانت المعلّمة صارمة مع التلاميذ.
+🪨|hård|hårdt|hårde|قاسٍ|ved|قاسٍ على|Du skal ikke være så *hård ved* dig selv.|لا تكن قاسياً على نفسك هكذا.
+❤️|god|godt|gode|طيّب|mod|طيّب مع|Han er *god mod* dyr.|هو طيّب مع الحيوانات.
+👶|god|godt|gode|ماهر|med|ماهر في التعامل مع|Hun er rigtig *god med* børn.|هي ماهرة حقاً في التعامل مع الأطفال.
+😈|ond|ondt|onde|شرير / قاسٍ|mod|قاسٍ مع|Hvorfor er du så *ond mod* mig?|لماذا أنت قاسٍ معي هكذا؟
+😤|ond|ondt|onde|غاضب (عامي)|på|غاضب من|Er du *ond på* mig?|هل أنت غاضب منّي؟
+🗣️|ærlig|ærligt|ærlige|صادق|om|صريح بشأن|Han var *ærlig om* sine fejl.|كان صريحاً بشأن أخطائه.
+📖|åben|åbent|åbne|منفتح|om|منفتح في الحديث عن|Hun er meget *åben om* sin fortid.|هي منفتحة جداً في الحديث عن ماضيها.
+🔍|nysgerrig|nysgerrigt|nysgerrige|فضولي|på|فضولي لمعرفة|Jeg er *nysgerrig på*, hvad der sker.|أنا فضولي لأعرف ما يحدث.
+😓|svær|svært|svære|صعب|for|صعب على|Det er *svært for* mig at sige undskyld.|من الصعب عليّ أن أعتذر.
+🪶|let|let|lette|سهل|for|سهل على|Det var *let for* ham at lære svømning.|كان من السهل عليه أن يتعلّم السباحة.
+✅|nem|nemt|nemme|سهل|for|سهل على|Opgaven var *nem for* hende.|كانت المهمة سهلة عليها.
+🚫|umulig|umuligt|umulige|مستحيل|for|مستحيل على|Det er *umuligt for* mig at komme i dag.|من المستحيل عليّ أن آتي اليوم.
+🔓|mulig|muligt|mulige|ممكن|for|ممكن لـ|Er det *muligt for* dig at hjælpe?|هل من الممكن لك أن تساعد؟
+🥗|sund|sundt|sunde|صحّي|for|مفيد لصحّة|Grøntsager er *sunde for* kroppen.|الخضار مفيدة لصحّة الجسم.
+🍟|usund|usundt|usunde|غير صحّي|for|مضرّ بصحّة|Slik er *usundt for* tænderne.|الحلوى مضرّة بالأسنان.
+👎|dårlig|dårligt|dårlige|سيّئ|for|سيّئ لـ / مضرّ بـ|Rygning er *dårligt for* helbredet.|التدخين مضرّ بالصحّة.
+📦|klar|klart|klare|جاهز|med|جاهز بـ (أنهى تحضير)|Er du *klar med* din opgave?|هل أنهيت مهمّتك؟
+😳|skamfuld|skamfuldt|skamfulde|خجلان|over|خجلان من|Han var *skamfuld over* sin opførsel.|كان خجلان من تصرّفه.
+😲|forbavset|forbavset|forbavsede|مندهش|over|مندهش من|Alle var *forbavsede over* resultatet.|اندهش الجميع من النتيجة.
+🤔|forundret|forundret|forundrede|متعجّب|over|متعجّب من|Hun var *forundret over*, hvor stort huset var.|تعجّبت من كِبر البيت.
+👏|imponeret|imponeret|imponerede|معجب|over|معجب بـ|Jeg er *imponeret over* dit arbejde.|أنا معجب بعملك.
+📱|opslugt|opslugt|opslugte|منغمس|af|منغمس في|Han var helt *opslugt af* sit spil.|كان منغمساً تماماً في لعبته.
+🎒|forberedt|forberedt|forberedte|مستعدّ|på|مستعدّ لـ|Vi er godt *forberedte på* eksamen.|نحن مستعدّون جيداً للامتحان.
+👍|indstillet|indstillet|indstillede|مستعدّ / عازم|på|مستعدّ لـ / عازم على|Jeg er *indstillet på* at arbejde hårdt.|أنا مستعدّ للعمل بجدّ.
+🎯|opsat|opsat|opsatte|عازم / متحمّس|på|عازم على|Hun er *opsat på* at vinde.|هي عازمة على الفوز.
+🔥|ivrig|ivrigt|ivrige|متلهّف|efter|متلهّف لـ|Børnene var *ivrige efter* at åbne gaverne.|كان الأطفال متلهّفين لفتح الهدايا.
+💰|grådig|grådigt|grådige|طمّاع|efter|طمّاع في|Han er *grådig efter* penge.|هو طمّاع في المال.
+🤝|enig|enigt|enige|متّفق|om|متّفق على|Vi er *enige om* planen.|نحن متّفقون على الخطة.
+🙅|uenig|uenigt|uenige|مختلف في الرأي|om|مختلف حول|De er *uenige om*, hvem der skal betale.|هم مختلفون حول من يجب أن يدفع.
+🛡️|sårbar|sårbart|sårbare|ضعيف / سهل التأثّر|over for|ضعيف أمام|Små børn er *sårbare over for* sygdomme.|الأطفال الصغار ضعفاء أمام الأمراض.
+⚠️|påpasselig|påpasseligt|påpasselige|حذِر|med|حذِر مع|Vær *påpasselig med* kniven.|كن حذراً مع السكّين.
+🧂|sparsom|sparsomt|sparsomme|مقتصد|med|مقتصد في|Vær *sparsom med* saltet.|كن مقتصداً في الملح.
+🎁|generøs|generøst|generøse|كريم|med|كريم بـ|Han er *generøs med* sin tid.|هو كريم بوقته.
+⏳|utålmodig|utålmodigt|utålmodige|نافد الصبر|med|نافد الصبر مع|Vær ikke så *utålmodig med* ham.|لا تكن نافد الصبر معه هكذا.
+⌛|utålmodig|utålmodigt|utålmodige|نافد الصبر|efter|متلهّف بلا صبر لـ|Han er *utålmodig efter* at komme ud.|هو متلهّف بلا صبر للخروج.
+🎩|høflig|høfligt|høflige|مهذّب|mod|مهذّب مع|Vær altid *høflig mod* ældre mennesker.|كن دائماً مهذّباً مع كبار السن.
+💖|elsket|elsket|elskede|محبوب|af|محبوب من|Hun er *elsket af* alle.|هي محبوبة من الجميع.
+👿|hadet|hadet|hadede|مكروه|af|مكروه من|Skurken var *hadet af* hele byen.|كان الشرير مكروهاً من المدينة كلها.
+🏅|respekteret|respekteret|respekterede|محترم|af|محترم من|Læreren er *respekteret af* eleverne.|المعلّم محترم من التلاميذ.
+🌳|omgivet|omgivet|omgivne|محاط|af|محاط بـ|Huset er *omgivet af* skov.|البيت محاط بالغابة.
+🎂|dækket|dækket|dækkede|مغطّى|med|مغطّى بـ|Kagen var *dækket med* chokolade.|كانت الكعكة مغطّاة بالشوكولاتة.
+🥔|lavet|lavet|lavede|مصنوع|på|مصنوع من (طعام)|Suppen er *lavet på* kartofler.|الحساء مصنوع من البطاطا.
+🧬|beslægtet|beslægtet|beslægtede|قريب / ذو صلة|med|ذو صلة بـ|Dansk er *beslægtet med* norsk.|الدنماركية ذات صلة بالنرويجية.
+💔|skilt|skilt|skilte|مطلّق / منفصل|fra|مطلّق من|Hun er *skilt fra* sin mand.|هي مطلّقة من زوجها.
+📉|svag|svagt|svage|ضعيف|i|ضعيف في|Jeg er lidt *svag i* matematik.|أنا ضعيف قليلاً في الرياضيات.
+💪|stærk|stærkt|stærke|قويّ|i|قويّ في|Hun er *stærk i* engelsk.|هي قويّة في الإنجليزية.
+🧑‍🔧|erfaren|erfarent|erfarne|ذو خبرة|med|ذو خبرة في|Han er *erfaren med* biler.|لديه خبرة في السيارات.
+🐣|uerfaren|uerfarent|uerfarne|قليل الخبرة|med|قليل الخبرة في|Jeg er *uerfaren med* computere.|خبرتي قليلة في الحواسيب.
+🤪|tosset|tosset|tossede|مجنون (بشيء)|med|مولع بـ|Hun er helt *tosset med* heste.|هي مولعة تماماً بالخيول.
+🤩|skør|skørt|skøre|مجنون|efter|مولع بـ / مجنون بـ|Han er *skør efter* fodbold.|هو مجنون بكرة القدم.
+😬|nervøs|nervøst|nervøse|متوتّر|over|متوتّر بشأن|Hun var *nervøs over* talen.|كانت متوتّرة بشأن الخطاب.
+🤬|rasende|rasende|rasende|غاضب جداً|over|غاضب جداً من|Far var *rasende over* den knuste rude.|كان الأب غاضباً جداً من الزجاج المكسور.
+🔒|lukket|lukket|lukkede|منغلق|over for|منغلق تجاه|Han er meget *lukket over for* nye idéer.|هو منغلق جداً تجاه الأفكار الجديدة.
+🐕|tro|tro|tro|وفيّ|mod|وفيّ لـ|Hunden var *tro mod* sin ejer.|كان الكلب وفيّاً لصاحبه.
+🤞|trofast|trofast|trofaste|مخلص|mod|مخلص لـ|Han er *trofast mod* sine venner.|هو مخلص لأصدقائه.
+💔|utro|utro|utro|خائن (في العلاقة)|mod|خائن لـ|Hun var aldrig *utro mod* ham.|لم تكن خائنة له أبداً.
+😖|grusom|grusomt|grusomme|قاسٍ جداً|mod|قاسٍ جداً مع|Det er *grusomt mod* dyrene.|هذا قاسٍ جداً مع الحيوانات.
+🕊️|blid|blidt|blide|رقيق|mod|رقيق مع|Hun er så *blid mod* sin baby.|هي رقيقة جداً مع رضيعها.
+🤗|kærlig|kærligt|kærlige|محبّ / حنون|mod|حنون مع|Bedstemor er altid *kærlig mod* os.|الجدّة دائماً حنونة معنا.
+😊|rar|rart|rare|لطيف|ved|لطيف مع|Han var meget *rar ved* mig.|كان لطيفاً جداً معي.
+💻|klog|klogt|kloge|ذكي / ملمّ|på|ملمّ بـ / خبير في|Min bror er *klog på* computere.|أخي خبير في الحواسيب.
+👎|elendig|elendigt|elendige|سيّئ جداً|til|سيّئ جداً في|Jeg er *elendig til* at synge.|أنا سيّئ جداً في الغناء.
+🌟|fantastisk|fantastisk|fantastiske|رائع|til|رائع في|Hun er *fantastisk til* at tegne.|هي رائعة في الرسم.
+💯|perfekt|perfekt|perfekte|مثالي|til|مثالي لـ|Vejret er *perfekt til* en tur.|الطقس مثالي لنزهة.
+✨|ideel|ideelt|ideelle|مثالي|til|مثالي لـ|Huset er *ideelt til* en stor familie.|البيت مثالي لعائلة كبيرة.
+🔧|nyttig|nyttigt|nyttige|مفيد|til|مفيد لـ|Den kniv er *nyttig til* mange ting.|هذا السكّين مفيد لأشياء كثيرة.
+🛠️|brugbar|brugbart|brugbare|قابل للاستعمال|til|يصلح لـ|Den gamle kasse er stadig *brugbar til* noget.|الصندوق القديم لا يزال يصلح لشيء.
+👕|passende|passende|passende|مناسب|for|مناسب لـ|Filmen er ikke *passende for* børn.|الفيلم غير مناسب للأطفال.
+🍽️|mæt|mæt|mætte|شبعان|af|شبعان من|Jeg er helt *mæt af* al den mad.|أنا شبعان تماماً من كل هذا الطعام.
+😩|led|ledt|lede|سئمان|og ked af|سئم تماماً من (led og ked af)|Jeg er *led og ked af* regnvejret.|سئمت تماماً من الطقس الماطر.
+😨|angst|angst|angste|خائف|for|خائف من|Han er *angst for* at flyve.|هو خائف من الطيران.
+🙏|taknemmelig|taknemmeligt|taknemmelige|ممتنّ|over|ممتنّ لـ (أمر)|Jeg er *taknemmelig over*, at du kom.|أنا ممتنّ لأنك جئت.
+👏|imponeret|imponeret|imponerede|معجب|af|معجب بـ|Vi var *imponerede af* hendes mod.|كنّا معجبين بشجاعتها.
+🏠|fri|frit|frie|حرّ / في إجازة|fra|معفى من / في إجازة من|Jeg har *fri fra* arbejde i morgen.|لديّ إجازة من العمل غداً.
+🏫|fraværende|fraværende|fraværende|غائب|fra|غائب عن|Han var *fraværende fra* skolen i tre dage.|كان غائباً عن المدرسة ثلاثة أيام.
+🍀|heldig|heldigt|heldige|محظوظ|i|محظوظ في|Han er altid *heldig i* spil.|هو دائماً محظوظ في الألعاب.
+😔|uheldig|uheldigt|uheldige|سيّئ الحظ|i|سيّئ الحظ في|Hun var *uheldig i* kærlighed.|كانت سيّئة الحظ في الحبّ.
+`;
+
+const APFREQ3 = {"sur|over": 4, "syg|af": 3, "trist|over": 4, "såret|over": 3, "lykkelig|for": 3, "rød|af": 3, "bleg|af": 2, "våd|af": 3, "tør|i": 3, "flink|over for": 3, "sød|over for": 3, "venlig|over for": 4, "uvenlig|mod": 3, "streng|mod": 3, "hård|ved": 4, "god|mod": 4, "god|med": 4, "ond|mod": 3, "ond|på": 3, "ærlig|om": 3, "åben|om": 3, "nysgerrig|på": 4, "svær|for": 5, "let|for": 4, "nem|for": 4, "umulig|for": 4, "mulig|for": 4, "sund|for": 4, "usund|for": 3, "dårlig|for": 4, "klar|med": 4, "skamfuld|over": 2, "forbavset|over": 3, "forundret|over": 2, "imponeret|over": 4, "opslugt|af": 3, "forberedt|på": 4, "indstillet|på": 3, "opsat|på": 3, "ivrig|efter": 3, "grådig|efter": 2, "enig|om": 5, "uenig|om": 4, "sårbar|over for": 3, "påpasselig|med": 2, "sparsom|med": 2, "generøs|med": 3, "utålmodig|med": 3, "utålmodig|efter": 2, "høflig|mod": 3, "elsket|af": 3, "hadet|af": 2, "respekteret|af": 3, "omgivet|af": 4, "dækket|med": 3, "lavet|på": 3, "beslægtet|med": 3, "skilt|fra": 3, "svag|i": 3, "stærk|i": 3, "erfaren|med": 3, "uerfaren|med": 2, "tosset|med": 3, "skør|efter": 3, "nervøs|over": 3, "rasende|over": 3, "lukket|over for": 2, "tro|mod": 3, "trofast|mod": 2, "utro|mod": 3, "grusom|mod": 2, "blid|mod": 2, "kærlig|mod": 2, "rar|ved": 3, "klog|på": 3, "elendig|til": 3, "fantastisk|til": 3, "perfekt|til": 4, "ideel|til": 3, "nyttig|til": 3, "brugbar|til": 2, "passende|for": 3, "mæt|af": 2, "led|og ked af": 3, "angst|for": 3, "taknemmelig|over": 3, "imponeret|af": 3, "fri|fra": 4, "fraværende|fra": 2, "heldig|i": 3, "uheldig|i": 3};
+
+</script>
+<script>
 // Basic (most common) verbs and adjectives, shown first in their own category.
 const BASIS_V = `være have blive gøre få kunne ville skulle måtte hedde spise drikke sove vågne lege løbe gå komme se høre sige tage give sidde stå ligge skrive læse tale snakke synge danse svømme cykle køre vaske lave købe sælge åbne lukke vente hjælpe arbejde bo elske hade grine græde tænke tro vide kende forstå huske glemme finde lede miste bygge tegne male lytte kigge smile falde flyve hoppe kaste gribe bære trække skubbe sende ringe spørge svare lære betale koste bruge prøve vinde tabe begynde stoppe sætte lægge stille hente møde besøge rejse flytte vælge leve føle lugte smage holde bade børste gemme dele låne tælle spille fortælle vise håbe ønske savne tørre koge bage skære tænde slukke kravle klatre råbe hviske vokse fange vende bede blande bytte dreje drømme dyrke eje fejre fiske flyde fodre folde fryse fylde følge gabe gætte hilse hoste hvile hænge jage kalde klappe klippe kramme kysse lande leje lyse lyve løfte løse mangle måle nikke nyse opdage pakke parkere passe pege plante plukke pynte rive ryste række røre samle sejle skifte skinne skjule slikke slå smide smøre sne snorke spare sparke stave stege stikke stjæle strikke studere svede sy søge takke tjene træde træne tømme vinke vælge vække`.split(/\s+/);
 const BASIS_A = `kort lang dum klog stor lille god dårlig ny gammel ung høj lav tyk tynd varm kold glad sur trist træt sulten tørstig smuk grim pæn flot hurtig langsom let svær tung billig dyr rig fattig ren beskidt våd tør fuld tom stærk svag blød hård sød salt bitter mørk lys rød blå grøn gul sort hvid brun grå rund bred smal dyb flad stille sjov kedelig venlig vred bange modig doven flittig rolig nervøs syg rask sikker farlig vigtig nem rigtig forkert åben lukket tidlig sen nær fjern frisk lækker sund dejlig flink fin skarp glat hel halv færdig klar fri travl stolt genert høflig ærlig aktiv alvorlig behagelig berømt blank blind bleg brugt elegant enkel fed forsigtig fremmed frygtelig fugtig gavmild hemmelig hyggelig interessant kær køn levende lige lun mager moderne morsom munter mæt naturlig nysgerrig nødvendig praktisk rar slank snavset spændende stram streng tavs taknemmelig tryg uheldig uskyldig vild værdifuld øm anderledes skidt kvik sand skøn alene`.split(/\s+/);
@@ -8852,6 +8951,7 @@ PHR.forEach(([id,da,ar,txt])=>txt.trim().split('\n').forEach(l=>{
   const [e,w,t,ex,xa,note]=l.split('|'); WU.push({k:'u',c:id,e,a:'udtryk',w,d:'',p:'',t,ex,xa,note,i:WU.length});
 }));
 const P1=s=>String(s||'').split('/')[0].trim();
+if(typeof APFREQ3!=='undefined' && typeof APFREQ!=='undefined') Object.assign(APFREQ,APFREQ3);
 const WAP=[]; const APSEEN=new Set();
 const ADJ_AP=[['ap1','Grundniveau','مستوى أساسي',''],['ap2','Mellemniveau','مستوى متوسط',''],['ap3','Avanceret (A)','مستوى متقدّم (A)','']];
 function apAdd(x, forceA){ const p=P1(x.pr); if(!p||p==='—'||!x.w) return; const key=x.w.trim()+'|'+p; if(APSEEN.has(key)) return; APSEEN.add(key);
@@ -8859,7 +8959,7 @@ function apAdd(x, forceA){ const p=P1(x.pr); if(!p||p==='—'||!x.w) return; con
   WAP.push(Object.assign({},x,{k:'a',ap:1,apfq:fq,c:'ap'+lv,i:WAP.length})); }
 WA.filter(x=>x.c==='niveauA_ap').forEach(x=>apAdd(x,true));
 WA.filter(x=>x.pr && x.c!=='niveauA_ap').forEach(x=>apAdd(x,false));
-[typeof ADJPREP!=='undefined'?ADJPREP:'', typeof ADJPREP2!=='undefined'?ADJPREP2:''].forEach(txt=>String(txt).trim().split('\n').forEach(l=>{ const f=l.split('|'); if(f.length<9) return; const [e,w,d,p,t,pr,pa,ex,xa]=f; apAdd({k:'a',c:'',e,a:'adj',w,d,p,t,pr,pa,ex,xa},false); }));
+[typeof ADJPREP!=='undefined'?ADJPREP:'', typeof ADJPREP2!=='undefined'?ADJPREP2:'', typeof ADJPREP3!=='undefined'?ADJPREP3:''].forEach(txt=>String(txt).trim().split('\n').forEach(l=>{ const f=l.split('|'); if(f.length<9) return; const [e,w,d,p,t,pr,pa,ex,xa]=f; apAdd({k:'a',c:'',e,a:'adj',w,d,p,t,pr,pa,ex,xa},false); }));
 WAP.sort((a,b)=>a.c.localeCompare(b.c)||b.apfq-a.apfq||a.w.localeCompare(b.w,'da')); WAP.forEach((x,i)=>x.i=i);
 const WAM=WA.filter(x=>x.c!=='niveauA_ap').map((x,i)=>Object.assign({},x,{i})); const ADJ_M=ADJ.filter(c=>c[0]!=='niveauA_ap');
 let kind='n', W=WN, CUR=CATS;
@@ -8961,6 +9061,16 @@ function say(x,el){
     const all=speechSynthesis.getVoices();
     if(all.length && !voice && !warned){ warned=true; toast('لا يوجد صوت دنماركي في جهازك، لذلك قد يُقرأ بلكنة أخرى. ثبّته من: الإعدادات ← تحويل النص إلى كلام ← Google ← تثبيت بيانات الصوت ← Dansk.'); }
     speechSynthesis.cancel();
+    if(x.a==='udtale'){
+      const tok=(window.__sayTok=(window.__sayTok||0)+1);
+      const parts=[x.w].concat(String(x.ex||'').split('·').map(v=>v.trim()).filter(Boolean));
+      document.querySelectorAll('.c.on').forEach(c=>c.classList.remove('on')); if(el) el.classList.add('on');
+      let k=0; const next=()=>{ if(tok!==window.__sayTok) return; if(k>=parts.length){ if(el) el.classList.remove('on'); return; }
+        const u=new SpeechSynthesisUtterance(parts[k]); u.lang='da-DK'; if(voice) u.voice=voice; u.rate=k===0?.55:.7;
+        u.onend=u.onerror=()=>{ k++; setTimeout(next, k===1?1500:900); }; speechSynthesis.speak(u); };
+      next(); return;
+    }
+    window.__sayTok=(window.__sayTok||0)+1;
     const t = x.k==='x' ? xFill(x.s,x.ans,v=>v).replace(/\(.*?\)/g,'') : x.k==='f' ? `${x.w.replace(/\.\.\.|…/g,'')}. ${(x.ex||'').replace(/\*/g,'')}` : x.k==='u' ? `${x.w.replace(/\.\.\.|…/g,'')}. ${(x.ex||'').replace(/\*/g,'')}` : x.k==='v' ? `at ${x.w}, ${x.d}, ${x.p}, ${x.pp}. ${(x.ex||'').replace(/\*/g,'')}` : x.k==='a' ? `${x.w}, ${x.d}, ${x.p}. ${(x.ex||'').replace(/\*/g,'')}` : ((x.a==='pl'||x.a==='nv'||x.a==='s') ? x.w : `${x.a} ${x.w}`) + (x.ex ? `. ${x.ex.replace(/\*/g,'')}` : '');
     const u=new SpeechSynthesisUtterance(t); u.lang='da-DK'; if(voice) u.voice=voice; u.rate=.8;
     document.querySelectorAll('.c.on').forEach(c=>c.classList.remove('on'));
