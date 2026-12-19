@@ -1,0 +1,15 @@
+{
+  "id": "./historier.html",
+  "name": "Danske børnehistorier",
+  "short_name": "Historier",
+  "start_url": "./historier.html",
+  "scope": "./historier",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#F4A01C",
+  "lang": "ar",
+  "icons": [
+    {"src": "icon-historier.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-historier.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
