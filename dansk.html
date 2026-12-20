@@ -16829,7 +16829,7 @@ function mount(){
   kind.addEventListener('click', e=>{ const b=e.target.closest('button'); if(!b) return; const t=TABS.find(x=>x[0]===b.id); if(t) enter(b.id); else leave(); }, true);
   px.addEventListener('click', onClick); px.addEventListener('change', onChange); px.addEventListener('input', onInput);
 }
-function enter(id){ view=id; document.body.classList.add('pxmode'); kind.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', String(b.id===id))); stop(); render(); setTimeout(()=>{ const y=px.getBoundingClientRect().top+scrollY-8; if(scrollY<y-40) scrollTo({top:y,behavior:'smooth'}); },60); }
+function enter(id){ view=id; document.body.classList.add('pxmode'); kind.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', String(b.id===id))); stop(); render(); }
 function leave(){ if(!document.body.classList.contains('pxmode')) return; document.body.classList.remove('pxmode'); kind.querySelectorAll('#'+TABS.map(t=>t[0]).join(',#')).forEach(b=>b.setAttribute('aria-pressed','false')); stop(); view=''; }
 function chipsHtml(list, cur, key){ return `<div class="pchips">${list.map(([v,da,ar])=>`<button data-sub="${key}" data-v="${esc(v)}" aria-pressed="${v===cur}">${da?`<b>${esc(da)}</b>`:''}${esc(ar||'')}</button>`).join('')}</div>`; }
 function render(){ stop(); const f={xS:rS,xL:rL,xT:rT,xD:rD,xO:rO,xE:rE}[view]; if(f) px.innerHTML=f(); }
@@ -17141,6 +17141,7 @@ h2.cat .cat-ar{font-size:15px;color:var(--mut);font-weight:600}
 .c.ul .ex .da+*{font-size:13px;color:var(--mut)}
 </style>
 <button id="totop" aria-label="إلى الأعلى">↑</button>
+<script>(function(){const k=document.querySelector('.seg.kind');if(!k)return;k.addEventListener('click',e=>{if(!e.target.closest('button'))return;setTimeout(()=>{const n=document.querySelector('nav.tabs');if(!n)return;const y=n.getBoundingClientRect().bottom+scrollY-2;scrollTo({top:y,behavior:'smooth'});},80);});})();</script>
 <script>addEventListener('scroll',()=>{const b=document.getElementById('totop');if(b)b.classList.toggle('show',scrollY>500)},{passive:true});addEventListener('click',e=>{if(e.target.id==='totop')scrollTo({top:0,behavior:'smooth'})});</script>
 </body>
 </html>
