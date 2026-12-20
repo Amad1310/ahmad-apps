@@ -1,0 +1,20 @@
+Copyright (c) 2026 Ahmad A.K. Alle rettigheder forbeholdes. All rights reserved.
+
+Dansk ordbog, American English Dictionary og Danske børnehistorier
+(filerne i dette repository: dansk.html, english.html, historier.html,
+ikoner, manifest-filer og sw.js) tilhører Ahmad A.K.
+
+Det er IKKE tilladt uden skriftlig tilladelse fra ejeren at:
+- kopiere, ændre eller genudgive indholdet eller koden, helt eller delvist
+- sælge, videresælge eller bruge indholdet kommercielt
+- offentliggøre indholdet på andre hjemmesider, i app-butikker eller andre steder
+
+Det er tilladt at bruge appen privat via det officielle link.
+
+It is NOT permitted, without written permission from the owner, to copy,
+modify, republish, sell or commercially use this content or code, in whole
+or in part. Private use of the app through the official link is allowed.
+
+جميع الحقوق محفوظة لـ Ahmad A.K. يُمنع نسخ المحتوى أو الكود أو تعديله أو إعادة نشره
+أو بيعه أو استعماله تجارياً، كلياً أو جزئياً، بدون إذن كتابي من المالك.
+يُسمح بالاستعمال الشخصي للتطبيق عبر الرابط الرسمي فقط.
