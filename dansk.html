@@ -1366,6 +1366,306 @@ skriv|Novellen er fortalt af en ___ . (راوٍ بضمير المتكلّم)|jeg
 
 </script>
 <script>
+// Grammar additions (Dec 2026): blev fyret, prepositions of place in depth, direction adverbs, all reflexive verbs.
+(function(){
+const add = (afterId, entry) => { const i = GRAM.findIndex(g => g[0] === afterId); if (i >= 0) GRAM.splice(i + 1, 0, entry); else GRAM.push(entry); };
+
+add('passiv-tider', ["blev-fyret","Han blev fyret eller han har fyret?","«طُرد» أم «طرد»؟ blev fyret و har fyret","pass",`
+هاتان الجملتان تبدوان متشابهتين، لكن معناهما **عكس بعض تماماً**:
+| الجملة | المعنى | من فعل الفعل؟ |
+| ~Han **har fyret** Peter.~ | هو طرد بيتر من العمل. | **هو** (المدير) فعل الفعل |
+| ~Han **blev fyret**.~ | هو طُرد من العمل. | **شخص آخر** فعل به الفعل |
+## ١) har + التصريف الثالث = المعلوم (هو الفاعل)
+الفاعل هو الذي يفعل الفعل. هذا هو الماضي القريب العادي:
+> Chefen **har fyret** to medarbejdere. || المدير طرد موظّفَين.
+> Jeg **har solgt** min bil. || بعتُ سيارتي.
+> Hun **har ansat** en ny sekretær. || وظّفت سكرتيرة جديدة.
+## ٢) blev + التصريف الثالث = المجهول (الفعل وقع عليه)
+الفاعل لم يفعل شيئاً؛ الفعل **حدث له**. ولا نعرف من فعله، أو لا يهمّ:
+> Han **blev fyret** i går. || طُرد من العمل أمس.
+> Min bil **blev stjålet**. || سُرقت سيارتي.
+> Hun **blev ansat** i marts. || وُظّفت في مارس.
+? إذا أردت ذكر من فعل الفعل، استعمل ~af~: ~Han blev fyret **af** chefen.~ = طُرد من قِبل المدير.
+## ٣) كل الأشكال معاً
+| الدنماركية | المعنى | النوع |
+| ~Chefen fyrer ham.~ | المدير يطرده. | معلوم – مضارع |
+| ~Chefen fyrede ham.~ | المدير طرده. | معلوم – ماضٍ |
+| ~Chefen har fyret ham.~ | المدير قد طرده. | معلوم – ماضٍ قريب |
+| ~Han bliver fyret.~ | هو يُطرد / سيُطرد. | مجهول – مضارع |
+| ~Han blev fyret.~ | طُرد. | مجهول – ماضٍ (حدث مرة) |
+| ~Han er blevet fyret.~ | قد طُرد (والنتيجة مهمّة الآن). | مجهول – ماضٍ قريب |
+| ~Han var blevet fyret.~ | كان قد طُرد. | مجهول – ماضي الماضي |
+| ~Han er fyret.~ | هو مطرود (حالته الآن). | حالة |
+## ٤) blev fyret أم er blevet fyret؟
+> Han **blev fyret** i sidste uge. || طُرد الأسبوع الماضي. (وقت محدّد في الماضي → ~blev~)
+> Han **er blevet fyret**, så nu søger han job. || لقد طُرد، فهو الآن يبحث عن عمل. (النتيجة مهمّة الآن)
+! لا تقل ~Han har blevet fyret~ ❌ — الصحيح ~Han **er** blevet fyret~ ✅ لأن ~blive~ تأخذ ~er~.
+## ٥) انتبه: blive ليست دائماً مجهولاً!
+~blive~ + **صفة أو اسم** = «يصبح»، وليست مجهولاً:
+> Han **blev syg**. || مرض (صار مريضاً).
+> Hun **blev læge**. || صارت طبيبة.
+> Det **blev mørkt**. || صار الجو مظلماً.
+لكن ~blive~ + **تصريف ثالث لفعل** = مجهول:
+> Han **blev opereret**. || أُجريت له عملية.
+## ٦) أفعال شائعة جداً بـ blev (احفظها)
+| الدنماركية | العربية |
+| ~blev født~ | وُلد |
+| ~blev gift~ | تزوّج (عُقد زواجه) |
+| ~blev skilt~ | تطلّق |
+| ~blev ansat~ | وُظّف |
+| ~blev fyret~ | طُرد من العمل |
+| ~blev opereret~ | أُجريت له عملية |
+| ~blev indlagt~ | أُدخل المستشفى |
+| ~blev udskrevet~ | خرج من المستشفى |
+| ~blev stjålet~ | سُرق |
+| ~blev aflyst~ | أُلغي |
+| ~blev forsinket~ | تأخّر |
+| ~blev inviteret~ | دُعي |
+| ~blev valgt~ | انتُخب / اختير |
+| ~blev bygget~ | بُني |
+| ~blev kørt ned~ | دهسته سيارة |
+| ~blev anholdt~ | اعتُقل |
+| ~blev godkendt~ | وُوفق عليه |
+| ~blev afvist~ | رُفض |
+> Jeg **blev født** i 1990. || وُلدت في 1990.
+> Mødet **blev aflyst**. || أُلغي الاجتماع.
+> Min ansøgning **blev godkendt**! || تمّت الموافقة على طلبي!
+`]);
+
+add('praep-sted', ["i-paa-ved","I, på, ved, hos, gennem, via …","حروف الجر للمكان بالتفصيل: i و på و ved و hos و gennem و via","nom",`
+## i = في (داخل شيء له حدود)
+للمدن والدول، والغرف، والأشياء المغلقة، ووسائل النقل الكبيرة:
+> Jeg bor **i** Aarhus. || أسكن في آرهوس.
+> Hun er **i** køkkenet. || هي في المطبخ.
+> Mælken står **i** køleskabet. || الحليب في الثلاجة.
+> Vi sidder **i** bussen / **i** toget / **i** bilen. || نجلس في الحافلة / القطار / السيارة.
+## på = على / في (سطح، جزيرة، مؤسسة، مكان عمل)
+للأسطح، والجزر، والطوابق، وكثير من المؤسسات والأماكن العامة:
+> Bogen ligger **på** bordet. || الكتاب على الطاولة.
+> Vi bor **på** Fyn / **på** Bornholm. || نسكن في جزيرة فين / بورنهولم.
+> Lejligheden er **på** tredje sal. || الشقّة في الطابق الثالث.
+> Han er **på** arbejde / **på** hospitalet / **på** biblioteket. || هو في العمل / المستشفى / المكتبة.
+## i أم på؟ (احفظ هذه — لا توجد قاعدة كاملة)
+| i | på |
+| ~i Danmark, i København~ | ~på Fyn, på Sjælland, på Nørrebro~ |
+| ~i køkkenet, i stuen, i soveværelset~ | ~på badeværelset, på værelset, på kontoret~ |
+| ~i haven~ | ~på altanen, på terrassen, på taget~ |
+| ~i skole~ (يدرس) | ~på skolen~ (في مبنى المدرسة) |
+| ~i banken, i kirke, i biografen, i teatret~ | ~på posthuset, på apoteket, på stationen, på museum~ |
+| ~i byen~ (في المدينة / السهر) | ~på landet~ (في الريف) |
+| ~i sengen~ | ~på sofaen, på stolen~ |
+| ~i avisen, i radioen, i bogen~ | ~på tv, på nettet, på Facebook, på billedet~ |
+| ~i bussen, i toget, i bilen, i flyet~ | ~på cyklen, på motorcyklen, på hesten~ |
+| ~Jeg bor i Søndergade.~ | ~Han står på gaden.~ |
+| ~i ferien, i weekenden~ (زمن) | ~på mandag, på fredag~ (زمن) |
+## ved = بجانب / عند (قرب شيء)
+> Vi bor **ved** havet. || نسكن بجانب البحر.
+> Hun sidder **ved** bordet. || تجلس إلى الطاولة.
+> Vi mødes **ved** indgangen / **ved** kassen. || نلتقي عند المدخل / عند الصندوق.
+> Han arbejder **ved** kommunen / **ved** politiet. || يعمل لدى البلدية / الشرطة.
+## hos = عند (شخص أو محل باسم شخص)
+> Jeg er **hos** lægen / **hos** tandlægen / **hos** frisøren. || أنا عند الطبيب / طبيب الأسنان / الحلّاق.
+> Vi spiser **hos** mine forældre. || نأكل عند أهلي.
+> Han arbejder **hos** Novo Nordisk. || يعمل لدى شركة نوفو نورديسك.
+! «عند الطبيب» = ~hos lægen~ ✅ وليس ~ved lægen~ ❌. «عند البحر» = ~ved havet~ ✅ وليس ~hos havet~ ❌. القاعدة: ~hos~ للأشخاص، و~ved~ للأماكن والأشياء.
+## gennem / igennem = عبر / خلال (من جهة إلى جهة)
+> Vi gik **gennem** skoven. || مشينا عبر الغابة.
+> Lyset kommer ind **gennem** vinduet. || الضوء يدخل من النافذة.
+> Jeg fandt jobbet **gennem** en ven. || وجدت العمل عن طريق صديق.
+> Han arbejdede hele natten **igennem**. || عمل طوال الليل. (زمن)
+? ~igennem~ تأتي غالباً في آخر الجملة: ~Vi kørte byen igennem.~
+## via = عن طريق / مروراً بـ
+للطريق الذي تمرّ به، أو الوسيلة (بريد، تطبيق):
+> Toget kører til København **via** Odense. || القطار يذهب إلى كوبنهاغن مروراً بأودنسه.
+> Send det **via** mail. || أرسله عبر البريد الإلكتروني.
+> Du kan søge **via** borger.dk. || يمكنك التقديم عن طريق borger.dk.
+## حروف أخرى للمكان
+| الحرف | المعنى | مثال |
+| ~over~ | فوق / عبر | ~Lampen hænger over bordet. Vi kørte over broen.~ |
+| ~under~ | تحت | ~Katten ligger under sengen.~ |
+| ~foran~ | أمام | ~Bilen holder foran huset.~ |
+| ~bag / bagved~ | خلف | ~Haven ligger bag huset.~ |
+| ~ved siden af~ | بجانب | ~Hun sidder ved siden af mig.~ |
+| ~mellem~ | بين (اثنين) | ~Huset ligger mellem skolen og kirken.~ |
+| ~blandt~ | بين (مجموعة) | ~Han er populær blandt eleverne.~ |
+| ~overfor~ | مقابل | ~Banken ligger overfor posthuset.~ |
+| ~langs~ | على طول | ~Vi gik langs stranden.~ |
+| ~forbi~ | مارّاً بـ | ~Bussen kørte forbi skolen.~ |
+| ~omkring / rundt om~ | حول | ~Vi sad rundt om bordet.~ |
+| ~mod / imod~ | نحو / ضدّ | ~Han gik mod stationen.~ |
+| ~fra~ | من | ~Jeg kommer fra Syrien.~ |
+| ~til~ | إلى | ~Vi kører til Aalborg.~ |
+| ~ud af / ind i~ | خارج من / داخل إلى | ~Han gik ud af huset. Hun gik ind i butikken.~ |
+## til أم i أم på مع الحركة؟
+مع الحركة نستعمل غالباً ~til~ للمدن والبلدان، و~i/på~ للأماكن مثل وصف الثبات:
+> Jeg rejser **til** Tyrkiet. || أسافر إلى تركيا.
+> Jeg går **i** skole / **på** arbejde / **i** biografen. || أذهب إلى المدرسة / العمل / السينما.
+> Jeg skal **til** lægen. || يجب أن أذهب إلى الطبيب. (لكن: أنا **عند** الطبيب = ~hos lægen~)
+`]);
+
+add('i-paa-ved', ["op-oppe","Op/oppe, ned/nede, hen/henne …","الاتجاه والمكان: op أم oppe؟ hen أم henne؟","nom",`
+في الدنماركية لكل كلمة اتجاه **شكلان**:
+- الشكل **القصير** (~op, ned, ind, ud, hjem, hen …~) = **حركة** نحو مكان.
+- الشكل الذي ينتهي بـ **‎-e** (~oppe, nede, inde, ude, hjemme, henne …~) = **مكان** (ثبات، لا حركة).
+## الجدول الكامل
+| حركة (إلى) | مكان (في) | المعنى |
+| ~op~ | ~oppe~ | فوق / إلى الأعلى |
+| ~ned~ | ~nede~ | تحت / إلى الأسفل |
+| ~ind~ | ~inde~ | داخل / إلى الداخل |
+| ~ud~ | ~ude~ | خارج / إلى الخارج |
+| ~hjem~ | ~hjemme~ | إلى البيت / في البيت |
+| ~hen~ | ~henne~ | إلى هناك / هناك (مكان غير محدّد) |
+| ~over~ | ~ovre~ | إلى هناك (عبر) / هناك |
+| ~om~ | ~omme~ | إلى الخلف (حول) / هناك خلف |
+| ~frem~ | ~fremme~ | إلى الأمام / وصل (في المقدّمة) |
+| ~bort / væk~ | ~borte / væk~ | بعيداً / غائب |
+## القاعدة البسيطة
+**فعل حركة** (~gå, køre, løbe, komme, flytte, rejse, tage, sætte, lægge~) ← الشكل القصير.
+**فعل ثبات** (~være, bo, sidde, stå, ligge, blive, arbejde~) ← الشكل بـ ‎-e.
+> Jeg går **op** på tredje sal. || أصعد إلى الطابق الثالث. (حركة)
+> Jeg bor **oppe** på tredje sal. || أسكن فوق في الطابق الثالث. (مكان)
+> Kom **ind**! || ادخل! (حركة)
+> Hun er **inde** i stuen. || هي في الداخل في غرفة الجلوس. (مكان)
+> Børnene løber **ud** i haven. || الأطفال يركضون إلى الحديقة. (حركة)
+> Børnene leger **ude** i haven. || الأطفال يلعبون في الحديقة. (مكان)
+> Jeg tager **hjem** nu. || سأذهب إلى البيت الآن. (حركة)
+> Jeg er **hjemme** hele dagen. || أنا في البيت طوال اليوم. (مكان)
+> Han går **ned** i kælderen. || ينزل إلى القبو. (حركة)
+> Cyklen står **nede** i kælderen. || الدراجة في القبو تحت. (مكان)
+## hen / henne — مهمّة جداً في الأسئلة
+> Hvor skal du **hen**? || إلى أين أنت ذاهب؟ (حركة)
+> Hvor er du **henne**? || أين أنت؟ (مكان)
+> Vi går **hen** til bageren. || نذهب إلى المخبز. (حركة)
+> Han står **henne** ved døren. || هو واقف هناك عند الباب. (مكان)
+## over / ovre
+> Jeg kører **over** til min bror. || أذهب إلى أخي (عنده). (حركة)
+> Jeg er **ovre** hos min bror. || أنا عند أخي هناك. (مكان)
+> Vi tager **over** til Sverige. || نذهب إلى السويد (عبر البحر). (حركة)
+## frem / fremme
+> Gå lidt **frem**. || تقدّم قليلاً. (حركة)
+> Vi er **fremme** om ti minutter. || سنصل بعد عشر دقائق. (وصلنا = مكان)
+## مع her و der
+| حركة | مكان |
+| ~herop / derop~ | ~heroppe / deroppe~ |
+| ~herned / derned~ | ~hernede / dernede~ |
+| ~herind / derind~ | ~herinde / derinde~ |
+| ~herud / derud~ | ~herude / derude~ |
+| ~herhen / derhen~ | ~herhenne / derhenne~ |
+| ~herover / derover~ | ~herovre / derovre~ |
+> Kom **herhen**! || تعال إلى هنا!
+> Det ligger **derovre**. || إنه هناك.
+> Det er koldt **herude**. || الجو بارد هنا في الخارج.
+## derhjemme و hjemme
+~hjemme~ و~derhjemme~ تقريباً نفس المعنى: «في البيت». و~derhjemme~ تعني أيضاً «في الوطن» أحياناً:
+> **Derhjemme** spiser vi meget ris. || عندنا في البيت (أو في بلدنا) نأكل الأرز كثيراً.
+! الخطأ الشائع: ~Jeg er hjem~ ❌ ← الصحيح ~Jeg er hjemme~ ✅. و~Jeg går hjemme~ ❌ ← الصحيح ~Jeg går hjem~ ✅.
+`]);
+
+add('refleksiv', ["refleksiv-alle","Refleksive verber – alle og deres brug","الأفعال الانعكاسية: وظيفتها وكل الأفعال","verb",`
+## ما وظيفة الفعل الانعكاسي؟
+الفعل الانعكاسي يعني أن **الفاعل يفعل الفعل بنفسه أو لنفسه**. الضمير (~mig, dig, sig …~) يعود على الفاعل نفسه، مثل «نفسي، نفسك» بالعربية، أو مثل الأفعال العربية على وزن «تفعّل / انفعل»: «تحمّس، اغتسل، جلس».
+> Jeg **vasker mig**. || أغتسل (أغسل نفسي).
+> Jeg **vasker bilen**. || أغسل السيارة. (ليس انعكاسياً)
+## الضمائر
+| الفاعل | الضمير | مثال |
+| ~jeg~ | ~mig~ | ~Jeg glæder **mig**.~ |
+| ~du~ | ~dig~ | ~Du glæder **dig**.~ |
+| ~han / hun / den / det / man~ | ~sig~ | ~Hun glæder **sig**.~ |
+| ~vi~ | ~os~ | ~Vi glæder **os**.~ |
+| ~I~ | ~jer~ | ~I glæder **jer**.~ |
+| ~de~ | ~sig~ | ~De glæder **sig**.~ |
+## ثلاثة أنواع
+**١) أفعال انعكاسية دائماً** (لا تُستعمل بدون الضمير):
+> Skynd **dig**! || أسرع! (~skynde~ وحدها لا تُستعمل)
+**٢) أفعال يتغيّر معناها مع الضمير:**
+> Han **føler** smerte. || يشعر بالألم. — Han **føler sig** træt. || يشعر بأنه متعب.
+> Hun **gifter** dem. || تعقد زواجهم. — Hun **gifter sig**. || تتزوّج.
+**٣) أفعال تكون انعكاسية حين يفعل الفاعل الفعل بنفسه:**
+> Hun **klæder** barnet **på**. || تُلبس الطفل. — Hun **klæder sig på**. || تلبس (هي نفسها).
+## مكان الضمير في الجملة
+> Jeg **glæder mig** til ferien. || أتطلّع إلى العطلة. (بعد الفعل مباشرة)
+> I morgen **glæder jeg mig** ikke. || غداً لا أتطلّع. (مع القلب: الفاعل ثم الضمير)
+> Jeg **har glædet mig** længe. || أتطلّع منذ مدّة. (بعد الفعل المساعد)
+> Du **skal skynde dig**. || يجب أن تسرع. (بعد المصدر)
+> …fordi jeg **ikke glæder mig**. || …لأنني لا أتطلّع. (في الجملة التابعة: ikke قبل الفعل)
+## كل الأفعال الانعكاسية الشائعة
+| الفعل | العربية | مثال |
+| ~glæde sig (til)~ | يتطلّع بشوق إلى | ~Jeg glæder mig til weekenden.~ |
+| ~skynde sig~ | يسرع | ~Skynd dig!~ |
+| ~sætte sig~ | يجلس | ~Sæt dig ned.~ |
+| ~lægge sig~ | يستلقي | ~Jeg lægger mig lidt.~ |
+| ~rejse sig~ | ينهض | ~Han rejste sig op.~ |
+| ~vaske sig~ | يغتسل | ~Vask dig før maden.~ |
+| ~barbere sig~ | يحلق ذقنه | ~Han barberer sig hver morgen.~ |
+| ~klæde sig på~ | يلبس ثيابه | ~Klæd dig på, vi skal gå!~ |
+| ~klæde sig af~ | يخلع ثيابه | ~Han klædte sig af.~ |
+| ~klæde sig om~ | يبدّل ثيابه | ~Jeg skal lige klæde mig om.~ |
+| ~føle sig~ | يشعر (بحالة) | ~Jeg føler mig syg.~ |
+| ~befinde sig~ | يوجد / يكون (رسمي) | ~Han befinder sig i udlandet.~ |
+| ~kede sig~ | يشعر بالملل | ~Børnene keder sig.~ |
+| ~more sig~ | يستمتع | ~Vi morede os til festen.~ |
+| ~hygge sig~ | يقضي وقتاً لطيفاً | ~Hyg jer!~ |
+| ~slappe af~ (ليس انعكاسياً!) | يرتاح | ~Jeg slapper af.~ |
+| ~hvile sig~ | يستريح | ~Du skal hvile dig.~ |
+| ~interessere sig for~ | يهتمّ بـ | ~Hun interesserer sig for kunst.~ |
+| ~bekymre sig om~ | يقلق على | ~Du skal ikke bekymre dig.~ |
+| ~skamme sig~ | يخجل | ~Han skammer sig.~ |
+| ~ærgre sig over~ | ينزعج / يتحسّر على | ~Jeg ærgrer mig over fejlen.~ |
+| ~undre sig over~ | يتعجّب من | ~Jeg undrer mig over det.~ |
+| ~glæde sig over~ | يفرح بـ (شيء حدث) | ~Vi glæder os over resultatet.~ |
+| ~forelske sig i~ | يقع في الحبّ | ~Han forelskede sig i hende.~ |
+| ~gifte sig (med)~ | يتزوّج | ~De gifter sig i maj.~ |
+| ~skille sig~ / ~lade sig skille~ | يتطلّق | ~De lod sig skille.~ |
+| ~forlove sig~ | يخطب | ~De har forlovet sig.~ |
+| ~opføre sig~ | يتصرّف | ~Opfør dig ordentligt!~ |
+| ~skynde sig hjem~ | يسرع إلى البيت | ~Vi skyndte os hjem.~ |
+| ~vænne sig til~ | يعتاد على | ~Jeg har vænnet mig til kulden.~ |
+| ~tilpasse sig~ | يتأقلم | ~Børn tilpasser sig hurtigt.~ |
+| ~koncentrere sig om~ | يركّز على | ~Koncentrer dig om opgaven.~ |
+| ~forberede sig (på)~ | يستعدّ لـ | ~Jeg forbereder mig på eksamen.~ |
+| ~anstrenge sig~ | يبذل جهداً | ~Du skal anstrenge dig mere.~ |
+| ~beslutte sig (for)~ | يقرّر | ~Han besluttede sig for at flytte.~ |
+| ~bestemme sig (for)~ | يحسم أمره | ~Har du bestemt dig?~ |
+| ~tage sig af~ | يعتني بـ | ~Hun tager sig af børnene.~ |
+| ~passe på sig selv~ | يعتني بنفسه | ~Pas godt på dig selv.~ |
+| ~melde sig (til)~ | يسجّل نفسه | ~Jeg har meldt mig til kurset.~ |
+| ~tilmelde sig~ | يسجّل (في دورة) | ~Tilmeld dig her.~ |
+| ~afmelde sig~ | يلغي التسجيل | ~Han afmeldte sig.~ |
+| ~melde sig syg~ | يبلّغ أنه مريض | ~Jeg har meldt mig syg.~ |
+| ~skynde sig at …~ | يسارع إلى | ~Hun skyndte sig at svare.~ |
+| ~tage sig sammen~ | يتمالك نفسه | ~Tag dig nu sammen!~ |
+| ~opholde sig~ | يقيم (مؤقّتاً) | ~Han opholder sig i Tyskland.~ |
+| ~nærme sig~ | يقترب | ~Julen nærmer sig.~ |
+| ~fjerne sig~ | يبتعد | ~Fjern dig fra vejen!~ |
+| ~bevæge sig~ | يتحرّك | ~Du skal bevæge dig mere.~ |
+| ~strække sig~ | يتمطّى / يمتدّ | ~Katten strækker sig.~ |
+| ~skære sig~ | يجرح نفسه | ~Han skar sig på kniven.~ |
+| ~brænde sig~ | يحرق نفسه | ~Pas på, du brænder dig!~ |
+| ~slå sig~ | يتأذّى (من ضربة) | ~Hun faldt og slog sig.~ |
+| ~gemme sig~ | يختبئ | ~Barnet gemmer sig under sengen.~ |
+| ~skjule sig~ | يتخفّى | ~Han skjulte sig bag træet.~ |
+| ~vende sig om~ | يستدير | ~Hun vendte sig om.~ |
+| ~dreje sig om~ | يتعلّق بـ | ~Det drejer sig om penge.~ |
+| ~udvikle sig~ | يتطوّر | ~Byen har udviklet sig meget.~ |
+| ~forandre sig~ | يتغيّر | ~Du har ikke forandret dig.~ |
+| ~ændre sig~ | يتغيّر | ~Vejret ændrer sig hurtigt.~ |
+| ~vise sig~ | يتّضح / يظهر | ~Det viste sig, at han havde ret.~ |
+| ~lære sig~ | يتعلّم (بنفسه) | ~Han har lært sig dansk selv.~ |
+| ~klare sig~ | يتدبّر أمره / ينجح | ~Hun klarer sig godt i skolen.~ |
+| ~føle sig hjemme~ | يشعر أنه في بيته | ~Føl dig som hjemme!~ |
+| ~indrette sig~ | يرتّب مسكنه / يتكيّف | ~Vi har indrettet os godt.~ |
+| ~skændes~ (انعكاسي بـ ‎-s) | يتشاجرون | ~De skændes hele tiden.~ |
+| ~ses / mødes~ (متبادل بـ ‎-s) | يلتقون | ~Vi ses i morgen!~ |
+## sig أم sig selv؟
+~sig selv~ للتأكيد أو للتمييز عن شخص آخر:
+> Han tænker kun på **sig selv**. || لا يفكّر إلا في نفسه.
+> Hun kiggede på **sig selv** i spejlet. || نظرت إلى نفسها في المرآة.
+! ~vaske sig~ = يغتسل. لكن ~vaske sig selv~ = يغسل نفسه هو (بالتأكيد، مثلاً المريض صار يغسل نفسه بدون مساعدة).
+`]);
+})();
+
+</script>
+<script>
 const PARTIKEL = [
 ["p_op","Partikelverber med op og ned","مع op و ned",`
 ⏰|vågne op|vågner op|vågnede op|er vågnet op|يستيقظ|||||Jeg *vågnede op* klokken seks.|استيقظت الساعة السادسة.
@@ -2947,6 +3247,743 @@ const EKSTRA_N = `
 🧯|en|brandslukker|brandslukkeren|brandslukkere|طفّاية حريق|Der hænger en *brandslukker* i køkkenet.|هناك طفّاية حريق معلّقة في المطبخ.
 🔦|en|lommelygte|lommelygten|lommelygter|مصباح يدوي|Tag en *lommelygte* med i teltet.|خذ مصباحاً يدوياً معك إلى الخيمة.
 `;
+
+</script>
+<script>
+// Big noun expansion (Dec 2026). NEW_CATS: [id, Danish, Arabic, lines, allowDuplicates]
+// Line: emoji|en/et|word|definite|plural|arabic|example|example_ar
+const NEW_CATS = [
+['husude','Husets ydre','أجزاء البيت الخارجية',`
+🏠|et|tag|taget|tage|سقف|*Taget* skal males til sommer.|يجب طلاء السقف في الصيف.
+🌧️|en|tagrende|tagrenden|tagrender|مزراب (قناة المطر)|*Tagrenden* er fuld af blade.|المزراب ممتلئ بأوراق الشجر.
+🟫|en|tagplade|tagpladen|tagplader|لوح سقف|Stormen rev en *tagplade* af.|العاصفة اقتلعت لوح سقف.
+🧱|en|tagsten|tagstenen|tagsten|قرميدة|Der mangler to *tagsten* på taget.|ينقص قرميدتان على السقف.
+📐|en|tagryg|tagryggen|tagrygge|قمّة السقف (الحافة العليا)|En fugl sad på *tagryggen*.|طائر جلس على قمّة السقف.
+🪵|et|tagudhæng|tagudhænget|tagudhæng|بروز السقف (الطنف)|Vi sidder i læ under *tagudhænget*.|نجلس محميّين تحت بروز السقف.
+🪵|en|vindskede|vindskeden|vindskeder|لوح حافة السقف الجانبي|*Vindskeden* er rådden.|لوح حافة السقف متعفّن.
+🪟|et|tagvindue|tagvinduet|tagvinduer|نافذة سقف|Lyset kommer ind gennem *tagvinduet*.|الضوء يدخل من نافذة السقف.
+🔽|et|nedløbsrør|nedløbsrøret|nedløbsrør|أنبوب تصريف المطر|*Nedløbsrøret* er stoppet.|أنبوب التصريف مسدود.
+🏭|en|skorsten|skorstenen|skorstene|مدخنة|Der kommer røg ud af *skorstenen*.|يخرج دخان من المدخنة.
+🧱|en|facade|facaden|facader|واجهة البيت|*Facaden* er lavet af røde mursten.|الواجهة مصنوعة من الطوب الأحمر.
+🧱|en|ydermur|ydermuren|ydermure|جدار خارجي|*Ydermuren* skal isoleres.|يجب عزل الجدار الخارجي.
+🪨|en|sokkel|soklen|sokler|قاعدة الجدار (الأساس الظاهر)|*Soklen* er revnet.|قاعدة الجدار متشقّقة.
+🏗️|et|fundament|fundamentet|fundamenter|أساس البناء|Huset står på et solidt *fundament*.|البيت قائم على أساس متين.
+🧱|en|mursten|murstenen|mursten|طوبة|Huset er bygget af *mursten*.|البيت مبني من الطوب.
+🪵|en|træbeklædning|træbeklædningen|træbeklædninger|كسوة خشبية للجدار|*Træbeklædningen* skal males.|الكسوة الخشبية تحتاج طلاء.
+🚪|en|hoveddør|hoveddøren|hoveddøre|الباب الرئيسي|Husk at låse *hoveddøren*.|تذكّر أن تقفل الباب الرئيسي.
+🚪|en|bagdør|bagdøren|bagdøre|الباب الخلفي|Vi går ud gennem *bagdøren*.|نخرج من الباب الخلفي.
+🔔|en|dørklokke|dørklokken|dørklokker|جرس الباب|*Dørklokken* virker ikke.|جرس الباب لا يعمل.
+🪜|en|trappe|trappen|trapper|درج|Der er tre trin på *trappen* foran huset.|هناك ثلاث درجات أمام البيت.
+🧹|en|dørmåtte|dørmåtten|dørmåtter|ممسحة الأحذية عند الباب|Tør fødderne af på *dørmåtten*.|امسح قدميك على الممسحة.
+📬|en|postkasse|postkassen|postkasser|صندوق البريد|Der ligger et brev i *postkassen*.|هناك رسالة في صندوق البريد.
+🔢|et|husnummer|husnummeret|husnumre|رقم البيت|*Husnummeret* hænger ved døren.|رقم البيت معلّق بجانب الباب.
+🪟|et|vindue|vinduet|vinduer|نافذة|Luk *vinduet*, det trækker.|أغلق النافذة، هناك تيار هواء.
+🪟|en|vindueskarm|vindueskarmen|vindueskarme|عتبة النافذة|Katten ligger i *vindueskarmen*.|القطة مستلقية على عتبة النافذة.
+🪟|en|skodde|skodden|skodder|مصراع النافذة الخشبي|Huset har grønne *skodder*.|للبيت مصاريع خضراء.
+🌞|en|markise|markisen|markiser|مظلّة قماشية فوق النافذة|Vi rullede *markisen* ud.|فتحنا المظلّة القماشية.
+🏡|en|terrasse|terrassen|terrasser|تراس|Vi spiser på *terrassen* om sommeren.|نأكل على التراس في الصيف.
+🏢|en|altan|altanen|altaner|شرفة (بلكون)|Lejligheden har en stor *altan*.|الشقّة فيها شرفة كبيرة.
+🏢|en|balkon|balkonen|balkoner|شرفة صغيرة بارزة|Hun står på *balkonen* og vinker.|هي واقفة على الشرفة وتلوّح.
+🪵|en|veranda|verandaen|verandaer|شرفة مسقوفة (فيراندا)|Vi drak kaffe på *verandaen*.|شربنا القهوة على الفيراندا.
+🚗|en|carport|carporten|carporte|مظلّة السيارة|Bilen står i *carporten*.|السيارة تحت مظلّة السيارة.
+🚗|en|garage|garagen|garager|كراج|Cyklerne står i *garagen*.|الدراجات في الكراج.
+🛖|et|skur|skuret|skure|سقيفة (كوخ أدوات)|Plæneklipperen står i *skuret*.|جزّازة العشب في السقيفة.
+🛖|et|udhus|udhuset|udhuse|ملحق خارجي (مخزن)|Vi har brænde i *udhuset*.|عندنا حطب في الملحق.
+🏡|en|indkørsel|indkørslen|indkørsler|ممرّ السيارة إلى البيت|Der holder en bil i *indkørslen*.|هناك سيارة واقفة في ممرّ البيت.
+🟫|en|flise|flisen|fliser|بلاطة (رصيف/أرضية)|Vi lægger nye *fliser* på terrassen.|نضع بلاطاً جديداً على التراس.
+🛤️|en|havesti|havestien|havestier|ممرّ الحديقة|*Havestien* fører hen til skuret.|ممرّ الحديقة يؤدّي إلى السقيفة.
+🌳|en|hæk|hækken|hække|سياج نباتي|*Hækken* skal klippes.|يجب تشذيب السياج النباتي.
+🚧|et|hegn|hegnet|hegn|سياج|Vi har sat et nyt *hegn* op.|ركّبنا سياجاً جديداً.
+🚪|en|låge|lågen|låger|بوّابة صغيرة|Luk *lågen*, så hunden ikke løber ud.|أغلق البوّابة حتى لا يهرب الكلب.
+🏁|et|stakit|stakittet|stakitter|سياج خشبي (أعمدة)|Et hvidt *stakit* omgiver haven.|سياج خشبي أبيض يحيط بالحديقة.
+🌿|en|græsplæne|græsplænen|græsplæner|مرجة عشب|Børnene leger på *græsplænen*.|الأطفال يلعبون على مرجة العشب.
+💡|en|udendørslampe|udendørslampen|udendørslamper|مصباح خارجي|*Udendørslampen* tænder automatisk.|المصباح الخارجي يضيء تلقائياً.
+🔌|en|udendørsstikkontakt|udendørsstikkontakten|udendørsstikkontakter|مقبس كهرباء خارجي|Vi har en *udendørsstikkontakt* på terrassen.|عندنا مقبس خارجي على التراس.
+🚰|en|udendørshane|udendørshanen|udendørshaner|حنفيّة خارجية|Luk for *udendørshanen* om vinteren.|أغلق الحنفيّة الخارجية في الشتاء.
+🗑️|en|skraldespand|skraldespanden|skraldespande|حاوية القمامة|*Skraldespanden* bliver tømt om tirsdagen.|تُفرّغ حاوية القمامة يوم الثلاثاء.
+☀️|et|solcelleanlæg|solcelleanlægget|solcelleanlæg|منظومة ألواح شمسية|Vi har fået *solcelleanlæg* på taget.|ركّبنا منظومة ألواح شمسية على السقف.
+☀️|et|solpanel|solpanelet|solpaneler|لوح شمسي|Hvert *solpanel* giver 400 watt.|كل لوح شمسي يعطي 400 واط.
+🌡️|en|varmepumpe|varmepumpen|varmepumper|مضخّة حرارية|*Varmepumpen* står bag huset.|المضخّة الحرارية خلف البيت.
+📡|en|parabol|parabolen|paraboler|صحن لاقط (دش)|Der hænger en *parabol* på muren.|هناك صحن لاقط معلّق على الجدار.
+🔦|en|bevægelsessensor|bevægelsessensoren|bevægelsessensorer|حسّاس حركة|Lyset styres af en *bevægelsessensor*.|الضوء يتحكّم به حسّاس حركة.
+🪺|en|kælderskakt|kælderskakten|kælderskakte|فتحة نافذة القبو|Der er vand i *kælderskakten*.|هناك ماء في فتحة نافذة القبو.
+💧|et|dræn|drænet|dræn|نظام تصريف (درين)|Huset har brug for nyt *dræn*.|البيت يحتاج نظام تصريف جديداً.
+🪨|en|grund|grunden|grunde|قطعة أرض (عقار)|Huset ligger på en stor *grund*.|البيت على قطعة أرض كبيرة.
+`, false],
+['hvidevarer','Hvidevarer og apparater','الأجهزة المنزلية الكهربائية',`
+🧊|et|køleskab|køleskabet|køleskabe|ثلاجة|Mælken står i *køleskabet*.|الحليب في الثلاجة.
+❄️|en|fryser|fryseren|frysere|فريزر (مجمّد)|Isen ligger i *fryseren*.|البوظة في الفريزر.
+❄️|en|kummefryser|kummefryseren|kummefrysere|فريزر صندوقي كبير|Vi har en *kummefryser* i kælderen.|عندنا فريزر صندوقي في القبو.
+🧊|et|køle-fryseskab|køle-fryseskabet|køle-fryseskabe|ثلاجة مع فريزر|Det nye *køle-fryseskab* bruger lidt strøm.|الثلاجة الجديدة مع الفريزر تستهلك كهرباء قليلة.
+🧺|en|vaskemaskine|vaskemaskinen|vaskemaskiner|غسالة ملابس|*Vaskemaskinen* er færdig.|الغسالة انتهت.
+🌀|en|tørretumbler|tørretumbleren|tørretumblere|مجفّف ملابس|Læg håndklæderne i *tørretumbleren*.|ضع المناشف في المجفّف.
+🍽️|en|opvaskemaskine|opvaskemaskinen|opvaskemaskiner|غسالة صحون (جلاية)|Tøm *opvaskemaskinen*, tak.|أفرغ غسالة الصحون من فضلك.
+🔥|en|ovn|ovnen|ovne|فرن|Kagen er i *ovnen*.|الكعكة في الفرن.
+🍳|et|komfur|komfuret|komfurer|طبّاخ (فرن مع غاز/مواقد)|Vi har fået nyt *komfur*.|اشترينا طبّاخاً جديداً.
+⭕|en|kogeplade|kogepladen|kogeplader|سطح طبخ كهربائي|Pas på, *kogepladen* er varm.|انتبه، سطح الطبخ ساخن.
+🧲|et|induktionskomfur|induktionskomfuret|induktionskomfurer|طبّاخ تحريضي (إندكشن)|Man skal bruge særlige gryder til *induktionskomfuret*.|يجب استعمال قدور خاصّة للطبّاخ التحريضي.
+💨|en|emhætte|emhætten|emhætter|شفّاط المطبخ|Tænd for *emhætten*, når du steger.|شغّل الشفّاط عندما تقلي.
+📦|en|mikrobølgeovn|mikrobølgeovnen|mikrobølgeovne|مايكرويف|Varm maden i *mikrobølgeovnen*.|سخّن الطعام في المايكرويف.
+🫖|en|elkedel|elkedlen|elkedler|غلاية كهربائية|*Elkedlen* koger vandet på et minut.|الغلاية تغلي الماء في دقيقة.
+🍞|en|brødrister|brødristeren|brødristere|محمّصة خبز|Brødet sidder fast i *brødristeren*.|الخبز عالق في المحمّصة.
+☕|en|kaffemaskine|kaffemaskinen|kaffemaskiner|ماكينة قهوة|*Kaffemaskinen* skal afkalkes.|ماكينة القهوة تحتاج إزالة الكلس.
+🥤|en|blender|blenderen|blendere|خلّاط|Jeg laver smoothie i *blenderen*.|أحضّر سموذي في الخلّاط.
+🥣|en|røremaskine|røremaskinen|røremaskiner|عجّانة (خلّاط عجين)|Dejen æltes i *røremaskinen*.|يُعجن العجين في العجّانة.
+🔪|en|foodprocessor|foodprocessoren|foodprocessorer|محضّرة طعام (فود بروسيسور)|Hak løgene i *foodprocessoren*.|افرم البصل في محضّرة الطعام.
+🍟|en|airfryer|airfryeren|airfryere|قلّاية هوائية|Pommes frites bliver sprøde i *airfryeren*.|البطاطا المقليّة تصبح مقرمشة في القلّاية الهوائية.
+🍚|en|riskoger|riskogeren|riskogere|طبّاخة أرز|Risene er færdige i *riskogeren*.|الأرز جاهز في طبّاخة الأرز.
+🧃|en|juicepresser|juicepresseren|juicepressere|عصّارة|Jeg presser appelsiner i *juicepresseren*.|أعصر البرتقال في العصّارة.
+🧹|en|støvsuger|støvsugeren|støvsugere|مكنسة كهربائية|*Støvsugeren* larmer meget.|المكنسة الكهربائية تُحدث ضجيجاً كبيراً.
+🤖|en|robotstøvsuger|robotstøvsugeren|robotstøvsugere|مكنسة روبوت|*Robotstøvsugeren* gør rent, mens vi er på arbejde.|مكنسة الروبوت تنظّف ونحن في العمل.
+👕|et|strygejern|strygejernet|strygejern|مكواة|Pas på, *strygejernet* er varmt.|انتبه، المكواة ساخنة.
+💨|en|hårtørrer|hårtørreren|hårtørrere|مجفّف شعر (سشوار)|Hvor er *hårtørreren*?|أين مجفّف الشعر؟
+🪒|en|barbermaskine|barbermaskinen|barbermaskiner|ماكينة حلاقة|*Barbermaskinen* skal oplades.|ماكينة الحلاقة تحتاج شحناً.
+🪥|en|eltandbørste|eltandbørsten|eltandbørster|فرشاة أسنان كهربائية|Børnene har fået *eltandbørster*.|الأطفال حصلوا على فراشي أسنان كهربائية.
+🌬️|en|ventilator|ventilatoren|ventilatorer|مروحة|Tænd for *ventilatoren*, det er varmt.|شغّل المروحة، الجو حار.
+🔥|en|radiator|radiatoren|radiatorer|مدفأة (رادياتير)|Skru op for *radiatoren*.|ارفع حرارة المدفأة.
+🔥|et|elvarmeapparat|elvarmeapparatet|elvarmeapparater|دفاية كهربائية|Vi bruger et *elvarmeapparat* i skuret.|نستعمل دفاية كهربائية في السقيفة.
+💧|en|affugter|affugteren|affugtere|جهاز إزالة الرطوبة|Vi har en *affugter* i kælderen.|عندنا جهاز إزالة الرطوبة في القبو.
+🌫️|en|luftrenser|luftrenseren|luftrensere|منقّي هواء|*Luftrenseren* hjælper mod allergi.|منقّي الهواء يساعد ضدّ الحساسية.
+🚿|en|vandvarmer|vandvarmeren|vandvarmere|سخّان ماء|*Vandvarmeren* er gået i stykker.|سخّان الماء تعطّل.
+🧵|en|symaskine|symaskinen|symaskiner|ماكينة خياطة|Mor syr gardiner på *symaskinen*.|أمي تخيط الستائر على ماكينة الخياطة.
+📺|et|fjernsyn|fjernsynet|fjernsyn|تلفاز|Sluk for *fjernsynet* nu.|أطفئ التلفاز الآن.
+🔊|en|højttaler|højttaleren|højttalere|سمّاعة (مكبّر صوت)|Musikken kommer fra *højttaleren*.|الموسيقى تخرج من السمّاعة.
+🎮|en|spillekonsol|spillekonsollen|spillekonsoller|جهاز ألعاب|Børnene spiller på *spillekonsollen*.|الأطفال يلعبون على جهاز الألعاب.
+🔔|en|røgalarm|røgalarmen|røgalarmer|إنذار دخان|Test *røgalarmen* hver måned.|اختبر إنذار الدخان كل شهر.
+🔌|en|forlængerledning|forlængerledningen|forlængerledninger|تمديدة كهرباء (وصلة)|Vi skal bruge en *forlængerledning*.|نحتاج تمديدة كهرباء.
+🔋|en|oplader|opladeren|opladere|شاحن|Har du en *oplader* til min telefon?|هل عندك شاحن لهاتفي؟
+`, true],
+['bildele','Bilens dele','أجزاء السيارة بالتفصيل',`
+🚗|en|motor|motoren|motorer|محرّك|*Motoren* starter ikke.|المحرّك لا يشتغل.
+🚗|en|motorhjelm|motorhjelmen|motorhjelme|غطاء المحرّك (الكبوت)|Åbn *motorhjelmen*.|افتح غطاء المحرّك.
+🧳|et|bagagerum|bagagerummet|bagagerum|صندوق السيارة الخلفي|Kufferterne ligger i *bagagerummet*.|الحقائب في صندوق السيارة.
+🛡️|en|kofanger|kofangeren|kofangere|صدّام|*Kofangeren* er bulet.|الصدّام مبعوج.
+🪟|en|forrude|forruden|forruder|الزجاج الأمامي|Der er en revne i *forruden*.|هناك شقّ في الزجاج الأمامي.
+🪟|en|bagrude|bagruden|bagruder|الزجاج الخلفي|*Bagruden* er dugget.|الزجاج الخلفي مغطّى بالبخار.
+🪟|en|sidespejl|sidespejlet|sidespejle|مرآة جانبية|*Sidespejlet* er knækket.|المرآة الجانبية مكسورة.
+🪞|et|bakspejl|bakspejlet|bakspejle|مرآة الرؤية الخلفية (الداخلية)|Kig i *bakspejlet*, før du bakker.|انظر في المرآة الخلفية قبل أن ترجع.
+🌧️|en|vinduesvisker|vinduesviskeren|vinduesviskere|مسّاحة الزجاج|*Vinduesviskerne* skal skiftes.|يجب تغيير المسّاحات.
+💧|en|sprinklervæske|sprinklervæsken|—|سائل غسيل الزجاج|Husk at fylde *sprinklervæske* på.|تذكّر أن تعبّئ سائل غسيل الزجاج.
+💡|en|forlygte|forlygten|forlygter|المصباح الأمامي|Den ene *forlygte* virker ikke.|أحد المصباحين الأماميين لا يعمل.
+🔴|en|baglygte|baglygten|baglygter|المصباح الخلفي|*Baglygten* er gået.|المصباح الخلفي احترق.
+🟠|et|blinklys|blinklyset|blinklys|غمّاز (إشارة)|Husk at bruge *blinklyset*.|تذكّر أن تستعمل الغمّاز.
+🌫️|en|tågelygte|tågelygten|tågelygter|مصباح الضباب|Tænd *tågelygterne* i tåge.|أشعل مصابيح الضباب في الضباب.
+🔢|en|nummerplade|nummerpladen|nummerplader|لوحة الأرقام|Politiet noterede *nummerpladen*.|الشرطة سجّلت لوحة الأرقام.
+🛞|et|dæk|dækket|dæk|إطار|Jeg er punkteret, *dækket* er fladt.|إطاري مثقوب، الإطار فارغ.
+❄️|et|vinterdæk|vinterdækket|vinterdæk|إطار شتوي|Vi skifter til *vinterdæk* i november.|نبدّل إلى الإطارات الشتوية في نوفمبر.
+🛞|en|fælg|fælgen|fælge|جنط|Bilen har nye *fælge*.|السيارة لها جنوط جديدة.
+🛞|et|reservehjul|reservehjulet|reservehjul|إطار احتياطي|*Reservehjulet* ligger under gulvet i bagagerummet.|الإطار الاحتياطي تحت أرضية الصندوق.
+🔧|en|donkraft|donkraften|donkrafte|رافعة السيارة (جك)|Vi skal bruge en *donkraft* for at skifte hjul.|نحتاج رافعة لتغيير الإطار.
+🎡|et|rat|rattet|rat|مقود|Hold begge hænder på *rattet*.|أبقِ يديك الاثنتين على المقود.
+🦶|en|speeder|speederen|speedere|دوّاسة البنزين|Han trådte hårdt på *speederen*.|داس بقوّة على دوّاسة البنزين.
+🛑|en|bremse|bremsen|bremser|فرامل|*Bremserne* hviner.|الفرامل تصفّر.
+🛑|en|bremseklods|bremseklodsen|bremseklodser|فحمة الفرامل|*Bremseklodserne* er slidte.|فحمات الفرامل مهترئة.
+💿|en|bremseskive|bremseskiven|bremseskiver|قرص الفرامل (ديسك)|Mekanikeren skiftede *bremseskiverne*.|الميكانيكي غيّر أقراص الفرامل.
+🅿️|en|håndbremse|håndbremsen|håndbremser|فرامل اليد|Træk *håndbremsen*, når du parkerer.|اسحب فرامل اليد عندما تركن.
+🦶|en|kobling|koblingen|koblinger|دوّاسة الكلتش (القابض)|Tryk *koblingen* helt ned.|اضغط الكلتش حتى النهاية.
+🕹️|et|gear|gearet|gear|غيار (ناقل الحركة)|Sæt bilen i første *gear*.|ضع السيارة على الغيار الأول.
+🕹️|en|gearstang|gearstangen|gearstænger|عصا الغيار|Hånden på *gearstangen*.|اليد على عصا الغيار.
+⚙️|en|gearkasse|gearkassen|gearkasser|علبة السرعة (الجير)|*Gearkassen* skal repareres.|علبة السرعة تحتاج تصليحاً.
+⚙️|et|automatgear|automatgearet|automatgear|ناقل حركة أوتوماتيكي|Jeg kører kun bil med *automatgear*.|أقود فقط سيارات أوتوماتيك.
+📟|et|instrumentbræt|instrumentbrættet|instrumentbrætter|لوحة القيادة (التابلوه)|Der lyser en lampe på *instrumentbrættet*.|هناك ضوء مشتعل في لوحة القيادة.
+⏱️|et|speedometer|speedometeret|speedometre|عدّاد السرعة|Kig på *speedometeret*.|انظر إلى عدّاد السرعة.
+⛽|en|benzintank|benzintanken|benzintanke|خزّان الوقود|*Benzintanken* er næsten tom.|خزّان الوقود شبه فارغ.
+⛽|en|tankdæksel|tankdækslet|tankdæksler|غطاء خزّان الوقود|*Tankdækslet* sidder i højre side.|غطاء الخزّان في الجهة اليمنى.
+🔋|et|bilbatteri|bilbatteriet|bilbatterier|بطارية السيارة|*Bilbatteriet* er fladt.|بطارية السيارة فارغة.
+🔌|et|ladestik|ladestikket|ladestik|قابس الشحن (لسيارة كهربائية)|Sæt *ladestikket* i bilen.|أدخل قابس الشحن في السيارة.
+💨|en|udstødning|udstødningen|udstødninger|عادم (إشكمان)|Der kommer sort røg ud af *udstødningen*.|يخرج دخان أسود من العادم.
+🔇|en|lyddæmper|lyddæmperen|lyddæmpere|كاتم الصوت|*Lyddæmperen* er rustet.|كاتم الصوت صدئ.
+🛢️|en|motorolie|motorolien|—|زيت المحرّك|Tjek *motorolien* hver måned.|افحص زيت المحرّك كل شهر.
+💧|en|kølervæske|kølervæsken|—|سائل التبريد|Vi mangler *kølervæske*.|ينقصنا سائل التبريد.
+🌡️|en|køler|køleren|kølere|رديتر (المبرّد)|*Køleren* er utæt.|الرديتر يسرّب.
+🌀|en|kilerem|kileremmen|kileremme|سير المحرّك|*Kileremmen* knirker.|سير المحرّك يصرّ.
+⚡|et|tændrør|tændrøret|tændrør|بوجيه (شمعة الاحتراق)|Han skiftede alle *tændrør*.|غيّر كل البوجيهات.
+🧽|et|luftfilter|luftfilteret|luftfiltre|فلتر الهواء|*Luftfilteret* er beskidt.|فلتر الهواء متّسخ.
+🧽|et|oliefilter|oliefilteret|oliefiltre|فلتر الزيت|Vi skifter *oliefilter* ved hvert service.|نغيّر فلتر الزيت في كل صيانة.
+🔩|en|støddæmper|støddæmperen|støddæmpere|مساعد (ممتصّ الصدمات)|*Støddæmperne* er slidte.|المساعدات مهترئة.
+🔩|en|aksel|akslen|aksler|محور (أكس)|Bilen har en bøjet *aksel*.|السيارة فيها محور مثني.
+💺|et|sæde|sædet|sæder|مقعد|Juster *sædet*, før du kører.|اضبط المقعد قبل أن تقود.
+🪢|en|sikkerhedssele|sikkerhedsselen|sikkerhedsseler|حزام الأمان|Spænd *sikkerhedsselen*!|اربط حزام الأمان!
+🎈|en|airbag|airbaggen|airbags|وسادة هوائية|*Airbaggen* blev udløst ved ulykken.|انفتحت الوسادة الهوائية في الحادث.
+👶|et|autostol|autostolen|autostole|كرسي سيارة للأطفال|Barnet skal sidde i en *autostol*.|يجب أن يجلس الطفل في كرسي السيارة.
+📯|et|horn|hornet|horn|زمّور (بوق)|Han dyttede med *hornet*.|ضغط على الزمّور.
+❄️|et|klimaanlæg|klimaanlægget|klimaanlæg|مكيّف|*Klimaanlægget* virker ikke.|المكيّف لا يعمل.
+🧭|en|gps|gps'en|gps'er|جهاز ملاحة|*GPS'en* siger, vi skal dreje til venstre.|جهاز الملاحة يقول يجب أن ننعطف يساراً.
+🔑|en|bilnøgle|bilnøglen|bilnøgler|مفتاح السيارة|Jeg kan ikke finde *bilnøglen*.|لا أجد مفتاح السيارة.
+🚪|en|bildør|bildøren|bildøre|باب السيارة|Luk *bildøren* forsigtigt.|أغلق باب السيارة بلطف.
+🪝|et|anhængertræk|anhængertrækket|anhængertræk|خطّاف سحب المقطورة|Bilen har *anhængertræk*.|للسيارة خطّاف سحب.
+🛻|en|trailer|traileren|trailere|مقطورة صغيرة|Vi har lejet en *trailer*.|استأجرنا مقطورة.
+🧳|en|tagbagagebærer|tagbagagebæreren|tagbagagebærere|حامل أمتعة فوق السقف|Kufferten er på *tagbagagebæreren*.|الحقيبة على حامل السقف.
+🏷️|et|syn|synet|syn|الفحص الدوري للسيارة|Bilen skal til *syn* i maj.|السيارة يجب أن تدخل الفحص الدوري في مايو.
+🧾|en|registreringsattest|registreringsattesten|registreringsattester|رخصة تسجيل السيارة|Husk *registreringsattesten* i bilen.|تذكّر رخصة السيارة في السيارة.
+`, true],
+['hospital','Hospitalet','المستشفى: الأقسام والأدوات',`
+🏥|en|skadestue|skadestuen|skadestuer|قسم الطوارئ|Han blev kørt på *skadestuen*.|نُقل إلى الطوارئ.
+🏥|en|akutmodtagelse|akutmodtagelsen|akutmodtagelser|استقبال الحالات العاجلة|Vi ventede to timer på *akutmodtagelsen*.|انتظرنا ساعتين في استقبال الطوارئ.
+🛏️|en|afdeling|afdelingen|afdelinger|قسم (في المستشفى)|Hun ligger på *afdeling* B3.|هي في القسم B3.
+🛏️|en|sengestue|sengestuen|sengestuer|غرفة مرضى|Der er fire senge på *sengestuen*.|هناك أربعة أسرّة في غرفة المرضى.
+🩺|en|operationsstue|operationsstuen|operationsstuer|غرفة العمليات|Patienten køres ind på *operationsstuen*.|يُدخل المريض إلى غرفة العمليات.
+🫀|en|intensivafdeling|intensivafdelingen|intensivafdelinger|العناية المركّزة|Han lå tre dage på *intensivafdelingen*.|بقي ثلاثة أيام في العناية المركّزة.
+👶|en|fødeafdeling|fødeafdelingen|fødeafdelinger|قسم الولادة|Vi skal på *fødeafdelingen* nu!|يجب أن نذهب إلى قسم الولادة الآن!
+🧒|en|børneafdeling|børneafdelingen|børneafdelinger|قسم الأطفال|*Børneafdelingen* er på femte sal.|قسم الأطفال في الطابق الخامس.
+🩻|en|røntgenafdeling|røntgenafdelingen|røntgenafdelinger|قسم الأشعة|Gå til *røntgenafdelingen* i kælderen.|اذهب إلى قسم الأشعة في القبو.
+🧪|et|laboratorium|laboratoriet|laboratorier|مختبر|Prøven sendes til *laboratoriet*.|تُرسل العيّنة إلى المختبر.
+🏥|et|ambulatorium|ambulatoriet|ambulatorier|عيادة خارجية في المستشفى|Du skal møde i *ambulatoriet* kl. 9.|يجب أن تحضر إلى العيادة الخارجية الساعة 9.
+🧑‍⚕️|en|overlæge|overlægen|overlæger|طبيب استشاري (كبير الأطباء)|*Overlægen* kommer på stuegang.|الطبيب الاستشاري يمرّ على المرضى.
+🧑‍⚕️|en|reservelæge|reservelægen|reservelæger|طبيب مقيم|*Reservelægen* tog imod ham.|الطبيب المقيم استقبله.
+🧑‍⚕️|en|kirurg|kirurgen|kirurger|جرّاح|*Kirurgen* er meget erfaren.|الجرّاح ذو خبرة كبيرة.
+💉|en|anæstesilæge|anæstesilægen|anæstesilæger|طبيب التخدير|*Anæstesilægen* forklarede bedøvelsen.|طبيب التخدير شرح التخدير.
+🧑‍⚕️|en|portør|portøren|portører|ناقل المرضى|En *portør* kørte ham i kørestol.|ناقل المرضى دفعه في الكرسي المتحرّك.
+🛏️|en|hospitalsseng|hospitalssengen|hospitalssenge|سرير مستشفى|*Hospitalssengen* kan hæves og sænkes.|سرير المستشفى يمكن رفعه وخفضه.
+♿|en|kørestol|kørestolen|kørestole|كرسي متحرّك|Han sidder i *kørestol* efter ulykken.|يجلس في كرسي متحرّك بعد الحادث.
+🛏️|en|båre|båren|bårer|نقّالة|De bar ham ud på en *båre*.|حملوه على نقّالة.
+🦯|en|krykke|krykken|krykker|عكّاز|Hun går med *krykker* i seks uger.|تمشي بالعكّازات ستة أسابيع.
+💧|et|drop|droppet|drop|محلول وريدي (مغذّي)|Han fik væske i *drop*.|أخذ سوائل بالمغذّي.
+💉|en|kanyle|kanylen|kanyler|إبرة (كانيولا)|Sygeplejersken lagde en *kanyle* i armen.|الممرّضة وضعت كانيولا في الذراع.
+💉|en|sprøjte|sprøjten|sprøjter|حقنة|Du får en *sprøjte* i armen.|ستأخذ حقنة في الذراع.
+🌡️|et|termometer|termometeret|termometre|ميزان حرارة|*Termometeret* viser 39 grader.|ميزان الحرارة يُظهر 39 درجة.
+🩺|et|stetoskop|stetoskopet|stetoskoper|سمّاعة الطبيب|Lægen lyttede med *stetoskopet*.|الطبيب استمع بالسمّاعة.
+🩹|en|forbinding|forbindingen|forbindinger|ضماد (تضميد)|*Forbindingen* skal skiftes i morgen.|يجب تغيير الضماد غداً.
+🦴|en|gips|gipsen|—|جبيرة جبس|Hun har armen i *gips*.|ذراعها في الجبس.
+🧵|et|sting|stinget|sting|غرزة (قُطبة)|Såret blev syet med fem *sting*.|خيط الجرح بخمس غرز.
+🫁|en|iltmaske|iltmasken|iltmasker|قناع أكسجين|Han fik en *iltmaske* på.|وضعوا له قناع أكسجين.
+📈|en|hjertemonitor|hjertemonitoren|hjertemonitorer|جهاز مراقبة القلب|*Hjertemonitoren* bipper.|جهاز مراقبة القلب يصفّر.
+⚡|en|hjertestarter|hjertestarteren|hjertestartere|جهاز إنعاش القلب|Der hænger en *hjertestarter* ved indgangen.|هناك جهاز إنعاش معلّق عند المدخل.
+🧾|en|journal|journalen|journaler|ملفّ المريض الطبّي|Lægen læste i *journalen*.|الطبيب قرأ في ملفّ المريض.
+🧾|en|henvisning|henvisningen|henvisninger|إحالة طبية|Du skal have en *henvisning* fra din læge.|تحتاج إحالة من طبيبك.
+💊|en|recept|recepten|recepter|وصفة طبية|Lægen sender *recepten* til apoteket.|الطبيب يرسل الوصفة إلى الصيدلية.
+📋|en|indlæggelse|indlæggelsen|indlæggelser|دخول المستشفى (تنويم)|*Indlæggelsen* varede en uge.|استمرّ التنويم أسبوعاً.
+📋|en|udskrivelse|udskrivelsen|udskrivelser|الخروج من المستشفى|*Udskrivelsen* sker i morgen formiddag.|الخروج من المستشفى غداً قبل الظهر.
+🔪|en|operation|operationen|operationer|عملية جراحية|*Operationen* gik godt.|العملية نجحت.
+💤|en|bedøvelse|bedøvelsen|bedøvelser|تخدير|Du får fuld *bedøvelse*.|ستأخذ تخديراً كاملاً.
+🕐|en|stuegang|stuegangen|stuegange|جولة الأطباء على المرضى|*Stuegangen* er kl. 10.|جولة الأطباء الساعة 10.
+🍽️|en|besøgstid|besøgstiden|besøgstider|وقت الزيارة|*Besøgstiden* slutter kl. 20.|وقت الزيارة ينتهي الساعة 20.
+`, true],
+['tidpunkter','Dagens tider','أوقات اليوم بالساعات',`
+🌅|en|morgen|morgenen|morgener|صباح (تقريباً من 6 إلى 9)|Jeg drikker kaffe hver *morgen*.|أشرب القهوة كل صباح.
+🌄|en|tidlig morgen|den tidlige morgen|—|الصباح الباكر (قبل 6 تقريباً)|Bageren starter *tidlig morgen*.|الخبّاز يبدأ في الصباح الباكر.
+🌤️|en|formiddag|formiddagen|formiddage|قبل الظهر (تقريباً من 9 إلى 12)|Vi mødes i morgen *formiddag* kl. 10.|نلتقي غداً قبل الظهر الساعة 10.
+🕛|en|middag|middagen|middage|الظهر (حوالي الساعة 12)، وأيضاً: وجبة العشاء الرئيسية|Ved *middagstid* spiser vi frokost.|وقت الظهر نتناول الغداء.
+🕛|en|middagstid|middagstiden|—|وقت الظهر (12–13 تقريباً)|Butikken lukker ved *middagstid*.|المتجر يغلق وقت الظهر.
+🥪|en|frokosttid|frokosttiden|—|وقت الغداء (11:30–13 تقريباً)|Vi ses i *frokosttiden*.|نلتقي في وقت الغداء.
+☀️|en|eftermiddag|eftermiddagen|eftermiddage|بعد الظهر (تقريباً من 12 إلى 17/18)|Jeg henter børnene om *eftermiddagen* kl. 16.|آخذ الأطفال بعد الظهر الساعة 16.
+☕|en|sen eftermiddag|den sene eftermiddag|—|آخر بعد الظهر (15–18 تقريباً)|Vi går en tur sidst på *eftermiddagen*.|نتمشّى في آخر بعد الظهر.
+🌆|en|aften|aftenen|aftener|مساء (تقريباً من 18 إلى 23)|I *aften* ser vi film.|الليلة (هذا المساء) نشاهد فيلماً.
+🍽️|en|aftensmad|aftensmaden|—|عشاء (17:30–19 تقريباً عند الدنماركيين)|Vi spiser *aftensmad* kl. 18.|نتناول العشاء الساعة 18.
+🌙|en|nat|natten|nætter|ليل (تقريباً من 23 إلى 6)|Jeg sov dårligt i *nat*.|نمت بشكل سيئ الليلة الماضية.
+🕛|en|midnat|midnatten|—|منتصف الليل (الساعة 00:00)|Festen sluttede ved *midnat*.|انتهت الحفلة عند منتصف الليل.
+🌃|en|sen aften|den sene aften|—|آخر المساء (21–23 تقريباً)|Han ringede *sent om aftenen*.|اتصل في وقت متأخّر من المساء.
+🌅|en|solopgang|solopgangen|solopgange|شروق الشمس|Vi så *solopgangen* ved stranden.|رأينا شروق الشمس عند الشاطئ.
+🌇|en|solnedgang|solnedgangen|solnedgange|غروب الشمس|*Solnedgangen* var smuk.|كان الغروب جميلاً.
+🌗|en|skumring|skumringen|—|الغسق (وقت الغروب والظلام)|I *skumringen* tænder vi lys.|في الغسق نشعل الشموع.
+⏰|et|døgn|døgnet|døgn|يوم كامل (24 ساعة)|Butikken har åbent hele *døgnet*.|المتجر مفتوح طوال الأربع والعشرين ساعة.
+📆|en|hverdag|hverdagen|hverdage|يوم عمل عادي (الإثنين–الجمعة)|Bussen kører hvert tiende minut på *hverdage*.|الحافلة تمرّ كل عشر دقائق في أيام العمل.
+🎉|en|weekend|weekenden|weekender|عطلة نهاية الأسبوع (السبت والأحد)|Hvad skal du i *weekenden*?|ماذا ستفعل في عطلة نهاية الأسبوع؟
+📅|en|helligdag|helligdagen|helligdage|عطلة رسمية|Butikkerne er lukket på *helligdage*.|المتاجر مغلقة في العطل الرسمية.
+🕐|et|kvarter|kvarteret|kvarterer|ربع ساعة (15 دقيقة)|Toget kommer om et *kvarter*.|القطار يأتي بعد ربع ساعة.
+🕧|en|halv time|den halve time|—|نصف ساعة|Det tager en *halv time*.|يستغرق نصف ساعة.
+`, true],
+['sygdomme2','Flere sygdomme','أمراض إضافية',`
+🤧|en|forkølelse|forkølelsen|forkølelser|زكام (نزلة برد)|Jeg har fået en *forkølelse*.|أصابني زكام.
+🤒|en|influenza|influenzaen|—|إنفلونزا|Han ligger i sengen med *influenza*.|هو في السرير بالإنفلونزا.
+😷|en|halsbetændelse|halsbetændelsen|halsbetændelser|التهاب الحلق (اللوزتين)|Hun har *halsbetændelse* og feber.|عندها التهاب حلق وحرارة.
+👂|en|mellemørebetændelse|mellemørebetændelsen|mellemørebetændelser|التهاب الأذن الوسطى|Børn får tit *mellemørebetændelse*.|الأطفال يصابون كثيراً بالتهاب الأذن الوسطى.
+👃|en|bihulebetændelse|bihulebetændelsen|bihulebetændelser|التهاب الجيوب الأنفية|*Bihulebetændelse* giver hovedpine.|التهاب الجيوب يسبّب صداعاً.
+🫁|en|lungebetændelse|lungebetændelsen|lungebetændelser|التهاب رئوي|Han blev indlagt med *lungebetændelse*.|دخل المستشفى بالتهاب رئوي.
+🫁|en|bronkitis|bronkitissen|—|التهاب القصبات|Rygere får ofte *bronkitis*.|المدخّنون يصابون غالباً بالتهاب القصبات.
+🫁|en|astma|astmaen|—|ربو|Hun bruger inhalator mod sin *astma*.|تستعمل بخّاخاً ضدّ الربو.
+🫁|en|KOL|KOL'en|—|الانسداد الرئوي المزمن|*KOL* skyldes ofte rygning.|الانسداد الرئوي المزمن سببه غالباً التدخين.
+👁️|en|øjenbetændelse|øjenbetændelsen|øjenbetændelser|التهاب العين|Han har *øjenbetændelse* og røde øjne.|عنده التهاب عين وعيناه حمراوان.
+👁️|en|grå stær|den grå stær|—|ساد العين (الماء الأبيض)|Bedstemor skal opereres for *grå stær*.|الجدّة ستُجرى لها عملية الماء الأبيض.
+👁️|en|grøn stær|den grønne stær|—|زرق العين (الماء الأزرق)|*Grøn stær* kan skade synsnerven.|الماء الأزرق قد يضرّ بعصب البصر.
+🦷|en|tandpine|tandpinen|—|ألم الأسنان|Jeg har frygtelig *tandpine*.|عندي ألم أسنان رهيب.
+🦷|en|paradentose|paradentosen|—|التهاب دواعم السنّ|*Paradentose* kan få tænderne til at løsne sig.|التهاب دواعم السنّ قد يجعل الأسنان تتخلخل.
+🫃|en|mavepine|mavepinen|—|ألم البطن|Barnet har *mavepine*.|الطفل عنده ألم في البطن.
+🚽|en|diarré|diarréen|—|إسهال|Han har haft *diarré* i to dage.|عنده إسهال منذ يومين.
+🚽|en|forstoppelse|forstoppelsen|—|إمساك|Fibre hjælper mod *forstoppelse*.|الألياف تساعد ضدّ الإمساك.
+🤮|en|maveinfluenza|maveinfluenzaen|—|نزلة معوية|Hele familien har *maveinfluenza*.|العائلة كلها مصابة بنزلة معوية.
+🔥|en|halsbrand|halsbranden|—|حرقة المعدة|Stærk mad giver mig *halsbrand*.|الطعام الحار يسبّب لي حرقة المعدة.
+🫃|et|mavesår|mavesåret|mavesår|قرحة المعدة|Han har fået konstateret *mavesår*.|شُخّصت عنده قرحة المعدة.
+🫃|en|blindtarmsbetændelse|blindtarmsbetændelsen|blindtarmsbetændelser|التهاب الزائدة الدودية|Hun blev opereret for *blindtarmsbetændelse*.|أُجريت لها عملية الزائدة.
+🪨|en|galdesten|galdestenen|galdesten|حصى المرارة|*Galdesten* gør meget ondt.|حصى المرارة مؤلمة جداً.
+🪨|en|nyresten|nyrestenen|nyresten|حصى الكلى|Han havde *nyresten* og stærke smerter.|كان عنده حصى في الكلى وآلام شديدة.
+🚻|en|blærebetændelse|blærebetændelsen|blærebetændelser|التهاب المثانة|Drik meget vand ved *blærebetændelse*.|اشرب ماء كثيراً عند التهاب المثانة.
+🫘|en|nyresvigt|nyresvigtet|—|فشل كلوي|Patienter med *nyresvigt* skal i dialyse.|مرضى الفشل الكلوي يحتاجون غسيل الكلى.
+🩸|en|sukkersyge|sukkersygen|—|داء السكّري|*Sukkersyge* kaldes også diabetes.|داء السكّري يسمّى أيضاً diabetes.
+🩸|en|diabetes|diabetessen|—|السكّري|Han har *diabetes* type 2.|عنده سكّري من النوع الثاني.
+❤️|et|forhøjet blodtryk|det forhøjede blodtryk|—|ارتفاع ضغط الدم|*Forhøjet blodtryk* øger risikoen for blodpropper.|ارتفاع الضغط يزيد خطر الجلطات.
+❤️|en|blodprop|blodproppen|blodpropper|جلطة|Han fik en *blodprop* i hjertet.|أصيب بجلطة في القلب.
+🧠|en|hjerneblødning|hjerneblødningen|hjerneblødninger|نزيف في الدماغ|*Hjerneblødning* er meget alvorligt.|النزيف الدماغي خطير جداً.
+🧠|et|slagtilfælde|slagtilfældet|slagtilfælde|سكتة دماغية|Ring 112 ved mistanke om *slagtilfælde*.|اتصل بـ 112 عند الشكّ بسكتة دماغية.
+❤️|en|hjertesvigt|hjertesvigtet|—|قصور القلب|Hun lever med *hjertesvigt*.|تعيش مع قصور القلب.
+❤️|et|hjerteanfald|hjerteanfaldet|hjerteanfald|نوبة قلبية|Han fik et *hjerteanfald* på arbejdet.|أصيب بنوبة قلبية في العمل.
+❤️|en|hjerterytmeforstyrrelse|hjerterytmeforstyrrelsen|hjerterytmeforstyrrelser|اضطراب نظم القلب|*Hjerterytmeforstyrrelser* kan behandles med medicin.|اضطراب نظم القلب يمكن علاجه بالدواء.
+🩸|en|blodmangel|blodmanglen|—|فقر الدم (أنيميا)|Jernmangel kan give *blodmangel*.|نقص الحديد قد يسبّب فقر الدم.
+🩸|et|højt kolesterol|det høje kolesterol|—|ارتفاع الكوليسترول|Han spiser sundt pga. *højt kolesterol*.|يأكل صحّياً بسبب ارتفاع الكوليسترول.
+🎗️|en|kræft|kræften|—|سرطان|Hun er blevet rask efter *kræft*.|شُفيت بعد السرطان.
+🎗️|en|leukæmi|leukæmien|—|سرطان الدم (لوكيميا)|*Leukæmi* behandles med kemoterapi.|سرطان الدم يُعالج بالكيماوي.
+🎗️|en|brystkræft|brystkræften|—|سرطان الثدي|Kvinder tilbydes screening for *brystkræft*.|تُعرض على النساء فحوص لسرطان الثدي.
+🎗️|en|lungekræft|lungekræften|—|سرطان الرئة|Rygning er den største årsag til *lungekræft*.|التدخين أكبر سبب لسرطان الرئة.
+🎗️|en|tarmkræft|tarmkræften|—|سرطان الأمعاء|Der er screening for *tarmkræft* fra 50 år.|هناك فحص لسرطان الأمعاء من عمر 50.
+🎗️|en|prostatakræft|prostatakræften|—|سرطان البروستاتا|*Prostatakræft* rammer mest ældre mænd.|سرطان البروستاتا يصيب غالباً الرجال المسنّين.
+🧬|en|tumor|tumoren|tumorer|ورم|Lægerne fandt en lille *tumor*.|الأطباء وجدوا ورماً صغيراً.
+🦴|en|gigt|gigten|—|روماتيزم (التهاب المفاصل)|Bedstefar har *gigt* i knæene.|الجدّ عنده روماتيزم في الركبتين.
+🦴|en|leddegigt|leddegigten|—|التهاب المفاصل الروماتويدي|*Leddegigt* gør leddene hævede.|التهاب المفاصل الروماتويدي يجعل المفاصل متورّمة.
+🦴|en|slidgigt|slidgigten|—|خشونة المفاصل|Hun har *slidgigt* i hoften.|عندها خشونة في الورك.
+🦴|en|knogleskørhed|knogleskørheden|—|هشاشة العظام|Ældre kvinder får ofte *knogleskørhed*.|النساء المسنّات يصبن غالباً بهشاشة العظام.
+🦴|et|knoglebrud|knoglebruddet|knoglebrud|كسر في العظم|Han har et *knoglebrud* i armen.|عنده كسر في الذراع.
+🦶|en|forstuvning|forstuvningen|forstuvninger|التواء (ملخ)|Jeg har en *forstuvning* i anklen.|عندي التواء في الكاحل.
+🔙|en|diskusprolaps|diskusprolapsen|diskusprolapser|انزلاق غضروفي (ديسك)|Han kan ikke arbejde pga. *diskusprolaps*.|لا يستطيع العمل بسبب الانزلاق الغضروفي.
+🔙|et|hekseskud|hekseskuddet|hekseskud|ألم مفاجئ أسفل الظهر (لمباغو)|Jeg fik et *hekseskud*, da jeg løftede kassen.|أصابني ألم مفاجئ في الظهر عندما رفعت الصندوق.
+🧠|en|migræne|migrænen|—|صداع نصفي (شقيقة)|Hun ligger i mørke med *migræne*.|هي مستلقية في الظلام بسبب الشقيقة.
+🧠|en|hjernerystelse|hjernerystelsen|hjernerystelser|ارتجاج في الدماغ|Han fik *hjernerystelse* efter faldet.|أصيب بارتجاج في الدماغ بعد السقوط.
+🧠|en|epilepsi|epilepsien|—|صرع|Hun tager medicin mod *epilepsi*.|تأخذ دواء ضدّ الصرع.
+🧠|en|demens|demensen|—|خرف|Hans mor har *demens*.|والدته مصابة بالخرف.
+🧠|en|Alzheimers|Alzheimers|—|مرض الزهايمر|*Alzheimers* er den mest almindelige form for demens.|الزهايمر هو أكثر أشكال الخرف شيوعاً.
+🧠|en|Parkinsons|Parkinsons|—|مرض باركنسون|*Parkinsons* giver rystelser.|مرض باركنسون يسبّب الرعشة.
+🧠|en|sclerose|sclerosen|—|التصلّب المتعدّد|*Sclerose* rammer nervesystemet.|التصلّب المتعدّد يصيب الجهاز العصبي.
+😔|en|depression|depressionen|depressioner|اكتئاب|*Depression* kan behandles.|الاكتئاب يمكن علاجه.
+😰|en|angst|angsten|—|قلق (اضطراب القلق)|Hun går til psykolog pga. *angst*.|تذهب إلى أخصائي نفسي بسبب القلق.
+😵|en|stress|stressen|—|ضغط نفسي (توتّر)|Han er sygemeldt med *stress*.|هو في إجازة مرضية بسبب الضغط النفسي.
+😴|en|søvnløshed|søvnløsheden|—|أرق|*Søvnløshed* gør én træt om dagen.|الأرق يجعل المرء متعباً في النهار.
+🌸|en|allergi|allergien|allergier|حساسية|Jeg har *allergi* over for nødder.|عندي حساسية من المكسّرات.
+🌾|en|høfeber|høfeberen|—|حساسية الربيع (حمّى القش)|Om foråret får hun *høfeber*.|في الربيع تصيبها حساسية الربيع.
+🔴|et|eksem|eksemet|eksemer|إكزيما|Han har *eksem* på hænderne.|عنده إكزيما على يديه.
+🔴|en|psoriasis|psoriasissen|—|صدفية|*Psoriasis* giver røde pletter på huden.|الصدفية تسبّب بقعاً حمراء على الجلد.
+🔴|et|udslæt|udslættet|udslæt|طفح جلدي|Barnet har *udslæt* på maven.|الطفل عنده طفح جلدي على البطن.
+🦠|en|svamp|svampen|svampe|فطريات (التهاب فطري)|Han har *svamp* mellem tæerne.|عنده فطريات بين أصابع القدم.
+🔴|en|vorte|vorten|vorter|ثؤلول|Hun fik fjernet en *vorte*.|أزالت ثؤلولاً.
+🔴|en|byld|bylden|bylder|خُرّاج (دمّل)|Lægen åbnede *bylden*.|الطبيب فتح الخُرّاج.
+🐛|en|fnat|fnatten|—|جرب|*Fnat* klør meget om natten.|الجرب يسبّب حكّة شديدة في الليل.
+🐛|en|lus|lusen|lus|قمل|Der er *lus* i børnehaven.|هناك قمل في الروضة.
+🐛|en|børneorm|børneormen|børneorm|ديدان الأطفال (الدودة الدبّوسية)|*Børneorm* er almindeligt hos børn.|ديدان الأطفال شائعة عند الصغار.
+🔴|pl|skoldkopper|skoldkopperne|—|جدري الماء|Hun har *skoldkopper* og må ikke komme i skole.|عندها جدري الماء ولا يجوز أن تذهب إلى المدرسة.
+🔴|pl|mæslinger|mæslingerne|—|الحصبة|Børn vaccineres mod *mæslinger*.|يُطعّم الأطفال ضدّ الحصبة.
+🔴|pl|røde hunde|de røde hunde|—|الحصبة الألمانية|*Røde hunde* er farligt for gravide.|الحصبة الألمانية خطيرة على الحوامل.
+🔴|en|fåresyge|fåresygen|—|النكاف (أبو كعب)|*Fåresyge* giver hævede kinder.|النكاف يسبّب انتفاخ الخدّين.
+🤧|en|kighoste|kighosten|—|السعال الديكي|Babyer kan blive meget syge af *kighoste*.|الرضّع قد يمرضون بشدّة من السعال الديكي.
+🦠|en|covid-19|covid-19|—|كوفيد-19|Hun var syg med *covid-19* i en uge.|كانت مريضة بكوفيد-19 لمدة أسبوع.
+🦠|en|virus|virussen|vira|فيروس|Det er bare en *virus*, det går over.|إنه مجرّد فيروس، سيزول.
+🦠|en|infektion|infektionen|infektioner|عدوى (التهاب)|Han får antibiotika mod *infektionen*.|يأخذ مضاداً حيوياً ضدّ العدوى.
+🦠|en|blodforgiftning|blodforgiftningen|—|تسمّم الدم|*Blodforgiftning* er livsfarligt.|تسمّم الدم خطير على الحياة.
+🦠|en|hjernehindebetændelse|hjernehindebetændelsen|—|التهاب السحايا|*Hjernehindebetændelse* kræver hurtig behandling.|التهاب السحايا يتطلّب علاجاً سريعاً.
+🦠|en|tuberkulose|tuberkulosen|—|السلّ|*Tuberkulose* er sjælden i Danmark i dag.|السلّ نادر في الدنمارك اليوم.
+🦠|en|leverbetændelse|leverbetændelsen|—|التهاب الكبد|*Leverbetændelse* kaldes også hepatitis.|التهاب الكبد يسمّى أيضاً hepatitis.
+🦋|et|stofskifte|stofskiftet|—|الغدّة الدرقية (الأيض)|Hun har for lavt *stofskifte*.|عندها خمول في الغدّة الدرقية.
+🌾|en|glutenallergi|glutenallergien|—|حساسية الغلوتين|Han spiser glutenfrit pga. *glutenallergi*.|يأكل بدون غلوتين بسبب حساسية الغلوتين.
+🥛|en|laktoseintolerans|laktoseintoleransen|—|عدم تحمّل اللاكتوز|Med *laktoseintolerans* tåler man ikke mælk.|مع عدم تحمّل اللاكتوز لا يتحمّل المرء الحليب.
+🩸|pl|hæmorider|hæmoriderne|—|بواسير|*Hæmorider* er meget almindelige.|البواسير شائعة جداً.
+🦵|pl|åreknuder|åreknuderne|—|دوالي الساقين|Hun har *åreknuder* på benene.|عندها دوالي في ساقيها.
+🤕|en|hovedpine|hovedpinen|—|صداع|Jeg har *hovedpine*.|عندي صداع.
+😵‍💫|en|svimmelhed|svimmelheden|—|دوخة|*Svimmelhed* kan skyldes lavt blodtryk.|الدوخة قد تكون بسبب انخفاض الضغط.
+🤢|en|kvalme|kvalmen|—|غثيان|Hun har *kvalme* om morgenen.|عندها غثيان في الصباح.
+🤒|en|feber|feberen|—|حرارة (حمّى)|Barnet har 39 i *feber*.|الطفل حرارته 39.
+😮‍💨|en|åndenød|åndenøden|—|ضيق تنفّس|Ring til lægen ved *åndenød*.|اتصل بالطبيب عند ضيق التنفّس.
+🔥|en|forbrænding|forbrændingen|forbrændinger|حرق|Kom koldt vand på *forbrændingen*.|ضع ماء بارداً على الحرق.
+🐝|et|bistik|bistikket|bistik|لسعة نحلة|Han er allergisk over for *bistik*.|عنده حساسية من لسعة النحل.
+☀️|en|solskoldning|solskoldningen|solskoldninger|حروق الشمس|Brug solcreme for at undgå *solskoldning*.|استعمل كريم الشمس لتتجنّب حروق الشمس.
+🥶|en|forfrysning|forfrysningen|forfrysninger|قضمة الصقيع|Han fik *forfrysninger* på fingrene.|أصيب بقضمة صقيع في أصابعه.
+☠️|en|forgiftning|forgiftningen|forgiftninger|تسمّم|Ring til Giftlinjen ved *forgiftning*.|اتصل بخط السموم عند التسمّم.
+`, false]
+];
+
+</script>
+<script>
+// Noun expansion part 2.
+NEW_CATS.push(
+['planter','Træer, blomster og planter','الأشجار والأزهار والنباتات',`
+🌳|et|egetræ|egetræet|egetræer|شجرة بلّوط|Et gammelt *egetræ* står i parken.|شجرة بلّوط قديمة في الحديقة العامة.
+🌳|et|bøgetræ|bøgetræet|bøgetræer|شجرة الزان|*Bøgetræet* er Danmarks nationaltræ.|شجرة الزان هي الشجرة الوطنية للدنمارك.
+🌲|et|grantræ|grantræet|grantræer|شجرة التنّوب|Vi køber et *grantræ* til jul.|نشتري شجرة تنّوب لعيد الميلاد.
+🌲|et|fyrretræ|fyrretræet|fyrretræer|شجرة صنوبر|*Fyrretræerne* dufter godt.|أشجار الصنوبر رائحتها طيّبة.
+🌳|et|birketræ|birketræet|birketræer|شجرة البتولا|*Birketræet* har hvid bark.|شجرة البتولا لحاؤها أبيض.
+🌳|et|piletræ|piletræet|piletræer|شجرة الصفصاف|*Piletræet* står ved søen.|شجرة الصفصاف بجانب البحيرة.
+🌳|et|kastanjetræ|kastanjetræet|kastanjetræer|شجرة الكستناء|Børnene samler kastanjer under *kastanjetræet*.|الأطفال يجمعون الكستناء تحت الشجرة.
+🍎|et|æbletræ|æbletræet|æbletræer|شجرة تفّاح|Vi har et *æbletræ* i haven.|عندنا شجرة تفّاح في الحديقة.
+🍒|et|kirsebærtræ|kirsebærtræet|kirsebærtræer|شجرة الكرز|*Kirsebærtræet* blomstrer i maj.|شجرة الكرز تزهر في مايو.
+🌴|en|palme|palmen|palmer|نخلة|Der står *palmer* langs stranden.|هناك نخيل على طول الشاطئ.
+🫒|et|oliventræ|oliventræet|oliventræer|شجرة الزيتون|*Oliventræer* kan blive flere hundrede år gamle.|أشجار الزيتون قد تعيش مئات السنين.
+🪵|en|stamme|stammen|stammer|جذع الشجرة|Træets *stamme* er tyk.|جذع الشجرة سميك.
+🌿|en|gren|grenen|grene|غصن|En fugl sidder på *grenen*.|طائر جالس على الغصن.
+🍃|et|blad|bladet|blade|ورقة شجر|*Bladene* bliver gule om efteråret.|الأوراق تصفرّ في الخريف.
+🌱|en|rod|roden|rødder|جذر|Træet har dybe *rødder*.|للشجرة جذور عميقة.
+🪵|en|bark|barken|—|لحاء الشجر|*Barken* er ru.|اللحاء خشن.
+🌰|en|kogle|koglen|kogler|كوز الصنوبر|Vi samlede *kogler* i skoven.|جمعنا أكواز الصنوبر في الغابة.
+🌹|en|rose|rosen|roser|وردة|Han gav hende røde *roser*.|أعطاها وروداً حمراء.
+🌷|en|tulipan|tulipanen|tulipaner|زهرة التوليب|*Tulipanerne* kommer frem i april.|أزهار التوليب تظهر في أبريل.
+🌼|en|påskelilje|påskeliljen|påskeliljer|نرجس أصفر|*Påskeliljer* er gule.|النرجس الأصفر لونه أصفر.
+🌻|en|solsikke|solsikken|solsikker|عبّاد الشمس|*Solsikken* vender sig mod solen.|عبّاد الشمس يتّجه نحو الشمس.
+🌼|en|mælkebøtte|mælkebøtten|mælkebøtter|زهرة الهندباء البرّية|Plænen er fuld af *mælkebøtter*.|المرجة مليئة بزهور الهندباء.
+🌸|en|margerit|margeritten|margeritter|زهرة الأقحوان|*Margeritter* gror på marken.|الأقحوان ينمو في الحقل.
+🌺|en|valmue|valmuen|valmuer|شقائق النعمان (الخشخاش)|Røde *valmuer* i kornmarken.|خشخاش أحمر في حقل القمح.
+🪻|en|lavendel|lavendlen|—|خزامى (لافندر)|*Lavendel* dufter dejligt.|الخزامى رائحتها رائعة.
+🌸|en|orkidé|orkidéen|orkidéer|أوركيد|*Orkidéen* står i vindueskarmen.|الأوركيد على عتبة النافذة.
+🌵|en|kaktus|kaktussen|kaktusser|صبّار|En *kaktus* skal ikke vandes ofte.|الصبّار لا يحتاج سقياً كثيراً.
+🪴|en|stueplante|stueplanten|stueplanter|نبتة منزلية|Vi har mange *stueplanter*.|عندنا نباتات منزلية كثيرة.
+🌿|en|bregne|bregnen|bregner|سرخس|*Bregner* gror i skyggen.|السرخس ينمو في الظل.
+🍀|en|kløver|kløveren|kløvere|برسيم (نفل)|Han fandt en firkløver.|وجد نفلاً رباعي الأوراق.
+🌾|et|siv|sivet|siv|قصب|Der vokser *siv* ved søen.|ينمو القصب بجانب البحيرة.
+🌿|et|ukrudt|ukrudtet|—|أعشاب ضارّة|Vi skal luge *ukrudt*.|يجب أن نقتلع الأعشاب الضارّة.
+🌿|en|nælde|nælden|nælder|قرّاص|Pas på *nælderne*, de brænder.|انتبه للقرّاص، إنه يلسع.
+🌱|et|frø|frøet|frø|بذرة|Vi sår *frø* i potterne.|نزرع البذور في الأصص.
+🌷|et|løg|løget|løg|بصلة زهرة|Plant *løgene* om efteråret.|ازرع بصلات الأزهار في الخريف.
+🌼|en|knop|knoppen|knopper|برعم|*Knopperne* springer ud.|البراعم تتفتّح.
+🌺|et|kronblad|kronbladet|kronblade|بتلة|Rosen har mange *kronblade*.|للوردة بتلات كثيرة.
+🌲|en|nål|nålen|nåle|إبرة الصنوبر|Juletræet taber *nåle*.|شجرة الميلاد تفقد إبرها.
+`, false],
+['havdyr','Fisk og havdyr','الأسماك وحيوانات البحر',`
+🐟|en|laks|laksen|laks|سلمون|Vi spiser *laks* om fredagen.|نأكل السلمون يوم الجمعة.
+🐟|en|torsk|torsken|torsk|سمك القد|*Torsk* er populær i Danmark.|سمك القد مشهور في الدنمارك.
+🐟|en|sild|silden|sild|سمك الرنجة|Danskerne spiser *sild* til jul.|الدنماركيون يأكلون الرنجة في عيد الميلاد.
+🐟|en|makrel|makrellen|makreller|سمك الماكريل|*Makrel* i tomat er godt på rugbrød.|الماكريل بالطماطم لذيذ على خبز الجاودار.
+🐟|en|rødspætte|rødspætten|rødspætter|سمك موسى الدنماركي|Stegt *rødspætte* med persillesovs.|سمك موسى مقلي مع صلصة البقدونس.
+🐟|en|tun|tunen|tun|تونة|Jeg laver salat med *tun*.|أعمل سلطة بالتونة.
+🐟|en|ørred|ørreden|ørreder|سمك التروتة|Han fangede en *ørred* i åen.|اصطاد سمكة تروتة في الجدول.
+🐟|en|ål|ålen|ål|ثعبان البحر|Røget *ål* er en dansk delikatesse.|ثعبان البحر المدخّن طبق دنماركي فاخر.
+🦈|en|haj|hajen|hajer|سمك القرش|Der er ingen farlige *hajer* i Danmark.|لا توجد أسماك قرش خطيرة في الدنمارك.
+🐬|en|delfin|delfinen|delfiner|دلفين|*Delfiner* er meget kloge.|الدلافين ذكية جداً.
+🐳|en|hval|hvalen|hvaler|حوت|*Hvalen* er verdens største dyr.|الحوت أكبر حيوان في العالم.
+🦭|en|sæl|sælen|sæler|فقمة|Vi så *sæler* på sandbanken.|رأينا فقمات على الشاطئ الرملي.
+🐬|et|marsvin|marsvinet|marsvin|خنزير البحر (دلفين صغير)|Der lever *marsvin* i Lillebælt.|يعيش خنزير البحر في الحزام الصغير.
+🦀|en|krabbe|krabben|krabber|سلطعون|Børnene fanger *krabber* på molen.|الأطفال يصطادون السلطعون على الرصيف البحري.
+🦞|en|hummer|hummeren|hummere|كركند (لوبستر)|*Hummer* er meget dyrt.|الكركند غالٍ جداً.
+🦐|en|reje|rejen|rejer|روبيان (جمبري)|Rugbrød med *rejer* og mayonnaise.|خبز جاودار مع روبيان ومايونيز.
+🦪|en|østers|østersen|østers|محار|Man kan samle *østers* ved Vadehavet.|يمكن جمع المحار عند بحر وادن.
+🐚|en|musling|muslingen|muslinger|بلح البحر (محار)|Vi koger *muslinger* i hvidløg.|نسلق بلح البحر بالثوم.
+🦑|en|blæksprutte|blæksprutten|blæksprutter|أخطبوط / حبّار|*Blæksprutten* har otte arme.|للأخطبوط ثماني أذرع.
+🪼|en|vandmand|vandmanden|vandmænd|قنديل البحر|Pas på, der er *vandmænd* i vandet.|انتبه، هناك قناديل بحر في الماء.
+⭐|en|søstjerne|søstjernen|søstjerner|نجم البحر|Vi fandt en *søstjerne* på stranden.|وجدنا نجم بحر على الشاطئ.
+🐚|en|konkylie|konkylien|konkylier|صدفة حلزونية|Hold *konkylien* op til øret.|ضع الصدفة على أذنك.
+🐠|en|guldfisk|guldfisken|guldfisk|سمكة ذهبية|Vi har to *guldfisk* i akvariet.|عندنا سمكتان ذهبيتان في الحوض.
+🎣|en|fiskestang|fiskestangen|fiskestænger|صنّارة صيد|Han tog *fiskestangen* med.|أخذ صنّارة الصيد معه.
+🪝|en|krog|krogen|kroge|خطّاف (صنّارة)|Sæt madding på *krogen*.|ضع الطُعم على الخطّاف.
+🐟|en|finne|finnen|finner|زعنفة|Fisken svømmer med sine *finner*.|السمكة تسبح بزعانفها.
+🐟|et|skæl|skællet|skæl|حرشفة السمك|Fjern *skællene*, før du steger fisken.|أزل الحراشف قبل أن تقلي السمكة.
+`, false],
+['insekter','Insekter og småkryb','الحشرات والكائنات الصغيرة',`
+🐜|en|myre|myren|myrer|نملة|Der er *myrer* i køkkenet.|هناك نمل في المطبخ.
+🐝|en|bi|bien|bier|نحلة|*Bierne* laver honning.|النحل يصنع العسل.
+🐝|en|hveps|hvepsen|hvepse|دبّور (زنبور)|En *hveps* stak mig.|لسعني دبّور.
+🪰|en|flue|fluen|fluer|ذبابة|Der er en *flue* i suppen!|هناك ذبابة في الحساء!
+🦟|en|myg|myggen|myg|بعوضة|*Myggene* bider om aftenen.|البعوض يلسع في المساء.
+🦋|en|sommerfugl|sommerfuglen|sommerfugle|فراشة|En *sommerfugl* sad på blomsten.|فراشة حطّت على الزهرة.
+🐞|en|mariehøne|mariehønen|mariehøns|خنفساء الدعسوقة|*Mariehøns* spiser bladlus.|الدعسوقة تأكل قمل النبات.
+🪲|en|bille|billen|biller|خنفساء|Der kravler en *bille* på væggen.|خنفساء تزحف على الجدار.
+🦗|en|græshoppe|græshoppen|græshopper|جرادة|*Græshoppen* hopper højt.|الجرادة تقفز عالياً.
+🕷️|en|edderkop|edderkoppen|edderkopper|عنكبوت|Hun er bange for *edderkopper*.|هي تخاف من العناكب.
+🕸️|et|spindelvæv|spindelvævet|spindelvæv|شبكة عنكبوت|Der er *spindelvæv* i hjørnet.|هناك شبكة عنكبوت في الزاوية.
+🐌|en|snegl|sneglen|snegle|حلزون|*Sneglene* spiser salaten i haven.|الحلزون يأكل الخسّ في الحديقة.
+🪱|en|regnorm|regnormen|regnorme|دودة الأرض|Efter regnen kommer *regnormene* frem.|بعد المطر تخرج ديدان الأرض.
+🐛|en|larve|larven|larver|يرقة|*Larven* bliver til en sommerfugl.|اليرقة تصبح فراشة.
+🪳|en|kakerlak|kakerlakken|kakerlakker|صرصور|Der var *kakerlakker* på hotellet.|كان هناك صراصير في الفندق.
+🦂|en|skorpion|skorpionen|skorpioner|عقرب|*Skorpioner* lever i varme lande.|العقارب تعيش في البلاد الحارّة.
+🦟|en|flåt|flåten|flåter|قرادة|Tjek hunden for *flåter* efter turen.|افحص الكلب من القراد بعد النزهة.
+🐜|en|termit|termitten|termitter|نمل أبيض (أرضة)|*Termitter* spiser træ.|النمل الأبيض يأكل الخشب.
+🪲|et|møl|møllet|møl|عثّة الملابس|*Møl* har spist hul i trøjen.|العثّة أكلت ثقباً في الكنزة.
+🐝|en|humlebi|humlebien|humlebier|نحلة طنّانة|*Humlebien* er stor og lodden.|النحلة الطنّانة كبيرة ومشعرة.
+🦗|en|guldsmed|guldsmeden|guldsmede|يعسوب|En *guldsmed* fløj over søen.|طار يعسوب فوق البحيرة.
+🐌|et|sneglehus|sneglehuset|sneglehuse|صدفة الحلزون|Sneglen gemmer sig i sit *sneglehus*.|الحلزون يختبئ في صدفته.
+🐝|en|bikube|bikuben|bikuber|خليّة نحل|Biavleren har ti *bikuber*.|مربّي النحل عنده عشر خلايا.
+`, false],
+['musik','Musik og instrumenter','الموسيقى والآلات',`
+🎸|en|guitar|guitaren|guitarer|غيتار|Han spiller *guitar* i et band.|يعزف الغيتار في فرقة.
+🎹|et|klaver|klaveret|klaverer|بيانو|Hun øver *klaver* hver dag.|تتدرّب على البيانو كل يوم.
+🎹|et|keyboard|keyboardet|keyboards|أورغ كهربائي|Børnene fik et *keyboard* til jul.|الأطفال حصلوا على أورغ في عيد الميلاد.
+🎻|en|violin|violinen|violiner|كمان|*Violinen* lyder smukt.|صوت الكمان جميل.
+🎻|en|cello|celloen|celloer|تشيلو|Hun spiller *cello* i orkestret.|تعزف التشيلو في الأوركسترا.
+🥁|en|tromme|trommen|trommer|طبل|Han spiller *trommer*.|يعزف الطبول.
+🎺|en|trompet|trompeten|trompeter|بوق (ترومبيت)|*Trompeten* er høj.|صوت البوق عالٍ.
+🎷|en|saxofon|saxofonen|saxofoner|ساكسفون|Han spiller jazz på *saxofon*.|يعزف الجاز على الساكسفون.
+🪈|en|fløjte|fløjten|fløjter|ناي (فلوت)|Hun spiller *fløjte*.|تعزف الناي.
+🪗|en|harmonika|harmonikaen|harmonikaer|أكورديون|Bedstefar spillede *harmonika*.|كان الجدّ يعزف الأكورديون.
+🪕|en|oud|ouden|oud'er|عود|Min far spiller *oud*.|أبي يعزف العود.
+🎤|en|mikrofon|mikrofonen|mikrofoner|ميكروفون|Tal ind i *mikrofonen*.|تكلّم في الميكروفون.
+🎧|en|hovedtelefon|hovedtelefonen|hovedtelefoner|سمّاعات رأس|Han lytter til musik med *hovedtelefoner*.|يستمع إلى الموسيقى بسمّاعات الرأس.
+🎼|en|node|noden|noder|نوتة موسيقية|Kan du læse *noder*?|هل تستطيع قراءة النوتات؟
+🎵|en|melodi|melodien|melodier|لحن|*Melodien* er nem at huske.|اللحن سهل التذكّر.
+🎶|en|sang|sangen|sange|أغنية|Det er min yndlings*sang*.|إنها أغنيتي المفضّلة.
+🎤|en|sanger|sangeren|sangere|مغنٍّ|*Sangeren* har en smuk stemme.|المغنّي صوته جميل.
+🎶|et|kor|koret|kor|جوقة|Hun synger i *kor*.|تغنّي في جوقة.
+🎻|et|orkester|orkestret|orkestre|أوركسترا|*Orkestret* spillede Mozart.|الأوركسترا عزفت موتسارت.
+🎸|et|band|bandet|bands|فرقة موسيقية|Hans *band* spiller i aften.|فرقته تعزف الليلة.
+🎫|en|koncert|koncerten|koncerter|حفلة موسيقية|Vi skal til *koncert* på lørdag.|سنذهب إلى حفلة يوم السبت.
+🎵|en|rytme|rytmen|rytmer|إيقاع|Klap i takt til *rytmen*.|صفّق مع الإيقاع.
+🎼|en|tekst|teksten|tekster|كلمات الأغنية|Jeg kan ikke huske *teksten*.|لا أتذكّر كلمات الأغنية.
+`, false],
+['foelelser','Følelser og tilstande','المشاعر والحالات النفسية',`
+😊|en|glæde|glæden|glæder|فرح|Hun græd af *glæde*.|بكت من الفرح.
+😢|en|sorg|sorgen|sorger|حزن (حداد)|*Sorgen* over hans død var stor.|كان الحزن على وفاته كبيراً.
+😡|en|vrede|vreden|—|غضب|Han kunne ikke skjule sin *vrede*.|لم يستطع إخفاء غضبه.
+😨|en|frygt|frygten|—|خوف|*Frygten* for at fejle stoppede ham.|الخوف من الفشل أوقفه.
+😳|en|skam|skammen|—|خجل (عار)|Han rødmede af *skam*.|احمرّ من الخجل.
+😔|en|skyldfølelse|skyldfølelsen|skyldfølelser|شعور بالذنب|Hun har *skyldfølelse* over det, der skete.|عندها شعور بالذنب بسبب ما حدث.
+😒|en|jalousi|jalousien|—|غيرة|*Jalousi* kan ødelægge et forhold.|الغيرة قد تدمّر العلاقة.
+😍|en|kærlighed|kærligheden|—|حبّ|*Kærlighed* er det vigtigste i livet.|الحبّ أهمّ شيء في الحياة.
+🤗|en|tryghed|trygheden|—|أمان (شعور بالأمان)|Børn har brug for *tryghed*.|الأطفال يحتاجون الشعور بالأمان.
+😞|en|skuffelse|skuffelsen|skuffelser|خيبة أمل|Det var en stor *skuffelse*.|كانت خيبة أمل كبيرة.
+😌|en|lettelse|lettelsen|—|ارتياح|Det var en *lettelse* at høre.|كان من المريح سماع ذلك.
+😲|en|overraskelse|overraskelsen|overraskelser|مفاجأة|Hvilken dejlig *overraskelse*!|يا لها من مفاجأة جميلة!
+🥱|en|kedsomhed|kedsomheden|—|ملل|Børnene klagede over *kedsomhed*.|الأطفال اشتكوا من الملل.
+😤|en|irritation|irritationen|—|انزعاج|Han viste tydelig *irritation*.|أظهر انزعاجاً واضحاً.
+😟|en|bekymring|bekymringen|bekymringer|قلق|Hun har mange *bekymringer*.|عندها هموم كثيرة.
+🤩|en|begejstring|begejstringen|—|حماس|Børnene råbte af *begejstring*.|الأطفال صاحوا من الحماس.
+🙏|en|taknemmelighed|taknemmeligheden|—|امتنان|Jeg føler stor *taknemmelighed*.|أشعر بامتنان كبير.
+😇|et|håb|håbet|—|أمل|Vi har stadig *håb*.|ما زال عندنا أمل.
+😩|en|fortvivlelse|fortvivlelsen|—|يأس|I sin *fortvivlelse* ringede hun til mig.|في يأسها اتصلت بي.
+😎|en|selvtillid|selvtilliden|—|ثقة بالنفس|Han har fået mere *selvtillid*.|صار عنده ثقة أكبر بنفسه.
+🥺|en|længsel|længslen|længsler|شوق (حنين)|Han har *længsel* efter sit hjemland.|عنده شوق إلى وطنه.
+😶|en|ensomhed|ensomheden|—|وحدة|Mange ældre lider af *ensomhed*.|كثير من المسنّين يعانون من الوحدة.
+😤|en|stolthed|stoltheden|—|فخر|Hun så på sin søn med *stolthed*.|نظرت إلى ابنها بفخر.
+😬|en|nervøsitet|nervøsiteten|—|توتّر|Han kunne ikke skjule sin *nervøsitet*.|لم يستطع إخفاء توتّره.
+🤝|en|tillid|tilliden|—|ثقة|*Tillid* er vigtig i et forhold.|الثقة مهمّة في العلاقة.
+🙂|en|tilfredshed|tilfredsheden|—|رضا|Kundernes *tilfredshed* er høj.|رضا الزبائن مرتفع.
+😠|et|had|hadet|—|كراهية|*Had* fører ikke til noget godt.|الكراهية لا تؤدّي إلى خير.
+🫶|en|medfølelse|medfølelsen|—|تعاطف|Hun viste stor *medfølelse*.|أظهرت تعاطفاً كبيراً.
+`, false],
+['papirer','Papirer og myndigheder','الأوراق الرسمية والمؤسسات',`
+🪪|et|sundhedskort|sundhedskortet|sundhedskort|البطاقة الصحية (الصفراء)|Husk dit *sundhedskort* hos lægen.|تذكّر بطاقتك الصحية عند الطبيب.
+🔢|et|cpr-nummer|cpr-nummeret|cpr-numre|الرقم الشخصي|Hvad er dit *cpr-nummer*?|ما رقمك الشخصي؟
+🪪|et|pas|passet|pas|جواز سفر|Mit *pas* udløber næste år.|جوازي ينتهي السنة القادمة.
+🪪|et|kørekort|kørekortet|kørekort|رخصة قيادة|Har du *kørekort*?|هل عندك رخصة قيادة؟
+🪪|en|opholdstilladelse|opholdstilladelsen|opholdstilladelser|إقامة (تصريح إقامة)|Han har fået permanent *opholdstilladelse*.|حصل على إقامة دائمة.
+🪪|et|opholdskort|opholdskortet|opholdskort|بطاقة الإقامة|*Opholdskortet* skal fornyes.|بطاقة الإقامة يجب تجديدها.
+📜|et|statsborgerskab|statsborgerskabet|statsborgerskaber|الجنسية|Hun har søgt om dansk *statsborgerskab*.|تقدّمت بطلب للجنسية الدنماركية.
+🔐|et|MitID|MitID'et|—|الهوية الرقمية MitID|Log ind med *MitID*.|سجّل الدخول بالـ MitID.
+📬|en|Digital Post|Digital Post|—|البريد الرقمي|Du har fået et brev i *Digital Post*.|وصلتك رسالة في البريد الرقمي.
+📄|en|ansøgning|ansøgningen|ansøgninger|طلب (استمارة تقديم)|Jeg har sendt min *ansøgning*.|أرسلت طلبي.
+📄|en|blanket|blanketten|blanketter|استمارة|Udfyld denne *blanket*.|املأ هذه الاستمارة.
+✍️|en|underskrift|underskriften|underskrifter|توقيع|Skriv din *underskrift* her.|اكتب توقيعك هنا.
+📄|en|kontrakt|kontrakten|kontrakter|عقد|Læs *kontrakten*, før du skriver under.|اقرأ العقد قبل أن توقّع.
+🏠|en|lejekontrakt|lejekontrakten|lejekontrakter|عقد إيجار|*Lejekontrakten* løber i to år.|عقد الإيجار مدّته سنتان.
+💼|en|ansættelseskontrakt|ansættelseskontrakten|ansættelseskontrakter|عقد عمل|Jeg har fået min *ansættelseskontrakt*.|حصلت على عقد العمل.
+🧾|en|lønseddel|lønsedlen|lønsedler|قسيمة الراتب|Tjek din *lønseddel* hver måned.|افحص قسيمة راتبك كل شهر.
+🧾|en|årsopgørelse|årsopgørelsen|årsopgørelser|التسوية الضريبية السنوية|*Årsopgørelsen* kommer i marts.|التسوية الضريبية تصل في مارس.
+🧾|en|forskudsopgørelse|forskudsopgørelsen|forskudsopgørelser|التقدير الضريبي المسبق|Ret din *forskudsopgørelse*, hvis du skifter job.|عدّل التقدير المسبق إذا غيّرت عملك.
+🧾|et|skattekort|skattekortet|skattekort|البطاقة الضريبية|Arbejdsgiveren bruger dit *skattekort*.|صاحب العمل يستعمل بطاقتك الضريبية.
+💰|et|fradrag|fradraget|fradrag|خصم ضريبي|Du kan få *fradrag* for transport.|يمكنك الحصول على خصم للتنقّل.
+🏛️|en|kommune|kommunen|kommuner|بلدية|*Kommunen* har sendt et brev.|البلدية أرسلت رسالة.
+🏛️|en|borgerservice|borgerservicen|—|مكتب خدمة المواطنين|Du kan få nyt pas på *borgerservice*.|تستطيع الحصول على جواز جديد في مكتب خدمة المواطنين.
+🏛️|et|jobcenter|jobcentret|jobcentre|مركز العمل|Han skal til møde på *jobcentret*.|عنده اجتماع في مركز العمل.
+🏛️|en|a-kasse|a-kassen|a-kasser|صندوق البطالة|Er du medlem af en *a-kasse*?|هل أنت عضو في صندوق بطالة؟
+🏛️|en|fagforening|fagforeningen|fagforeninger|نقابة|*Fagforeningen* hjalp mig med min kontrakt.|النقابة ساعدتني في عقدي.
+🏛️|en|sagsbehandler|sagsbehandleren|sagsbehandlere|الموظّف المسؤول عن الملف|Min *sagsbehandler* ringede i dag.|الموظّف المسؤول عن ملفّي اتصل اليوم.
+📁|en|sag|sagen|sager|قضية (ملف)|*Sagen* er under behandling.|القضية قيد المعالجة.
+🧾|et|sagsnummer|sagsnummeret|sagsnumre|رقم الملف|Husk dit *sagsnummer*, når du ringer.|تذكّر رقم ملفّك عندما تتصل.
+📩|en|afgørelse|afgørelsen|afgørelser|قرار (رسمي)|Du får *afgørelsen* inden for fire uger.|ستصلك النتيجة (القرار) خلال أربعة أسابيع.
+📩|et|afslag|afslaget|afslag|رفض (طلب)|Han fik *afslag* på sin ansøgning.|رُفض طلبه.
+⚖️|en|klage|klagen|klager|شكوى (اعتراض)|Du kan sende en *klage* inden for fire uger.|يمكنك إرسال اعتراض خلال أربعة أسابيع.
+⏳|en|frist|fristen|frister|مهلة (موعد نهائي)|*Fristen* er den 1. marts.|المهلة حتى الأول من مارس.
+🗓️|en|bekræftelse|bekræftelsen|bekræftelser|تأكيد|Du får en *bekræftelse* på mail.|ستصلك رسالة تأكيد بالبريد الإلكتروني.
+🧾|en|kvittering|kvitteringen|kvitteringer|إيصال|Gem *kvitteringen*.|احتفظ بالإيصال.
+🧾|en|regning|regningen|regninger|فاتورة|*Regningen* skal betales inden fredag.|يجب دفع الفاتورة قبل الجمعة.
+🪪|en|legitimation|legitimationen|—|إثبات الهوية|Husk *legitimation*.|تذكّر إثبات الهوية.
+🧾|en|attest|attesten|attester|شهادة (رسمية)|Lægen skrev en *attest*.|الطبيب كتب شهادة.
+👶|en|fødselsattest|fødselsattesten|fødselsattester|شهادة ميلاد|Du skal bruge en *fødselsattest*.|تحتاج شهادة ميلاد.
+💍|en|vielsesattest|vielsesattesten|vielsesattester|عقد الزواج (شهادة)|Medbring jeres *vielsesattest*.|أحضرا شهادة الزواج.
+🎓|et|eksamensbevis|eksamensbeviset|eksamensbeviser|شهادة تخرّج|Han fik sit *eksamensbevis* i går.|حصل على شهادة تخرّجه أمس.
+🏠|en|boligstøtte|boligstøtten|—|دعم السكن|Vi får *boligstøtte* fra kommunen.|نحصل على دعم السكن من البلدية.
+👶|en|børnecheck|børnechecken|børnechecks|إعانة الأطفال|*Børnechecken* udbetales hvert kvartal.|إعانة الأطفال تُدفع كل ثلاثة أشهر.
+💳|en|NemKonto|NemKontoen|—|الحساب البنكي الرسمي (NemKonto)|Pengene går ind på din *NemKonto*.|المال يدخل في حسابك الرسمي.
+`, false],
+['byggeri','Byggeri og materialer','البناء ومواد البناء',`
+🧱|en|beton|betonen|—|خرسانة (باطون)|Gulvet er støbt i *beton*.|الأرضية مصبوبة بالخرسانة.
+🧱|en|cement|cementen|—|إسمنت|Bland *cement* med sand og vand.|اخلط الإسمنت مع الرمل والماء.
+🧱|en|mørtel|mørtlen|—|مونة|Murerne bruger *mørtel*.|البنّاؤون يستعملون المونة.
+🪵|et|bræt|brættet|brædder|لوح خشب|Vi skal bruge ti *brædder*.|نحتاج عشرة ألواح خشب.
+🪵|en|planke|planken|planker|لوح خشب سميك|*Planken* er for lang.|اللوح طويل جداً.
+🪵|en|bjælke|bjælken|bjælker|عارضة (جسر خشبي)|Taget bæres af store *bjælker*.|السقف محمول على عوارض كبيرة.
+🪵|en|krydsfinerplade|krydsfinerpladen|krydsfinerplader|لوح خشب معاكس (بلاكيه)|Vi skærer *krydsfinerpladen* til.|نقصّ لوح الخشب المعاكس.
+⬜|en|gipsplade|gipspladen|gipsplader|لوح جبس (جبسن بورد)|Væggen er lavet af *gipsplader*.|الجدار مصنوع من ألواح الجبس.
+🧶|en|isolering|isoleringen|—|عزل|Huset har dårlig *isolering*.|البيت عزله سيئ.
+🧶|en|rockwool|rockwoolen|—|صوف صخري للعزل|Vi lægger *rockwool* på loftet.|نضع صوفاً صخرياً في العلّية.
+🟫|en|tagpap|tagpappen|—|لفائف عزل السقف (قار)|Skuret har tag af *tagpap*.|سقف السقيفة من لفائف القار.
+🔩|en|skrue|skruen|skruer|برغي|Vi mangler nogle *skruer*.|تنقصنا بعض البراغي.
+🔩|et|søm|sømmet|søm|مسمار|Slå *sømmet* i med hammeren.|اطرق المسمار بالمطرقة.
+🔩|en|rawlplug|rawlpluggen|rawlplugs|براغي بلاستيكية للجدار (فيشر)|Brug *rawlplugs* i betonvæggen.|استعمل البراغي البلاستيكية في الجدار الخرساني.
+🔩|en|møtrik|møtrikken|møtrikker|صامولة|Spænd *møtrikken*.|اشدد الصامولة.
+🔩|en|bolt|bolten|bolte|مسمار ملولب (بُرغي كبير)|*Bolten* skal skiftes.|يجب تغيير البرغي الكبير.
+⬜|en|skive|skiven|skiver|حلقة معدنية (وردة)|Læg en *skive* under møtrikken.|ضع حلقة معدنية تحت الصامولة.
+🧪|en|lim|limen|—|غراء|*Limen* skal tørre i en time.|الغراء يجب أن يجفّ ساعة.
+🧴|en|fugemasse|fugemassen|—|سيليكون (معجون فواصل)|Vi fuger rundt om badekarret med *fugemasse*.|نملأ الفواصل حول حوض الاستحمام بالسيليكون.
+🎨|en|maling|malingen|—|دهان (طلاء)|Vi køber hvid *maling*.|نشتري دهاناً أبيض.
+🖌️|en|pensel|penslen|pensler|فرشاة دهان|Rens *penslen* bagefter.|نظّف الفرشاة بعد ذلك.
+🎨|en|malerrulle|malerrullen|malerruller|رولّة دهان|Med en *malerrulle* går det hurtigere.|بالرولّة يصير الأمر أسرع.
+🟫|et|sandpapir|sandpapiret|—|ورق صنفرة|Slib træet med *sandpapir*.|نعّم الخشب بورق الصنفرة.
+🏗️|et|stillads|stilladset|stilladser|سقالة|Der står et *stillads* op ad huset.|هناك سقالة بجانب البيت.
+🏗️|en|kran|kranen|kraner|رافعة (ونش)|*Kranen* løfter betonelementerne.|الرافعة ترفع العناصر الخرسانية.
+🚜|en|gravemaskine|gravemaskinen|gravemaskiner|حفّارة|*Gravemaskinen* graver ud til fundamentet.|الحفّارة تحفر للأساس.
+🛒|en|trillebør|trillebøren|trillebøre|عربة يد|Kør sandet i *trillebøren*.|انقل الرمل بعربة اليد.
+⛑️|en|sikkerhedshjelm|sikkerhedshjelmen|sikkerhedshjelme|خوذة سلامة|*Sikkerhedshjelm* er påbudt.|خوذة السلامة إلزامية.
+🦺|en|refleksvest|refleksvesten|refleksveste|سترة عاكسة|Alle skal have *refleksvest* på.|يجب أن يلبس الجميع سترة عاكسة.
+🥾|et|par sikkerhedssko|parret sikkerhedssko|par sikkerhedssko|حذاء سلامة|Husk dine *sikkerhedssko*.|تذكّر حذاء السلامة.
+🏗️|en|byggeplads|byggepladsen|byggepladser|موقع بناء|Adgang forbudt på *byggepladsen*.|ممنوع الدخول إلى موقع البناء.
+🧱|en|murer|mureren|murere|بنّاء|*Mureren* bygger muren.|البنّاء يبني الجدار.
+🪚|en|tømrer|tømreren|tømrere|نجّار بناء|*Tømreren* lægger nyt tag.|النجّار يضع سقفاً جديداً.
+🔧|en|VVS'er|VVS'eren|VVS'ere|سبّاك|Vi ringer efter en *VVS'er*.|نتصل بسبّاك.
+⚡|en|elektriker|elektrikeren|elektrikere|كهربائي|*Elektrikeren* trækker nye kabler.|الكهربائي يمدّ كابلات جديدة.
+🎨|en|maler|maleren|malere|دهّان|*Maleren* maler stuen.|الدهّان يطلي غرفة الجلوس.
+`, false],
+['elmere','El-installation','التمديدات الكهربائية',`
+⚡|en|el-tavle|el-tavlen|el-tavler|لوحة الكهرباء (الطبلون)|Alle sikringer sidder i *el-tavlen*.|كل القواطع في لوحة الكهرباء.
+⚡|en|gruppetavle|gruppetavlen|gruppetavler|لوحة التوزيع الفرعية|Han monterer en ny *gruppetavle*.|يركّب لوحة توزيع جديدة.
+🔌|et|HFI-relæ|HFI-relæet|HFI-relæer|قاطع التسرّب الأرضي (HFI)|*HFI-relæet* slog fra.|قاطع التسرّب فصل.
+🔌|et|HPFI-relæ|HPFI-relæet|HPFI-relæer|قاطع التسرّب HPFI|Alle boliger skal have *HPFI-relæ*.|كل المساكن يجب أن يكون فيها قاطع HPFI.
+🔌|en|automatsikring|automatsikringen|automatsikringer|قاطع آلي (أوتوماتيك)|Slå *automatsikringen* til igen.|أعد تشغيل القاطع الآلي.
+🔌|en|sikring|sikringen|sikringer|فيوز (منصهر)|En *sikring* er sprunget.|انقطع فيوز.
+🔌|en|stikkontakt|stikkontakten|stikkontakter|مقبس (بريزة)|Sæt stikket i *stikkontakten*.|أدخل القابس في المقبس.
+🔌|et|stik|stikket|stik|قابس (فيشة)|Træk *stikket* ud.|اسحب القابس.
+💡|en|afbryder|afbryderen|afbrydere|مفتاح كهرباء|*Afbryderen* sidder ved døren.|مفتاح الكهرباء بجانب الباب.
+💡|en|lysdæmper|lysdæmperen|lysdæmpere|مخفّف الإضاءة (ديمر)|Vi har *lysdæmper* i stuen.|عندنا مخفّف إضاءة في غرفة الجلوس.
+🔌|en|samledåse|samledåsen|samledåser|علبة توصيل (علبة تجميع)|Ledningerne samles i en *samledåse*.|الأسلاك تُجمع في علبة توصيل.
+🔌|en|kabelbakke|kabelbakken|kabelbakker|حامل الكابلات (مسار كابلات)|Kablerne ligger i *kabelbakken*.|الكابلات موضوعة في حامل الكابلات.
+🔌|et|installationsrør|installationsrøret|installationsrør|أنبوب تمديد (بوري كهرباء)|Træk ledningen gennem *installationsrøret*.|مرّر السلك عبر أنبوب التمديد.
+🔌|en|kabelkanal|kabelkanalen|kabelkanaler|قناة كابلات|Vi lægger *kabelkanal* langs væggen.|نضع قناة كابلات على طول الجدار.
+🟢|en|jordleder|jordlederen|jordledere|سلك الأرضي|*Jordlederen* er gul og grøn.|سلك الأرضي أصفر وأخضر.
+🔵|en|nulleder|nullederen|nulledere|سلك المحايد (النول)|*Nullederen* er blå.|سلك المحايد أزرق.
+🟤|en|fase|fasen|faser|الطور (الفاز)|*Fasen* er brun.|الفاز بنّي.
+⚡|en|kortslutning|kortslutningen|kortslutninger|تماس كهربائي (شورت)|Der var *kortslutning* i lampen.|حدث تماس في المصباح.
+⚡|en|overbelastning|overbelastningen|—|حمل زائد|*Overbelastning* fik sikringen til at springe.|الحمل الزائد جعل الفيوز ينقطع.
+📏|en|isolationsmåling|isolationsmålingen|isolationsmålinger|قياس العزل|Vi laver *isolationsmåling* på installationen.|نعمل قياس عزل للتمديدات.
+📟|et|multimeter|multimeteret|multimetre|ملتيميتر (جهاز قياس)|Mål spændingen med et *multimeter*.|قِس الجهد بجهاز الملتيميتر.
+🔍|en|spændingstester|spændingstesteren|spændingstestere|فاحص الجهد (قلم فحص)|Tjek altid med en *spændingstester*.|افحص دائماً بفاحص الجهد.
+✂️|en|afisoleringstang|afisoleringstangen|afisoleringstænger|مقشرة أسلاك (مفرط)|Brug *afisoleringstangen* til ledningen.|استعمل مقشرة الأسلاك للسلك.
+🗜️|en|kabelsko|kabelskoen|kabelsko|نهاية كابل (كابل شو)|Pres *kabelskoen* på.|اضغط نهاية الكابل.
+🔦|en|lampeudtag|lampeudtaget|lampeudtag|مخرج إنارة في السقف|Der er et *lampeudtag* midt i loftet.|هناك مخرج إنارة في منتصف السقف.
+💡|en|LED-pære|LED-pæren|LED-pærer|لمبة LED|*LED-pærer* bruger lidt strøm.|لمبات LED تستهلك كهرباء قليلة.
+💡|en|spot|spotten|spots|سبوت لايت|Vi har sat *spots* op i køkkenet.|ركّبنا سبوتات في المطبخ.
+📈|en|elmåler|elmåleren|elmålere|عدّاد الكهرباء|Aflæs *elmåleren*.|اقرأ عدّاد الكهرباء.
+🏠|en|stikledning|stikledningen|stikledninger|كابل التغذية الرئيسي للبيت|*Stikledningen* kommer ind i kælderen.|كابل التغذية الرئيسي يدخل من القبو.
+🔋|en|ladestander|ladestanderen|ladestandere|شاحن السيارة الكهربائية|Vi har fået *ladestander* i carporten.|ركّبنا شاحن سيارة كهربائية في المظلّة.
+🏢|en|intelligent lysstyring|den intelligente lysstyring|—|التحكّم الذكي بالإضاءة|*Intelligent lysstyring* sparer energi.|التحكّم الذكي بالإضاءة يوفّر الطاقة.
+📡|en|bevægelsesmelder|bevægelsesmelderen|bevægelsesmeldere|كاشف حركة|*Bevægelsesmelderen* tænder lyset.|كاشف الحركة يشعل الضوء.
+📋|en|el-tegning|el-tegningen|el-tegninger|مخطّط كهربائي|Kig på *el-tegningen*, før du starter.|انظر إلى المخطّط الكهربائي قبل أن تبدأ.
+`, false],
+['koekkenudstyr','Køkkenudstyr','أدوات المطبخ',`
+🍳|en|stegepande|stegepanden|stegepander|مقلاة|Varm *stegepanden* op.|سخّن المقلاة.
+🍲|en|gryde|gryden|gryder|قِدر (طنجرة)|Suppen koger i *gryden*.|الحساء يغلي في القدر.
+🫕|et|låg|låget|låg|غطاء (قدر)|Læg *låget* på gryden.|ضع الغطاء على القدر.
+🥘|et|ovnfast fad|det ovnfaste fad|ovnfaste fade|طبق فرن|Kom kartoflerne i et *ovnfast fad*.|ضع البطاطا في طبق فرن.
+🍽️|en|tallerken|tallerkenen|tallerkener|صحن|Sæt *tallerkenerne* på bordet.|ضع الصحون على الطاولة.
+🥣|en|skål|skålen|skåle|وعاء (سلطانية)|Kom salaten i en stor *skål*.|ضع السلطة في وعاء كبير.
+🍴|en|gaffel|gaflen|gafler|شوكة|Hvor er *gaflerne*?|أين الشوك؟
+🔪|en|kniv|kniven|knive|سكّين|*Kniven* er meget skarp.|السكّين حادّة جداً.
+🥄|en|ske|skeen|skeer|ملعقة|Rør med en *ske*.|حرّك بملعقة.
+🥄|en|teske|teskeen|teskeer|ملعقة صغيرة|En *teske* sukker, tak.|ملعقة صغيرة سكر، من فضلك.
+🥄|en|spiseske|spiseskeen|spiseskeer|ملعقة كبيرة|Tilsæt to *spiseskeer* olie.|أضف ملعقتين كبيرتين من الزيت.
+🥛|et|glas|glasset|glas|كأس|Må jeg få et *glas* vand?|هل أحصل على كأس ماء؟
+☕|et|krus|kruset|krus|كوب (مَغ)|Han drikker te af et stort *krus*.|يشرب الشاي من كوب كبير.
+☕|en|kop|koppen|kopper|فنجان|En *kop* kaffe?|فنجان قهوة؟
+🔪|et|skærebræt|skærebrættet|skærebrætter|لوح تقطيع|Skær løget på *skærebrættet*.|قطّع البصل على لوح التقطيع.
+🥄|en|grydeske|grydeskeen|grydeskeer|مغرفة خشبية|Rør rundt med *grydeskeen*.|حرّك بالمغرفة الخشبية.
+🥄|en|øse|øsen|øser|مغرفة|Server suppen med en *øse*.|قدّم الحساء بالمغرفة.
+🍳|en|paletkniv|paletkniven|paletknive|ملعقة قلب (سباتولا)|Vend kødet med *paletkniven*.|اقلب اللحم بالسباتولا.
+🥔|en|kartoffelskræller|kartoffelskrælleren|kartoffelskrællere|مقشرة بطاطا|Skræl gulerødderne med *kartoffelskrælleren*.|قشّر الجزر بالمقشرة.
+🧀|et|rivejern|rivejernet|rivejern|مبشرة|Riv osten på *rivejernet*.|ابشر الجبن بالمبشرة.
+🥣|et|piskeris|piskeriset|piskeris|مخفقة يدوية|Pisk æggene med et *piskeris*.|اخفق البيض بالمخفقة.
+🍝|et|dørslag|dørslaget|dørslag|مصفاة (كفكير كبير)|Hæld pastaen i *dørslaget*.|صبّ المعكرونة في المصفاة.
+🫖|en|tepotte|tepotten|tepotter|إبريق شاي|*Tepotten* er varm.|إبريق الشاي ساخن.
+🫗|en|kande|kanden|kander|إبريق|En *kande* vand på bordet.|إبريق ماء على الطاولة.
+🥫|en|dåseåbner|dåseåbneren|dåseåbnere|فتّاحة علب|Har vi en *dåseåbner*?|هل عندنا فتّاحة علب؟
+🍾|en|oplukker|oplukkeren|oplukkere|فتّاحة زجاجات|Hvor er *oplukkeren*?|أين فتّاحة الزجاجات؟
+⚖️|en|køkkenvægt|køkkenvægten|køkkenvægte|ميزان مطبخ|Vej melet på *køkkenvægten*.|زِن الطحين على ميزان المطبخ.
+🥛|et|målebæger|målebægeret|målebægre|كوب قياس|Brug et *målebæger* til mælken.|استعمل كوب قياس للحليب.
+🧤|en|grillhandske|grillhandsken|grillhandsker|قفّاز الفرن|Tag *grillhandsken* på, fadet er varmt.|البس قفّاز الفرن، الطبق ساخن.
+🧻|et|viskestykke|viskestykket|viskestykker|منشفة صحون|Tør glassene af med et *viskestykke*.|جفّف الكؤوس بمنشفة الصحون.
+🧽|en|karklud|karkluden|karklude|إسفنجة (خرقة مطبخ)|Tør bordet af med en *karklud*.|امسح الطاولة بالخرقة.
+🫙|en|bøtte|bøtten|bøtter|علبة (برطمان بلاستيك)|Kom resterne i en *bøtte*.|ضع البقايا في علبة.
+🧻|et|bagepapir|bagepapiret|—|ورق خَبز|Læg *bagepapir* på pladen.|ضع ورق الخبز على الصينية.
+🧻|et|husholdningsfilm|husholdningsfilmen|—|نايلون تغليف الطعام|Dæk skålen med *husholdningsfilm*.|غطِّ الوعاء بنايلون التغليف.
+🧻|en|sølvpapir|sølvpapiret|—|ورق ألمنيوم|Pak fisken ind i *sølvpapir*.|لفّ السمك بورق الألمنيوم.
+🧊|en|isterningebakke|isterningebakken|isterningebakker|قالب مكعّبات الثلج|Fyld *isterningebakken* med vand.|املأ قالب الثلج بالماء.
+🗑️|en|skraldespand|skraldespanden|skraldespande|سلّة المهملات|Smid det i *skraldespanden*.|ارمه في سلّة المهملات.
+`, true],
+['hygiejne','Personlig pleje','العناية الشخصية',`
+🧴|en|shampoo|shampooen|shampooer|شامبو|Jeg mangler *shampoo*.|ينقصني شامبو.
+🧴|en|balsam|balsammen|—|بلسم الشعر|Brug *balsam* efter shampooen.|استعمل البلسم بعد الشامبو.
+🧼|en|sæbe|sæben|sæber|صابون|Vask hænderne med *sæbe*.|اغسل يديك بالصابون.
+🧴|en|showergel|showergelen|showergeler|جل الاستحمام|*Showergelen* dufter af citron.|جل الاستحمام رائحته ليمون.
+🪥|en|tandbørste|tandbørsten|tandbørster|فرشاة أسنان|Skift *tandbørste* hver tredje måned.|غيّر فرشاة الأسنان كل ثلاثة أشهر.
+🦷|en|tandpasta|tandpastaen|tandpastaer|معجون أسنان|Der er ikke mere *tandpasta*.|لم يبقَ معجون أسنان.
+🧵|en|tandtråd|tandtråden|—|خيط الأسنان|Brug *tandtråd* hver aften.|استعمل خيط الأسنان كل مساء.
+🧴|en|deodorant|deodoranten|deodoranter|مزيل العرق|Glem ikke *deodorant*.|لا تنسَ مزيل العرق.
+🌸|en|parfume|parfumen|parfumer|عطر|Hun bruger en dyr *parfume*.|تستعمل عطراً غالياً.
+🧴|en|creme|cremen|cremer|كريم|Smør *creme* på hænderne.|ادهن الكريم على اليدين.
+☀️|en|solcreme|solcremen|solcremer|كريم شمس|Husk *solcreme* på stranden.|تذكّر كريم الشمس على الشاطئ.
+🪒|en|skraber|skraberen|skrabere|شفرة حلاقة|Han barberer sig med en *skraber*.|يحلق بشفرة حلاقة.
+🫧|et|barberskum|barberskummet|—|رغوة الحلاقة|Kom *barberskum* på kinderne.|ضع رغوة الحلاقة على الخدّين.
+🪮|en|kam|kammen|kamme|مشط|Hvor er min *kam*?|أين مشطي؟
+🪮|en|hårbørste|hårbørsten|hårbørster|فرشاة شعر|Hun børster håret med en *hårbørste*.|تسرّح شعرها بفرشاة الشعر.
+💅|en|neglesaks|neglesaksen|neglesakse|مقصّ أظافر|Klip neglene med *neglesaksen*.|قصّ الأظافر بمقصّ الأظافر.
+💅|en|neglefil|neglefilen|neglefile|مبرد أظافر|Brug en *neglefil*.|استعمل مبرد الأظافر.
+💄|en|læbepomade|læbepomaden|læbepomader|مرطّب شفاه|Mine læber er tørre, har du *læbepomade*?|شفتاي جافّتان، هل عندك مرطّب شفاه؟
+💄|en|makeup|makeuppen|—|مكياج|Hun tager *makeup* af om aftenen.|تزيل المكياج في المساء.
+🧻|et|toiletpapir|toiletpapiret|—|ورق تواليت|Vi mangler *toiletpapir*.|ينقصنا ورق تواليت.
+🧻|en|vatpind|vatpinden|vatpinde|عود قطن|Rens ørerne forsigtigt med en *vatpind*.|نظّف أذنيك بلطف بعود قطن.
+🧻|et|lommetørklæde|lommetørklædet|lommetørklæder|منديل|Har du et *lommetørklæde*?|هل عندك منديل؟
+🩹|et|plaster|plastret|plastre|لاصقة جروح|Sæt et *plaster* på såret.|ضع لاصقة على الجرح.
+🪞|et|spejl|spejlet|spejle|مرآة|Hun kigger i *spejlet*.|تنظر في المرآة.
+🧺|et|håndklæde|håndklædet|håndklæder|منشفة|Tag et rent *håndklæde*.|خذ منشفة نظيفة.
+`, true],
+['legetoej','Legetøj og børneting','الألعاب وأغراض الأطفال',`
+🧸|en|bamse|bamsen|bamser|دبدوب|Hun sover med sin *bamse*.|تنام مع دبدوبها.
+🪆|en|dukke|dukken|dukker|دمية|Pigen leger med *dukker*.|الفتاة تلعب بالدمى.
+🧱|en|klods|klodsen|klodser|مكعّب (لعبة بناء)|Han bygger et tårn af *klodser*.|يبني برجاً من المكعّبات.
+🧩|et|puslespil|puslespillet|puslespil|بازل (أحجية)|Vi lægger et *puslespil* med 500 brikker.|نركّب بازل من 500 قطعة.
+🎲|et|brætspil|brætspillet|brætspil|لعبة لوحية|Vi spiller *brætspil* om aftenen.|نلعب الألعاب اللوحية في المساء.
+⚽|en|bold|bolden|bolde|كرة|Spark *bolden* hertil!|اركل الكرة إلى هنا!
+🚲|en|løbecykel|løbecyklen|løbecykler|دراجة توازن للأطفال|Han lærer at cykle på en *løbecykel*.|يتعلّم ركوب الدراجة على دراجة التوازن.
+🛴|et|løbehjul|løbehjulet|løbehjul|سكوتر|Hun kører på *løbehjul* til skole.|تذهب إلى المدرسة بالسكوتر.
+🛝|en|rutsjebane|rutsjebanen|rutsjebaner|زحليقة|Børnene står i kø ved *rutsjebanen*.|الأطفال في طابور عند الزحليقة.
+🎠|en|gynge|gyngen|gynger|أرجوحة|Skub mig på *gyngen*!|ادفعني على الأرجوحة!
+🏖️|en|sandkasse|sandkassen|sandkasser|صندوق الرمل|Han bygger en borg i *sandkassen*.|يبني قلعة في صندوق الرمل.
+🪣|en|spand|spanden|spande|دلو|Fyld *spanden* med sand.|املأ الدلو بالرمل.
+🚗|en|legetøjsbil|legetøjsbilen|legetøjsbiler|سيارة لعبة|Han har 50 *legetøjsbiler*.|عنده 50 سيارة لعبة.
+🪁|en|drage|dragen|drager|طائرة ورقية|Vi sætter *dragen* op på stranden.|نطيّر الطائرة الورقية على الشاطئ.
+🖍️|en|farveblyant|farveblyanten|farveblyanter|قلم تلوين|Tegn med *farveblyanter*.|ارسم بأقلام التلوين.
+🎨|en|tusch|tuschen|tuscher|قلم فلوماستر|*Tuschen* er tørret ud.|قلم الفلوماستر جفّ.
+🍼|en|sutteflaske|sutteflasken|sutteflasker|رضّاعة (زجاجة حليب)|Varm *sutteflasken*.|سخّن الرضّاعة.
+🍼|en|sut|sutten|sutter|لهّاية|Babyen vil have sin *sut*.|الرضيع يريد لهّايته.
+👶|en|ble|bleen|bleer|حفّاضة|Skift *bleen*, tak.|غيّر الحفّاضة من فضلك.
+🛏️|en|tremmeseng|tremmesengen|tremmesenge|سرير أطفال بقضبان|Babyen sover i *tremmesengen*.|الرضيع ينام في سرير الأطفال.
+👶|en|barnevogn|barnevognen|barnevogne|عربة أطفال|Babyen sover i *barnevognen* udenfor.|الرضيع ينام في العربة في الخارج.
+👶|en|klapvogn|klapvognen|klapvogne|عربة أطفال قابلة للطي|Vi tager *klapvognen* med i toget.|نأخذ العربة القابلة للطي في القطار.
+🪑|en|højstol|højstolen|højstole|كرسي طعام للأطفال|Barnet sidder i *højstolen* og spiser.|الطفل يجلس في كرسي الطعام ويأكل.
+🎒|en|skoletaske|skoletasken|skoletasker|حقيبة مدرسية|*Skoletasken* er tung.|الحقيبة المدرسية ثقيلة.
+🧃|en|madkasse|madkassen|madkasser|علبة الطعام|Husk *madkassen*!|تذكّر علبة الطعام!
+`, false],
+['landskab','Landskab og geografi','الطبيعة والجغرافيا',`
+⛰️|et|bjerg|bjerget|bjerge|جبل|Vi bestiger *bjerget*.|نتسلّق الجبل.
+🏞️|en|bakke|bakken|bakker|تلّة|Huset ligger på en *bakke*.|البيت على تلّة.
+🏞️|en|dal|dalen|dale|وادٍ|Floden løber gennem *dalen*.|النهر يجري عبر الوادي.
+🌊|en|flod|floden|floder|نهر كبير|Nilen er verdens længste *flod*.|النيل أطول نهر في العالم.
+🏞️|en|å|åen|åer|جدول (نهر صغير)|Vi fisker i *åen*.|نصطاد في الجدول.
+🏞️|en|sø|søen|søer|بحيرة|Vi bader i *søen*.|نسبح في البحيرة.
+🌊|et|hav|havet|have|بحر|*Havet* er koldt i dag.|البحر بارد اليوم.
+🌊|en|fjord|fjorden|fjorde|خليج بحري ضيّق (فيورد)|Byen ligger ved en *fjord*.|المدينة تقع عند فيورد.
+🏖️|en|strand|stranden|strande|شاطئ|Vi går en tur på *stranden*.|نتمشّى على الشاطئ.
+🏝️|en|ø|øen|øer|جزيرة|Danmark har over 400 *øer*.|في الدنمارك أكثر من 400 جزيرة.
+🏜️|en|ørken|ørkenen|ørkener|صحراء|Sahara er en stor *ørken*.|الصحراء الكبرى صحراء عظيمة.
+🌳|en|skov|skoven|skove|غابة|Vi går tur i *skoven*.|نتمشّى في الغابة.
+🌾|en|mark|marken|marker|حقل|Køerne går på *marken*.|الأبقار في الحقل.
+🌿|en|eng|engen|enge|مرج|Der gror blomster på *engen*.|تنمو الأزهار في المرج.
+🏖️|en|klit|klitten|klitter|كثيب رملي|Børnene løber i *klitterne*.|الأطفال يركضون في الكثبان.
+🪨|en|klippe|klippen|klipper|صخرة (جرف)|Bølgerne slår mod *klippen*.|الأمواج تضرب الصخرة.
+🌋|en|vulkan|vulkanen|vulkaner|بركان|Island har mange *vulkaner*.|في آيسلندا براكين كثيرة.
+🌊|et|vandfald|vandfaldet|vandfald|شلّال|*Vandfaldet* er 50 meter højt.|الشلّال ارتفاعه 50 متراً.
+🧊|en|gletsjer|gletsjeren|gletsjere|نهر جليدي|*Gletsjerne* smelter.|الأنهار الجليدية تذوب.
+🏞️|en|kyst|kysten|kyster|ساحل|Vi kører langs *kysten*.|نقود على طول الساحل.
+🗺️|en|halvø|halvøen|halvøer|شبه جزيرة|Jylland er en *halvø*.|يولاند شبه جزيرة.
+🌍|et|kontinent|kontinentet|kontinenter|قارّة|Afrika er et stort *kontinent*.|أفريقيا قارّة كبيرة.
+🧭|en|grænse|grænsen|grænser|حدود|Vi kørte over *grænsen* til Tyskland.|عبرنا الحدود إلى ألمانيا.
+🏙️|en|hovedstad|hovedstaden|hovedstæder|عاصمة|København er Danmarks *hovedstad*.|كوبنهاغن عاصمة الدنمارك.
+🏘️|en|landsby|landsbyen|landsbyer|قرية|Hun er vokset op i en lille *landsby*.|نشأت في قرية صغيرة.
+🛰️|en|planet|planeten|planeter|كوكب|Jorden er en *planet*.|الأرض كوكب.
+☀️|en|sol|solen|sole|شمس|*Solen* skinner.|الشمس مشرقة.
+🌙|en|måne|månen|måner|قمر|*Månen* er fuld i aften.|القمر بدر الليلة.
+⭐|en|stjerne|stjernen|stjerner|نجمة|Vi kigger på *stjernerne*.|ننظر إلى النجوم.
+🌌|et|univers|universet|universer|الكون|*Universet* er uendeligt.|الكون لا نهائي.
+`, false]
+);
 
 </script>
 <script>
@@ -8885,7 +9922,7 @@ function gmd(txt){
   flush(); return h;
 }
 const GH={};
-function renderGrammar(){
+function renderGrammar(){ RTOK++;
   const n=norm(q.trim());
   const list=DG.filter(g=>(cat==='all'||g[3]===cat)&&(!n||norm(g[1]+' '+g[2]+' '+g[4]).includes(n)));
   $('#count').textContent=list.length?`${list.length} موضوعاً · ${GX.length} تمريناً في وضع «اختبار»`:'';
@@ -8909,6 +9946,18 @@ function gClick(e){
   return false;
 }
 if(typeof TECH_CATS!=='undefined') TECH_CATS.forEach(t=>{ const c=CATS.find(x=>x[0]===t[0]); if(c) c[3]=c[3].trimEnd()+'\n'+t[3].trim(); else CATS.push(t); });
+if(typeof NEW_CATS!=='undefined'){
+  const AFTER={husude:'hjem',hvidevarer:'koekken',koekkenudstyr:'hvidevarer',bildele:'bil',hospital:'sygdomme',tidpunkter:'tid',planter:'have',havdyr:'dyr',insekter:'havdyr',musik:'fritid',foelelser:'abstrakt',papirer:'samfund',byggeri:'vvs',elmere:'el',hygiejne:'bad',legetoej:'boern',landskab:'natur'};
+  const wordsOf=c=>c[3].trim().split('\n').map(l=>(l.split('|')[2]||'').trim());
+  NEW_CATS.forEach(([id,da,ar,lines,dup])=>{
+    const have=new Set(CATS.flatMap(wordsOf)); const own=new Set(); const keep=lines.trim().split('\n').filter(l=>{ const f=l.split('|'); const w=(f[2]||'').trim(); if(f.length<8||!w||own.has(w)) return false; own.add(w); return (id!=='sygdomme2')||!have.has(w); });
+    if(!keep.length) return;
+    if(id==='sygdomme2'){ const c=CATS.find(c=>c[0]==='sygdomme'); if(c){ c[3]=c[3].trimEnd()+'\n'+keep.join('\n'); return; } }
+    const entry=[id,da,ar,keep.join('\n')]; const ai=CATS.findIndex(c=>c[0]===AFTER[id]); if(ai>=0) CATS.splice(ai+1,0,entry); else CATS.push(entry);
+  });
+  const HRS={morgen:'صباح (تقريباً من 6 إلى 9)',formiddag:'قبل الظهر (تقريباً من 9 إلى 12)',middag:'الظهر (حوالي 12)، وأيضاً: وجبة العشاء الرئيسية',eftermiddag:'بعد الظهر (تقريباً من 12 إلى 17/18)',aften:'مساء (تقريباً من 18 إلى 23)',nat:'ليل (تقريباً من 23 إلى 6)'};
+  const tc=CATS.find(c=>c[0]==='tid'); if(tc) tc[3]=tc[3].split('\n').map(l=>{ const f=l.split('|'); if(f.length>5 && HRS[(f[2]||'').trim()]) f[5]=HRS[f[2].trim()]; return f.join('|'); }).join('\n');
+}
 if(typeof EKSTRA_N!=='undefined'){ const have=new Set(CATS.flatMap(c=>c[3].split('\n').map(l=>(l.split('|')[2]||'').trim()))); const add=EKSTRA_N.trim().split('\n').filter(l=>{ const w=(l.split('|')[2]||'').trim(); return w&&!have.has(w)&&(have.add(w),true); }); if(add.length) CATS.push(['ekstra','Flere hverdagsord','⭐ أسماء يومية إضافية',add.join('\n')]); }
 const WN = [];
 CATS.forEach(([id,da,ar,txt])=>txt.trim().split('\n').forEach(l=>{
@@ -9020,33 +10069,46 @@ function card(x){
   const pic = GEN.has(x.e) ? '<span class="nopic">📷</span>' : x.e;
   return `<div class="c${x.a==='udtale'?' ul':''}" data-i="${i}" role="button" tabindex="0" aria-label="استمع: ${esc(x.w)} — ${esc(x.t)}"><span class="spk" aria-hidden="true">🔊</span>${(x.a==='s'||x.k==='u'||x.k==='f')?'':`<a class="ph" href="${imgUrl(x)}" target="_blank" rel="noopener" aria-label="صور حقيقية لـ ${esc(x.w)}">📷</a>`}<div class="pic" aria-hidden="true">${pic}</div><div class="w">${word(x)}</div><div class="f">${forms(x)}</div><div class="ar">${esc(x.t)}</div>${dfq(x)}${x.k==='f'?fInfo(x):''}${x.pr?`<div class="pr"><span class="da">${esc(x.w)} <b>${esc(x.pr)}</b></span>${x.pa?` — ${esc(x.pa)}`:''}</div>`:''}${x.nn?`<div class="nn">اسم مشتق: <span class="da">${esc(x.nn)}</span>${x.na?` — ${esc(x.na)}`:''}</div>`:''}${exHtml(x)}${x.note?`<div class="note">💡 ${esc(x.note)}</div>`:''}</div>`;
 }
+let RTOK=0, PAINTALL=null, PIO=null;
+function paint(prefix, sections){
+  const my=++RTOK; const out=$('#out'); if(PIO){ PIO.disconnect(); PIO=null; }
+  out.innerHTML = prefix + '<div id="psent" style="height:1px"></div>';
+  const sent=out.querySelector('#psent'); let si=0, ci=0, g=null;
+  const step=n=>{ let left=n; while(si<sections.length && left>0){ const sc=sections[si];
+      if(ci===0){ if(sc.head) sent.insertAdjacentHTML('beforebegin', sc.head); g=document.createElement('div'); g.className='grid'; out.insertBefore(g, sent); }
+      const end=Math.min(sc.items.length, ci+left); g.insertAdjacentHTML('beforeend', sc.items.slice(ci,end).map(card).join('')); left-=end-ci; ci=end;
+      if(ci>=sc.items.length){ si++; ci=0; } }
+    return si<sections.length; };
+  PAINTALL=()=>{ if(my!==RTOK) return; while(step(500)); if(PIO){ PIO.disconnect(); PIO=null; } if(sent.parentNode) sent.remove(); };
+  if(step(40)){
+    PIO=new IntersectionObserver(es=>{ if(my!==RTOK) return; if(es.some(e=>e.isIntersecting)){ if(!step(120)){ PIO.disconnect(); PIO=null; sent.remove(); } } },{rootMargin:'1500px 0px'});
+    PIO.observe(sent);
+  } else sent.remove();
+}
 function render(){
   if(kind==='g') return renderGrammar();
   const list=filtered();
   $('#count').textContent = list.length ? `${list.length} كلمة` : '';
-  if(!list.length){ $('#out').innerHTML='<p class="empty">لا توجد كلمة مطابقة. جرّب كلمة أخرى.</p>'; return; }
+  if(!list.length){ RTOK++; $('#out').innerHTML='<p class="empty">لا توجد كلمة مطابقة. جرّب كلمة أخرى.</p>'; return; }
   if(cat==='_abc' && !q.trim()){
     const AB='ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ'.split('');
     const key=x=>{ const c=x.w.trim().charAt(0).toUpperCase(); return AB.includes(c)?c:'#'; };
     const G={}; list.slice().sort((a,b)=>a.w.localeCompare(b.w,'da',{sensitivity:'base'})).forEach(x=>(G[key(x)]=G[key(x)]||[]).push(x));
     const keys=AB.concat('#').filter(k=>G[k]);
     const nav=`<nav class="pnav">${keys.map(k=>`<a href="#p-${encodeURIComponent(k)}" data-p="${esc(k)}">${esc(k)} <small>${G[k].length}</small></a>`).join('')}</nav>`;
-    $('#out').innerHTML = nav + keys.map(k=>`<h2 class="cat" id="p-${encodeURIComponent(k)}"><span class="da" style="font-size:28px">${esc(k)}</span> <small style="color:var(--mut);font-size:14px">${G[k].length}</small></h2><div class="grid">${G[k].map(card).join('')}</div>`).join('');
-    return;
+    return paint(nav, keys.map(k=>({head:`<h2 class="cat" id="p-${encodeURIComponent(k)}"><span class="da" style="font-size:28px">${esc(k)}</span> <small style="color:var(--mut);font-size:14px">${G[k].length}</small></h2>`, items:G[k]})));
   }
   if(cat==='_prep'){
     const PORD=['for','på','af','i','med','til','over','om','efter','over for','mod','ved','fra','hos','blandt','som','inden for'];
     const G={}; list.forEach(x=>(x.pr||'').split('/').map(v=>v.trim()).filter(Boolean).forEach(v=>(G[v]=G[v]||[]).push(x)));
     const keys=Object.keys(G).sort((a,b)=>((PORD.indexOf(a)+1)||99)-((PORD.indexOf(b)+1)||99));
     const nav=`<nav class="pnav">${keys.map(k=>`<a href="#p-${encodeURIComponent(k)}" data-p="${esc(k)}">${esc(k)} <small>${G[k].length}</small></a>`).join('')}</nav>`;
-    $('#out').innerHTML = nav + keys.map(k=>`<h2 class="cat" id="p-${encodeURIComponent(k)}">حرف الجر <span class="da">${esc(k)}</span> <small style="color:var(--mut);font-size:14px">${G[k].length}</small></h2><div class="grid">${G[k].slice().sort((a,b)=>a.w.localeCompare(b.w,'da')).map(card).join('')}</div>`).join('');
-    return;
+    return paint(nav, keys.map(k=>({head:`<h2 class="cat" id="p-${encodeURIComponent(k)}">حرف الجر <span class="da">${esc(k)}</span> <small style="color:var(--mut);font-size:14px">${G[k].length}</small></h2>`, items:G[k].slice().sort((a,b)=>a.w.localeCompare(b.w,'da'))})));
   }
   if(cat==='all' && !q.trim()){
-    $('#out').innerHTML = CUR.map(([id,da,ar])=>`<h2 class="cat"><span class="da">${da}</span><span class="cat-ar">${arClean(ar)}</span></h2><div class="grid">${list.filter(x=>x.c===id).map(card).join('')}</div>`).join('');
-  } else {
-    $('#out').innerHTML = `<div class="grid">${list.map(card).join('')}</div>`;
+    return paint('', CUR.map(([id,da,ar])=>({head:`<h2 class="cat"><span class="da">${da}</span><span class="cat-ar">${arClean(ar)}</span></h2>`, items:list.filter(x=>x.c===id)})).filter(sc=>sc.items.length));
   }
+  paint('', [{head:'', items:list}]);
 }
 
 let voice=null;
@@ -9115,7 +10177,7 @@ $('#chips').addEventListener('click',e=>{
   chips(); render(); if(mode==='quiz') newDeck();
 });
 $('#q').addEventListener('input',e=>{ q=e.target.value; render(); if(mode==='quiz') newDeck(); });
-$('#out').addEventListener('click',e=>{ if(gClick(e)) return; const pn=e.target.closest('.pnav a'); if(pn){ e.preventDefault(); const t=document.getElementById('p-'+encodeURIComponent(pn.dataset.p)); if(t) t.scrollIntoView({behavior:'smooth',block:'start'}); return; } if(e.target.closest('.ph')) return; const b=e.target.closest('.c'); if(b) say(W[+b.dataset.i],b); });
+$('#out').addEventListener('click',e=>{ if(gClick(e)) return; const pn=e.target.closest('.pnav a'); if(pn){ e.preventDefault(); let t=document.getElementById('p-'+encodeURIComponent(pn.dataset.p)); if(!t && PAINTALL){ PAINTALL(); t=document.getElementById('p-'+encodeURIComponent(pn.dataset.p)); } if(t) t.scrollIntoView({block:'start'}); return; } if(e.target.closest('.ph')) return; const b=e.target.closest('.c'); if(b) say(W[+b.dataset.i],b); });
 $('#out').addEventListener('keydown',e=>{ if(e.key!=='Enter'&&e.key!==' ') return; const gxk=e.target.closest('.gx'); if(gxk){ e.preventDefault(); say({k:'u',w:gxk.dataset.say,ex:''},gxk); return; } const b=e.target.closest('.c'); if(!b||e.target.closest('.ph')) return; e.preventDefault(); say(W[+b.dataset.i],b); });
 $('#mList').addEventListener('click',()=>setMode('list'));
 $('#mQuiz').addEventListener('click',()=>setMode('quiz'));
@@ -16755,6 +17817,483 @@ const LYT_M3 = [
 
 </script>
 <script>
+// Communicative functions graded by politeness. Block "#id|emoji|Danish|Arabic|tip"; lines "level|Danish|Arabic|when to use"
+// levels: 1 direkte · 2 neutral · 3 høflig · 4 meget høflig · 5 formel
+const KOMM = `
+#bede|🙏|At bede om noget|كيف تطلب شيئاً|كلّما زادت الكلمات (gerne, mon, ville) زاد الأدب. والدنماركيون يستعملون "tak" كثيراً بدل "من فضلك".
+1|Giv mig saltet.|أعطني الملح.|أمر مباشر — فقط مع العائلة القريبة جداً، وقد يبدو وقحاً
+2|Saltet, tak.|الملح، من فضلك.|قصير ومقبول على المائدة
+2|Kan du række mig saltet?|هل تناولني الملح؟|عادي ولطيف مع الجميع
+3|Vil du række mig saltet?|هل تريد أن تناولني الملح؟|لطيف ومهذّب
+3|Må jeg bede om saltet?|هل لي أن أطلب الملح؟|مهذّب، في المطعم أو عند ناس لا تعرفهم جيداً
+4|Kunne du række mig saltet?|هل يمكنك أن تناولني الملح؟|"kunne" أكثر أدباً من "kan"
+4|Vil du være sød at række mig saltet?|هل تتكرّم وتناولني الملح؟|لطيف جداً وودّي
+5|Ville du være så venlig at række mig saltet?|هل تتفضّل بمناولتي الملح؟|رسمي جداً — نادر في الكلام اليومي
+3|Jeg vil gerne have en kop kaffe.|أودّ فنجان قهوة.|الطريقة الطبيعية في المقهى والمتجر
+3|Jeg skulle bruge en pose, tak.|أحتاج كيساً، من فضلك.|طلب لطيف عند الصندوق
+4|Jeg ville gerne høre, om …|أردت أن أسأل إن كان …|مقدّمة مهذّبة جداً لطلب، في الهاتف أو العمل
+4|Mon jeg kunne låne din oplader?|يا ترى هل أستطيع استعارة شاحنك؟|"mon" تجعل الطلب ناعماً جداً
+5|Jeg vil hermed anmode om …|أتقدّم بهذا بطلب …|رسمي جداً — في الرسائل للمؤسسات فقط
+
+#hjaelp|🆘|At bede om hjælp|كيف تطلب المساعدة|ابدأ بـ "Undskyld" مع الغرباء، فهي تفتح الحديث بأدب.
+1|Hjælp mig!|ساعدني!|في حالة طارئة فقط
+2|Kan du hjælpe mig?|هل تساعدني؟|عادي
+2|Har du lige et øjeblik?|هل عندك لحظة؟|مع الزملاء قبل أن تطلب شيئاً
+3|Undskyld, kan du hjælpe mig med noget?|عفواً، هل تساعدني في شيء؟|مع الغرباء في الشارع أو المتجر
+3|Gider du lige hjælpe mig med at bære det her?|هل لديك خاطر أن تساعدني في حمل هذا؟|عامي ودّي مع الأصدقاء والزملاء
+4|Undskyld, jeg håber ikke, jeg forstyrrer, men …|عذراً، أرجو ألّا أكون مزعجاً، لكن …|مهذّب جداً
+4|Ville det være muligt at få lidt hjælp til …?|هل من الممكن الحصول على بعض المساعدة في …؟|مهذّب في العمل والمؤسسات
+5|Jeg ville være meget taknemmelig, hvis du kunne hjælpe mig med …|سأكون ممتنّاً جداً لو استطعت مساعدتي في …|رسمي، في الرسائل
+
+#takke|💐|At takke|كيف تشكر|الدنماركيون يشكرون كثيراً: "tak for sidst" عند اللقاء التالي بعد زيارة، و"tak for mad" بعد الطعام.
+1|Tak.|شكراً.|عادي جداً
+2|Mange tak.|شكراً كثيراً.|عادي ولطيف
+2|Tusind tak!|ألف شكر!|ودّي وشائع جداً
+2|Tak for hjælpen.|شكراً على المساعدة.|بعد أن ساعدك أحد
+2|Tak for mad.|شكراً على الطعام.|يُقال دائماً بعد الأكل عند أحد أو في البيت
+2|Tak for sidst.|شكراً على المرة الماضية.|عندما تلتقي شخصاً زرته أو زارك قبل ذلك
+3|Det er virkelig sødt af dig.|هذا لطف حقيقي منك.|عندما يفعل أحد شيئاً لطيفاً
+3|Du er en engel.|أنت ملاك.|ودّي ومرح مع الأصدقاء
+4|Det sætter jeg stor pris på.|أقدّر ذلك كثيراً.|مهذّب جداً، في العمل أيضاً
+4|Hjertelig tak for …|شكراً من القلب على …|دافئ ورسمي قليلاً، في البطاقات والخطابات
+5|Jeg vil gerne udtrykke min dybeste taknemmelighed for …|أودّ أن أعبّر عن عميق امتناني لـ …|رسمي جداً، خطاب أو رسالة رسمية
+2|Selv tak. / Det var så lidt.|العفو. / لا شكر على واجب.|الردّ على الشكر
+
+#undskylde|🙇|At undskylde|كيف تعتذر|"Undskyld" تعني أيضاً "عفواً" عندما تريد المرور أو لفت الانتباه.
+1|Ups!|أوبس!|خطأ صغير جداً
+2|Undskyld.|آسف / عفواً.|عادي
+2|Undskyld, det var ikke meningen.|آسف، لم أقصد.|عندما تؤذي أحداً بلا قصد
+3|Det er jeg virkelig ked af.|أنا آسف حقاً.|اعتذار صادق
+3|Undskyld, at jeg kommer for sent.|آسف على التأخير.|عند التأخّر
+4|Jeg beklager meget.|أعتذر بشدّة.|مهذّب، في العمل وخدمة العملاء
+4|Jeg må virkelig undskylde. Det var dumt af mig.|يجب أن أعتذر حقاً. كان ذلك غباءً منّي.|اعتذار قوي مع اعتراف بالخطأ
+5|Vi beklager ulejligheden.|نعتذر عن الإزعاج.|رسمي، في الإعلانات والرسائل الرسمية
+5|Jeg skylder dig en undskyldning.|أنا مدين لك باعتذار.|جدّي ومهذّب
+2|Det gør ikke noget. / Det er helt i orden.|لا بأس. / لا مشكلة إطلاقاً.|الردّ على الاعتذار
+
+#nej|🙅|At sige nej|كيف ترفض|الرفض المهذّب في الدنمارك: شكر + سبب قصير + بديل إن أمكن. لا حاجة لشرح طويل.
+1|Nej.|لا.|مباشر جداً، قد يبدو قاسياً
+1|Nej, det gider jeg ikke.|لا، ليس لديّ خاطر.|عامي وصريح — فقط مع المقرّبين
+2|Nej tak.|لا شكراً.|الرفض العادي المهذّب
+2|Det tror jeg ikke, jeg kan.|لا أظن أنني أستطيع.|ناعم وغير مباشر
+3|Det kan jeg desværre ikke.|للأسف لا أستطيع.|مهذّب ومستعمل كثيراً
+3|Det lyder spændende, men jeg har ikke tid lige nu.|يبدو مشوّقاً، لكن ليس عندي وقت الآن.|رفض ناعم مع مجاملة
+4|Det må jeg desværre sige nej til.|للأسف يجب أن أرفض ذلك.|مهذّب وواضح، في العمل
+4|Jeg vil helst ikke, hvis det er okay.|أفضّل ألّا أفعل، إن كان ذلك مقبولاً.|مهذّب جداً ولطيف
+4|Tak for tilbuddet, men jeg må takke nej.|شكراً على العرض، لكن يجب أن أعتذر.|مهذّب جداً لعرض أو هدية
+5|Vi må desværre meddele, at vi ikke kan imødekomme Deres ønske.|يؤسفنا إبلاغكم بأننا لا نستطيع تلبية طلبكم.|رسمي جداً — رسائل الشركات والمؤسسات
+
+#invitation|✉️|At svare på en invitation|كيف تقبل أو ترفض دعوة|عند الرفض: اشكر أولاً، ثم اعتذر، وأظهر أنك تريد في مرة أخرى.
+2|Ja tak, det vil jeg gerne!|نعم شكراً، أودّ ذلك!|قبول ودّي
+2|Det lyder hyggeligt, jeg kommer gerne.|يبدو لطيفاً، سآتي بكل سرور.|قبول لطيف
+3|Tak for invitationen, vi glæder os.|شكراً على الدعوة، نحن متشوّقون.|قبول مهذّب
+2|Øv, jeg kan desværre ikke på lørdag.|أوف، للأسف لا أستطيع يوم السبت.|رفض ودّي مع أصدقاء
+3|Tak for invitationen, men jeg har desværre andre planer.|شكراً على الدعوة، لكن للأسف عندي خطط أخرى.|رفض مهذّب
+4|Hvor er det sødt af jer at invitere. Desværre kan jeg ikke denne gang, men jeg håber, vi ses en anden gang.|ما ألطفكم أن تدعوني. للأسف لا أستطيع هذه المرة، لكنني أتمنّى أن نلتقي مرة أخرى.|رفض مهذّب جداً ودافئ
+5|Jeg takker for invitationen, men må desværre melde afbud.|أشكركم على الدعوة، لكن للأسف يجب أن أعتذر عن الحضور.|رسمي، لدعوة عمل أو حفل رسمي
+
+#enig|👍|At være enig|كيف توافق|"Præcis" و"Helt enig" شائعتان جداً في الكلام.
+1|Ja!|نعم!|بسيط
+2|Enig.|موافق.|قصير وعادي
+2|Det har du ret i.|معك حقّ.|عادي ومهذّب
+2|Præcis! / Netop!|بالضبط!|حماسي
+3|Det er jeg helt enig i.|أوافق على ذلك تماماً.|موافقة واضحة
+3|Det synes jeg også.|وأنا أيضاً أرى ذلك.|ودّي
+4|Det er en rigtig god pointe.|هذه نقطة جيدة جداً.|في الاجتماعات والنقاش
+4|Jeg kan kun bakke op om det.|لا يسعني إلا أن أؤيّد ذلك.|تأييد قوي، في العمل
+5|Jeg tilslutter mig fuldt ud.|أنضمّ إلى هذا الرأي تماماً.|رسمي، في الاجتماعات الرسمية
+
+#uenig|👎|At være uenig|كيف تختلف في الرأي|الدنماركيون يحبّون الاختلاف بهدوء: ابدأ بشيء إيجابي، ثم "men".
+1|Nej, det passer ikke.|لا، هذا غير صحيح.|مباشر جداً
+1|Det er noget vrøvl.|هذا كلام فارغ.|وقح — تجنّبه
+2|Det er jeg ikke enig i.|لا أوافق على ذلك.|واضح وعادي
+2|Det synes jeg ikke.|لا أرى ذلك.|عادي ولطيف
+3|Det ser jeg lidt anderledes.|أرى الأمر بشكل مختلف قليلاً.|مهذّب وناعم
+3|Jeg forstår, hvad du mener, men …|أفهم ما تقصد، لكن …|مهذّب جداً ويُستعمل كثيراً
+4|Det er et godt argument, men har du tænkt på …?|هذه حجّة جيدة، لكن هل فكّرت في …؟|ناعم جداً وذكي
+4|Jeg er ikke helt sikker på, at det er den bedste løsning.|لست متأكداً تماماً أن هذا هو الحلّ الأفضل.|اختلاف مهذّب جداً في العمل
+5|Med al respekt, så er jeg uenig.|مع كل الاحترام، أنا لا أوافق.|رسمي، مع المدير أو في نقاش رسمي
+
+#imod|✋|At være imod / protestere|كيف تعارض وتحتجّ|للاحتجاج الرسمي اكتب كتابياً واذكر السبب وما تريده.
+1|Det vil jeg ikke finde mig i!|لن أقبل بذلك!|غاضب وقوي
+2|Det er jeg imod.|أنا ضدّ ذلك.|واضح
+2|Det er ikke i orden.|هذا غير مقبول.|احتجاج واضح
+3|Det synes jeg ikke er fair.|لا أرى أن هذا عادل.|مهذّب وواضح
+3|Jeg er nødt til at sige fra her.|يجب أن أعترض هنا.|وضع حدّ بأدب
+4|Jeg vil gerne gøre indsigelse mod beslutningen.|أودّ أن أعترض على القرار.|رسمي قليلاً
+4|Jeg har nogle betænkeligheder ved forslaget.|لديّ بعض التحفّظات على الاقتراح.|مهذّب جداً في الاجتماعات
+5|Jeg skal hermed klage over afgørelsen af den 3. marts.|أتقدّم بهذا باعتراض على القرار الصادر في 3 مارس.|رسمي جداً — رسالة اعتراض للبلدية
+
+#mening|💭|At give sin mening|كيف تعطي رأيك|في المقالات والامتحان استعمل: Efter min mening / Jeg mener, at.
+1|Det er bare dumt.|هذا ببساطة غبي.|غير مهذّب
+2|Jeg synes, at …|أرى أنّ …|الأكثر شيوعاً في الكلام
+2|Jeg tror, at …|أظنّ أنّ …|عندما لست متأكداً تماماً
+3|Efter min mening …|في رأيي …|مهذّب، كلام وكتابة
+3|Personligt mener jeg, at …|شخصياً أرى أنّ …|لطيف ويوضّح أنه رأيك الشخصي
+4|Hvis du spørger mig, så …|إن سألتني، فإنّ …|ناعم وودّي
+4|Som jeg ser det, …|كما أرى الأمر، …|مهذّب في النقاش
+5|Det er min opfattelse, at …|إنّ تصوّري هو أنّ …|رسمي، في الكتابة والاجتماعات
+
+#spoerge-mening|❓|At spørge om nogens mening|كيف تسأل عن رأي شخص|
+2|Hvad synes du?|ما رأيك؟|عادي
+2|Hvad tænker du om det?|ما رأيك في ذلك؟|عادي وودّي
+3|Hvad er din holdning til …?|ما موقفك من …؟|في النقاش
+4|Jeg kunne godt tænke mig at høre din mening om …|أودّ أن أسمع رأيك في …|مهذّب جداً
+5|Hvordan forholder du dig til …?|كيف تنظر إلى …؟|رسمي
+
+#foreslaa|💡|At foreslå noget|كيف تقترح|"Skal vi ikke …?" هي الطريقة الدنماركية الطبيعية للاقتراح.
+1|Lad os gå!|لنذهب!|مباشر
+2|Skal vi ikke tage en kop kaffe?|ألا نشرب فنجان قهوة؟|الأكثر شيوعاً
+2|Hvad med at tage toget?|ما رأيك أن نأخذ القطار؟|عادي
+3|Måske kunne vi prøve en anden løsning?|ربما نستطيع تجربة حلّ آخر؟|مهذّب
+3|Jeg har en idé: …|عندي فكرة: …|ودّي
+4|Må jeg foreslå, at vi …?|هل لي أن أقترح أن …؟|مهذّب جداً في الاجتماعات
+5|Jeg vil gerne stille forslag om, at …|أودّ أن أتقدّم باقتراح أن …|رسمي
+
+#klage|😤|At klage|كيف تشتكي|ابقَ هادئاً: صف المشكلة، ثم قل ما تريده.
+1|Det her er jo helt elendigt!|هذا سيئ جداً بالفعل!|غاضب — قد يغلق الباب أمامك
+2|Der er et problem med …|هناك مشكلة في …|محايد وواضح
+2|Jeg er ikke tilfreds med …|لست راضياً عن …|واضح
+3|Undskyld, men maden er kold.|عذراً، لكن الطعام بارد.|في المطعم بأدب
+3|Jeg vil gerne klage over …|أريد أن أشتكي من …|مهذّب
+4|Jeg er desværre ikke tilfreds, og jeg håber, I kan finde en løsning.|للأسف لست راضياً، وآمل أن تجدوا حلاً.|مهذّب جداً وبنّاء
+5|Jeg skal hermed indgive en formel klage vedrørende …|أتقدّم بهذا بشكوى رسمية بخصوص …|رسمي جداً — كتابياً
+
+#afbryde|✋|At afbryde nogen|كيف تقاطع شخصاً|
+1|Stop!|توقّف!|وقح إلا في الطوارئ
+2|Øjeblik!|لحظة!|عادي
+3|Undskyld, at jeg afbryder, men …|آسف على المقاطعة، لكن …|مهذّب
+3|Må jeg lige sige noget?|هل لي أن أقول شيئاً؟|مهذّب في النقاش
+4|Må jeg lige komme med en kommentar?|هل لي أن أضيف تعليقاً؟|في الاجتماعات
+5|Hvis jeg må bryde ind et øjeblik …|إذا سمحتم لي بالتدخّل لحظة …|رسمي
+
+#gentage|🔁|At bede om gentagelse|كيف تطلب التكرار أو الشرح|لا تخجل! الدنماركيون يتكلّمون بسرعة، وكلهم يفهمون إذا طلبت التكرار.
+1|Hva'?|ها؟|عامي جداً، قد يبدو وقحاً
+2|Hvad siger du?|ماذا تقول؟|عادي
+2|Undskyld?|عفواً؟|الطريقة القصيرة المهذّبة
+3|Undskyld, hvad sagde du?|عفواً، ماذا قلت؟|مهذّب
+3|Kan du sige det igen?|هل تقوله مرة أخرى؟|عادي ولطيف
+4|Kunne du tale lidt langsommere?|هل تستطيع أن تتكلّم أبطأ قليلاً؟|مهذّب جداً
+4|Undskyld, jeg forstod ikke helt. Hvad betyder …?|عذراً، لم أفهم تماماً. ماذا تعني …؟|مهذّب جداً
+5|Vil De være venlig at gentage spørgsmålet?|هل تتفضّلون بإعادة السؤال؟|رسمي، في الامتحان أو المقابلة
+
+#lov|🙋|At spørge om lov|كيف تطلب الإذن|
+2|Må jeg …?|هل يُسمح لي …؟|الأساس
+2|Er det okay, hvis jeg åbner vinduet?|هل لا بأس إن فتحت النافذة؟|عادي وودّي
+3|Gør det noget, hvis jeg sætter mig her?|هل يضرّ إن جلست هنا؟|مهذّب
+4|Har du noget imod, at jeg ringer lidt senere?|هل عندك مانع أن أتصل بعد قليل؟|مهذّب جداً
+5|Ville det være i orden, at jeg går lidt tidligere i dag?|هل سيكون مقبولاً أن أغادر مبكراً قليلاً اليوم؟|رسمي ومهذّب، مع المدير
+
+#rose|🌟|At rose og give komplimenter|كيف تمدح|
+2|Flot!|رائع!|قصير
+2|Godt gået!|أحسنت!|بعد إنجاز
+2|Hvor er det flot!|ما أجمل ذلك!|ودّي
+3|Den klæder dig.|إنها تليق بك.|عن الملابس
+3|Du er rigtig dygtig til det her.|أنت ماهر حقاً في هذا.|مدح صادق
+4|Det har du virkelig gjort godt.|لقد أدّيت عملاً جيداً حقاً.|في العمل
+5|Jeg vil gerne rose dig for din store indsats.|أودّ أن أشيد بجهدك الكبير.|رسمي، في الخطابات والعمل
+
+#lykoenske|🎉|At lykønske|كيف تهنّئ|
+2|Tillykke!|مبروك!|لكل المناسبات
+2|Tillykke med fødselsdagen!|عيد ميلاد سعيد!|عيد الميلاد
+2|Tillykke med det nye job!|مبروك على العمل الجديد!|عمل جديد
+3|Hjertelig tillykke!|مبروك من القلب!|دافئ
+3|Stort tillykke med babyen!|مبروك كبير على المولود!|ولادة
+4|Mange hjertelige lykønskninger med dagen.|أحرّ التهاني بهذا اليوم.|في البطاقات
+5|Jeg vil gerne ønske dig hjertelig tillykke med din eksamen.|أودّ أن أهنّئك من القلب على نجاحك في الامتحان.|رسمي
+
+#kondolere|🕯️|At kondolere|كيف تعزّي|العبارات قصيرة وصادقة. لا تحتاج كلاماً كثيراً.
+3|Jeg er så ked af det.|أنا حزين جداً.|بسيط وصادق
+3|Mine tanker er hos dig.|أفكاري معك.|دافئ
+4|Jeg er ked af at høre om dit tab.|يؤسفني سماع خبر فقدك.|مهذّب
+4|Hvis der er noget, jeg kan gøre, så sig endelig til.|إذا كان هناك أيّ شيء أستطيع فعله، فأخبرني بالتأكيد.|عرض مساعدة
+5|Modtag min dybeste medfølelse.|تقبّل خالص تعازيّ.|رسمي، في بطاقة تعزية
+5|Æret være hans minde.|رحمه الله (المجد لذكراه).|في بطاقات التعزية والجنازة
+
+#hilse|👋|At hilse og sige farvel|التحية والوداع|
+1|Hej! / Hey!|مرحباً!|عادي جداً
+1|Hva' så?|ما الأخبار؟|عامي مع الأصدقاء
+2|Godmorgen. / Goddag. / Godaften.|صباح الخير. / نهارك سعيد. / مساء الخير.|محايد
+3|Hvordan har du det?|كيف حالك؟|مهذّب
+4|Det var rart at møde dig.|سُررت بلقائك.|عند التعارف
+5|Goddag, mit navn er …|نهارك سعيد، اسمي …|رسمي
+1|Hej hej! / Vi ses!|إلى اللقاء! / نراك!|عادي
+2|Ha' en god dag!|يوماً سعيداً!|شائع جداً
+3|God weekend!|عطلة سعيدة!|يوم الجمعة
+4|Tak for i dag.|شكراً على اليوم.|بعد يوم عمل أو زيارة
+5|Med venlig hilsen|مع أطيب التحيات|في نهاية الرسالة الرسمية
+
+#sige-fra|🛑|At sige fra (sætte grænser)|كيف تضع حدوداً|"At sige fra" مفهوم مهمّ في الدنمارك: أن تقول بوضوح ما لا تقبله، بهدوء.
+1|Lad være!|توقّف! (لا تفعل)|مباشر وقوي
+2|Stop venligst.|توقّف من فضلك.|واضح
+2|Det kan jeg ikke lide.|لا يعجبني ذلك.|واضح وهادئ
+3|Det er ikke okay for mig.|هذا غير مقبول بالنسبة لي.|حدّ واضح بأدب
+3|Jeg har brug for, at du respekterer det.|أحتاج أن تحترم ذلك.|حازم ومهذّب
+4|Jeg vil gerne bede dig om ikke at gøre det igen.|أودّ أن أطلب منك ألّا تفعل ذلك مرة أخرى.|حازم ومهذّب جداً
+5|Jeg må bede Dem om at stoppe.|يجب أن أطلب منكم التوقّف.|رسمي وحازم
+
+#trøste|🤗|At berolige og trøste|كيف تطمئن وتواسي|
+2|Bare rolig.|اطمئن.|شائع جداً
+2|Det skal nok gå.|ستسير الأمور على ما يرام.|مواساة
+2|Pyt med det.|لا يهمّ.|لخطأ بسيط
+3|Det er ikke din skyld.|ليس ذنبك.|مواساة
+3|Jeg er her for dig.|أنا هنا من أجلك.|دافئ
+4|Tag den tid, du har brug for.|خذ الوقت الذي تحتاجه.|متفهّم
+5|Du skal vide, at du altid kan regne med mig.|يجب أن تعرف أنك تستطيع الاعتماد عليّ دائماً.|عميق ودافئ
+
+#usikker|🤔|At udtrykke usikkerhed|كيف تعبّر عن عدم التأكّد|
+1|Aner det ikke.|ليس عندي أدنى فكرة.|عامي
+2|Det ved jeg ikke.|لا أعرف.|عادي
+2|Måske.|ربما.|عادي
+3|Det er jeg ikke helt sikker på.|لست متأكداً تماماً.|مهذّب
+3|Det kommer an på …|هذا يعتمد على …|محايد
+4|Det tør jeg ikke sige med sikkerhed.|لا أجرؤ على قول ذلك بيقين.|مهذّب جداً
+5|Det er vanskeligt at give et entydigt svar.|من الصعب إعطاء إجابة قاطعة.|رسمي، في المقابلة أو الامتحان
+
+#afslutte|🚪|At afslutte en samtale|كيف تنهي الحديث|
+1|Jeg smutter.|سأذهب (عامي).|مع الأصدقاء
+2|Nå, men jeg må videre.|حسناً، يجب أن أمضي.|طبيعي جداً
+2|Jeg skal også til at gå.|أنا أيضاً على وشك الذهاب.|عادي
+3|Det var hyggeligt at snakke med dig.|كان لطيفاً أن أتحدّث معك.|مهذّب ودافئ
+4|Jeg vil ikke holde dig længere.|لن أؤخّرك أكثر.|مهذّب جداً
+5|Tak for samtalen. Jeg ser frem til at høre fra Dem.|شكراً على اللقاء. أتطلّع إلى سماع ردّكم.|رسمي، بعد مقابلة عمل
+
+#telefon|📞|I telefonen|في الهاتف|الدنماركيون غالباً يقولون اسمهم عندما يردّون على الهاتف.
+2|Det er Amad.|معك عماد.|عند الردّ على الهاتف
+2|Hej, det er Amad. Har du tid til at snakke?|مرحباً، أنا عماد. هل عندك وقت للحديث؟|مع شخص تعرفه
+3|Må jeg tale med …?|هل أستطيع التحدّث مع …؟|عند الاتصال بشركة
+3|Kan jeg lægge en besked?|هل أستطيع ترك رسالة؟|عندما لا يكون الشخص موجوداً
+4|Vil du bede ham ringe tilbage?|هل تطلب منه أن يعاود الاتصال؟|مهذّب
+5|Goddag, De taler med Amad Hassan. Jeg ringer angående …|نهارك سعيد، تتحدّثون مع عماد حسن. أتصل بخصوص …|رسمي
+
+#du-de|🎩|Du eller De?|أنت أم حضرتك؟|في الدنمارك يقول الجميع تقريباً "du" — حتى للمدير والطبيب. "De" نادرة جداً اليوم.
+2|Hvordan har du det?|كيف حالك؟|"du" — مع الجميع تقريباً
+5|Hvordan har De det?|كيف حال حضرتك؟|"De" — نادرة جداً: الملكة، أو رسائل رسمية جداً، أو أشخاص مسنّون جداً
+3|Hej Henrik.|مرحباً هنريك.|الدنماركيون ينادون المدير باسمه الأول
+5|Kære hr. Jensen|عزيزي السيد ينسن|رسمي جداً في الرسائل، قليل الاستعمال
+`;
+
+</script>
+<script>
+// Do/don't, swear words & intensifiers, discourse particles.
+// DONT: situation|wrong|right|arabic meaning|why
+const KDONT = `
+I butikken|Giv mig en kaffe.|Jeg vil gerne have en kaffe.|أودّ فنجان قهوة.|«Giv mig» أمر مباشر ويبدو وقحاً في المتجر والمقهى
+I butikken|Jeg vil have en pose.|Jeg vil gerne have en pose, tak.|أودّ كيساً، من فضلك.|بدون «gerne» يبدو الطلب كأنه أمر
+I butikken|Hvad koster den her? (uden at hilse)|Hej! Hvad koster den her?|مرحباً! كم سعر هذه؟|ابدأ دائماً بالتحية، حتى في سؤال قصير
+Til en fremmed|Du! Hvor er stationen?|Undskyld, ved du, hvor stationen er?|عفواً، هل تعرف أين المحطة؟|ابدأ بـ «Undskyld» مع الغرباء، و«Du!» تبدو وقحة
+Til chefen|Goddag, hr. Jensen. Hvordan har De det?|Hej Henrik. Hvordan går det?|مرحباً هنريك. كيف الحال؟|في الدنمارك يُنادى المدير باسمه الأول ويُقال له «du». «De» تبدو غريبة جداً
+Til chefen|Kan du give mig fri på fredag?|Vil det være muligt at få fri på fredag?|هل من الممكن الحصول على إجازة يوم الجمعة؟|الطلب من المدير أكثر أدباً بصيغة السؤال عن الإمكانية
+Til chefen|Det er dumt, det du siger.|Jeg ser det lidt anderledes.|أرى الأمر بشكل مختلف قليلاً.|انتقد الفكرة بلطف، لا الشخص
+På arbejdet|Det er ikke mit arbejde.|Det er desværre ikke noget, jeg kan hjælpe med, men prøv at spørge Lars.|للأسف لا أستطيع المساعدة في هذا، لكن جرّب أن تسأل لارس.|الرفض الدنماركي المهذّب يعطي بديلاً
+På arbejdet|Jeg er syg. (sms kl. 9)|Hej Henrik, jeg er desværre syg i dag og bliver hjemme. Jeg giver besked i morgen.|مرحباً هنريك، للأسف أنا مريض اليوم وسأبقى في البيت. سأخبرك غداً.|أبلغ قبل بداية الدوام، وبجملة كاملة مهذّبة
+Ved middagsbordet|Jeg er færdig. (og rejser sig)|Tak for mad!|شكراً على الطعام!|«Tak for mad» إلزامية تقريباً بعد الأكل عند الناس وفي البيت
+Ved middagsbordet|Det smager ikke godt.|Tak, jeg er mæt nu.|شكراً، شبعت الآن.|لا تنتقد طعام المضيف، قل إنك شبعت
+Når man mødes igen|Hej! (efter at have været til middag hos dem)|Hej, og tak for sidst!|مرحباً، وشكراً على المرة الماضية!|الدنماركيون يتوقّعون «tak for sidst» بعد زيارة أو دعوة
+Ved invitation|Måske kommer jeg. (og kommer ikke)|Tak, jeg giver besked senest på torsdag.|شكراً، سأخبرك يوم الخميس على الأكثر.|«ربما» بدون ردّ تُعتبر قلّة احترام. أعطِ جواباً واضحاً
+Ved invitation|Kommer klokken 19 til en invitation kl. 18.|Kommer præcis klokken 18.|يأتي في الساعة السادسة بالضبط.|الدقّة في المواعيد مهمّة جداً في الدنمارك
+Ved invitation|Kommer med tomme hænder.|Tager en lille ting med: blomster, chokolade eller kage.|يُحضر شيئاً صغيراً: ورداً أو شوكولاتة أو كعكة.|من العادة إحضار هدية صغيرة للمضيف
+Hos lægen|Jeg er syg, giv mig medicin.|Jeg har haft ondt i halsen i tre dage. Hvad kan jeg gøre?|عندي ألم في الحلق منذ ثلاثة أيام. ماذا أستطيع أن أفعل؟|صف الأعراض، ودع الطبيب يقرّر
+I telefonen|Hallo? Hvem er det?|Det er Amad.|معك عماد.|الدنماركيون يقولون اسمهم عند الردّ
+I telefonen|Ja? Hvad vil du?|Hej, det er Amad. Hvad kan jeg hjælpe med?|مرحباً، أنا عماد. بماذا أستطيع المساعدة؟|«Hvad vil du?» تبدو عدائية
+Når man ikke forstår|Hva'?|Undskyld, hvad sagde du?|عفواً، ماذا قلت؟|«Hva'?» قد تبدو وقحة مع الغرباء
+Ved klage|Det her er noget lort!|Jeg er desværre ikke tilfreds med varen.|للأسف لست راضياً عن البضاعة.|الهدوء يجعلك تحصل على ما تريد أسرع
+I bussen|(sætter sig ved siden af en fremmed, når der er tomme pladser)|Sætter sig på en tom dobbeltplads.|يجلس في مقعد مزدوج فارغ.|الدنماركيون يحبّون مسافتهم الشخصية
+I bussen|(taler højt i telefonen)|Taler lavt eller skriver en besked.|يتكلّم بصوت منخفض أو يكتب رسالة.|الكلام العالي في المواصلات مزعج للدنماركيين
+Til naboen|(siger ingenting i opgangen)|Hej!|مرحباً!|حيِّ جيرانك عندما تلتقيهم، حتى لو كان بكلمة واحدة
+Når nogen nyser|Ingenting.|Prosit!|يرحمك الله (الصحة!)|العادة أن تقول «Prosit» عندما يعطس أحد
+Til en ny bekendt|Hvor meget tjener du?|Hvad laver du til daglig?|ماذا تعمل في حياتك اليومية؟|السؤال عن الراتب والعمر والدين يُعتبر شخصياً جداً
+Til en ny bekendt|Hvor gammel er du? Er du gift?|Hvor kommer du fra? Hvad laver du i fritiden?|من أين أنت؟ ماذا تفعل في وقت فراغك؟|ابدأ بأسئلة خفيفة قبل الأسئلة الشخصية
+Til en kvinde|Du er blevet tyk!|Hvor er det godt at se dig!|ما أجمل أن أراك!|التعليق على الوزن أو الشكل قلّة أدب
+Ved en fejl|Det er ikke min skyld!|Undskyld, det var min fejl. Jeg retter det.|آسف، كان خطئي. سأصحّحه.|الاعتراف بالخطأ يُحترم كثيراً في الدنمارك
+I mail til kommunen|Hej, hvorfor har I ikke svaret?|Kære sagsbehandler. Jeg skriver for at høre, hvordan det går med min sag (sagsnr. 1234).|عزيزي الموظّف المسؤول. أكتب لأسأل عن مستجدّات قضيتي (رقم الملف 1234).|في الرسائل الرسمية: تحية + سبب الرسالة + رقم الملف
+I mail|Mvh (alene, i første mail)|Med venlig hilsen / Venlig hilsen + dit fulde navn|مع أطيب التحيات + اسمك الكامل|«Mvh» مقبولة بين الزملاء، لكن في الرسالة الأولى اكتبها كاملة
+Når man takker for en gave|Det behøvede du ikke. (og lægger den væk)|Tusind tak! Den er virkelig flot.|شكراً جزيلاً! إنها جميلة حقاً.|افتح الهدية أمام الشخص وعبّر عن فرحك
+Når nogen siger tak|Okay.|Selv tak! / Det var så lidt.|العفو! / لا شكر على واجب.|ردّ على الشكر بعبارة لطيفة
+Til børn i skolen|Du er dum!|Det var ikke så godt gjort, prøv igen.|لم يكن ذلك جيداً، جرّب مرة أخرى.|انتقد الفعل، لا الشخص
+Ved afsked|(går bare)|Hej hej! Tak for i dag!|إلى اللقاء! شكراً على اليوم!|ودّع الناس قبل أن تغادر
+`;
+
+// SMAAORD: group|word|arabic|level|when to use|when NOT to use|ex1|ex1ar|ex2|ex2ar
+// group: bande (swear/intensifier, level = how rude 1–5) or fyld (discourse word, level = how casual 1–5)
+const SMAAORD = `
+bande|sgu|والله / فعلاً (توكيد)|2|مع الأصدقاء والزملاء في الكلام اليومي، لتقوية الجملة|في الامتحان، والكتابة الرسمية، ومع المسنّين أو المدير في موقف رسمي|Det ved jeg sgu ikke.|والله لا أعرف.|Det var sgu godt!|كان جيداً فعلاً!
+bande|satme / sateme|والله (أقوى من sgu)|3|مع الأصدقاء عندما تريد توكيداً قوياً أو تكون منزعجاً|في العمل الرسمي، ومع الأطفال، وفي الكتابة|Det er satme koldt i dag!|الجو بارد جداً اليوم والله!|Han kom satme for sent igen.|تأخّر مرة أخرى والله.
+bande|kraftedeme / kraftstejleme|والله (قوي جداً، عامي)|3|مع الأصدقاء المقرّبين للمبالغة|في أيّ موقف رسمي|Det var kraftedeme flot!|كان رائعاً جداً!|Kraftedeme nej!|لا وألف لا!
+bande|pisse-|جداً (حرفياً: «بول»)|3|بادئة مع صفة: pissegodt، pissekoldt، pissedyrt — شائعة جداً عند الشباب|مع المدير، في المقابلة، مع المسنّين، في الكتابة|Filmen var pissegod!|الفيلم كان رائعاً جداً!|Det er pissekoldt i dag.|الجو بارد جداً اليوم.
+bande|pisse irriterende / pisseirriteret|مزعج جداً|3|للتعبير عن انزعاج قوي مع الأصدقاء|في أيّ موقف رسمي|Jeg er pisseirriteret på ham.|أنا منزعج منه جداً.|Det er pisse irriterende.|هذا مزعج جداً.
+bande|fucking|جداً / لعين (من الإنجليزية)|4|عند الشباب للتوكيد القوي: fucking fedt (رائع جداً)|مع العائلة الكبيرة، في العمل، مع الأطفال، في المدرسة — يبدو قليل أدب|Det var fucking fedt!|كان رائعاً جداً!|Den fucking bus kom ikke!|الحافلة اللعينة لم تأتِ!
+bande|fuck!|اللعنة! (عند الغضب أو الخطأ)|4|عندما تخطئ وحدك أو مع أصدقاء مقرّبين|أمام الأطفال والزبائن والمدير|Fuck, jeg har glemt nøglerne!|اللعنة، نسيت المفاتيح!|Åh fuck, toget er kørt.|اللعنة، فاتني القطار.
+bande|shit!|تبّاً! / يا للمصيبة|3|عند خطأ أو مفاجأة سيئة — شائعة جداً في الكلام|في الكلام الرسمي|Shit, jeg kommer for sent!|تبّاً، سأتأخّر!|Shit, hvor er det dyrt!|يا إلهي، كم هذا غالٍ!
+bande|lort|قذارة / شيء سيئ جداً|4|للتعبير عن أن شيئاً سيئ: «det er noget lort» = هذا سيئ جداً|مع المدير، الزبائن، في الشكوى الرسمية|Det er noget lort!|هذا سيئ جداً!|Min computer er en gammel lortemaskine.|حاسوبي جهاز قديم سيئ.
+bande|for fanden / fanden!|اللعنة! (حرفياً: الشيطان)|4|عند الغضب الشديد|أمام الأطفال وفي أيّ موقف رسمي|For fanden, nu er den gået i stykker igen!|اللعنة، تعطّل مرة أخرى!|Hvad fanden laver du?|ماذا تفعل بحقّ الشيطان؟
+bande|for helvede|اللعنة! (حرفياً: الجحيم)|4|غضب شديد|أمام الأطفال، في العمل، مع الغرباء|Hold nu op, for helvede!|توقّف الآن، اللعنة!|Hvor helvede er mine nøgler?|أين مفاتيحي بحقّ الجحيم؟
+bande|satan / for satan|اللعنة (قوي)|4|غضب شديد، أو مدح قوي جداً بين الأصدقاء|أمام الأطفال والمسنّين وفي العمل|For satan, hvor er det koldt!|يا للبرد الشديد!|Satans også!|اللعنة على ذلك!
+bande|røv- (røvsyg, røvkedelig)|مقرف جداً / ممل جداً (حرفياً: مؤخّرة)|4|مع الأصدقاء: røvkedelig = ممل جداً|في أيّ موقف رسمي ومع الأطفال|Foredraget var røvkedeligt.|المحاضرة كانت مملّة جداً.|Jeg er røvtræt.|أنا متعب جداً.
+bande|skide-|جداً (مخفّفة من lort)|2|بادئة لطيفة نسبياً: skidegodt، skideflot، skidesjovt — مقبولة بين المعارف|في الكتابة الرسمية|Det gik skidegodt!|سارت الأمور بشكل رائع جداً!|Hvor er den skideflot!|كم هي جميلة جداً!
+bande|hamrende|جداً (قوي)|2|توكيد غير بذيء: hamrende godt، hamrende dyrt|في الكتابة الرسمية|Det er hamrende dyrt.|إنه غالٍ جداً.|Hun er hamrende dygtig.|هي ماهرة جداً.
+bande|sindssygt|بشكل جنوني / جداً|2|توكيد شائع جداً عند الشباب والكبار: sindssygt godt|في الكتابة الرسمية|Koncerten var sindssygt god!|الحفلة كانت رائعة بشكل جنوني!|Det er sindssygt dyrt.|إنه غالٍ بشكل جنوني.
+bande|sygt|رهيب / رائع جداً (عامي شبابي)|2|عند الشباب للمدح: «Det er sygt!» = إنه رائع|مع المسنّين، في العمل الرسمي|Den nye bil er sygt fed!|السيارة الجديدة رائعة جداً!|Sygt!|رهيب! (رائع)
+bande|vildt / helt vildt|جداً / بشكل لا يُصدّق|1|مقبولة في كل الكلام اليومي، حتى مع المدير|في الكتابة الرسمية جداً|Det er vildt godt!|إنه جيد جداً!|Det var helt vildt!|كان ذلك لا يُصدّق!
+bande|mega|جداً / ضخم|1|شائعة جداً وغير مؤذية: megagodt، mega fedt|في الكتابة الرسمية|Det var mega sjovt!|كان ممتعاً جداً!|Jeg er mega træt.|أنا متعب جداً.
+bande|vanvittigt|بشكل جنوني|1|توكيد مقبول تقريباً في كل مكان|—|Det er vanvittigt spændende.|إنه مشوّق بشكل جنوني.|Priserne er vanvittige.|الأسعار جنونية.
+bande|edderbrødeme|والله! (لطيفة ومضحكة، بديل مهذّب)|1|بديل مضحك وغير بذيء لـ «kraftedeme» — يستعمله الكبار أحياناً|—|Edderbrødeme, hvor er du blevet stor!|يا إلهي، كم كبرت!|Det var edderbrødeme flot!|كان رائعاً والله!
+bande|pokker / pokkers|اللعنة (لطيفة وقديمة)|1|بديل مهذّب للشتائم، مقبول أمام الأطفال|—|Pokkers, jeg glemte det!|تبّاً، نسيت ذلك!|Hvad pokker sker der?|ماذا يحدث بحقّ؟
+bande|søren / søren også|تبّاً (لطيفة جداً)|1|بديل مهذّب جداً — مقبول في كل مكان|—|Søren også, nu regner det.|تبّاً، الآن تمطر.|Hvad søren laver du?|ماذا تفعل يا ترى؟
+bande|Gud! / Herregud!|يا إلهي!|2|للدهشة — شائعة جداً|بعض المتديّنين قد لا يحبّونها|Herregud, hvor er du sød!|يا إلهي، كم أنت لطيف!|Gud, hvor var det pinligt!|يا إلهي، كم كان ذلك محرجاً!
+bande|idiot|أحمق|4|— (إهانة)|لا تقلها لشخص أبداً؛ قد تقولها عن نفسك بمزاح: «Jeg er sådan en idiot!»|Jeg er sådan en idiot, jeg glemte mødet!|يا لي من أحمق، نسيت الاجتماع!|Hvilken idiot har parkeret her?|أيّ أحمق ركن هنا؟
+bande|dum|غبي|3|عن الأشياء: «det var dumt» = كان تصرّفاً غبياً|لا تقل لشخص «du er dum» — إهانة|Det var dumt af mig.|كان ذلك غباءً منّي.|Sikke en dum idé.|يا لها من فكرة غبية.
+fyld|sådan!|أحسنت! / هكذا!|1|للتشجيع عندما ينجح أحد: «Sådan!» = أحسنت|—|Sådan! Godt klaret!|أحسنت! عمل جيد!|Sådan, nu er vi færdige.|هكذا، انتهينا الآن.
+fyld|sådan (lidt)|نوعاً ما / شيء من هذا القبيل|2|في الكلام لتخفيف الوصف: «han er sådan lidt mærkelig»|في الكتابة الرسمية|Han er sådan lidt sjov.|هو مضحك نوعاً ما.|Det var sådan en god film.|كان فيلماً جيداً جداً.
+fyld|sådan en / sådan noget|مثل هذا / شيء من هذا النوع|1|في كل الكلام|—|Jeg vil gerne have sådan en.|أريد واحداً مثل هذا.|Sådan noget har jeg aldrig set.|لم أرَ شيئاً كهذا أبداً.
+fyld|altså|يعني / بصراحة / إذن|2|في الكلام: للتوضيح أو التوكيد أو التعبير عن نفاد الصبر|في الكتابة الرسمية بمعنى التوكيد|Altså, jeg forstår det ikke.|بصراحة، لا أفهم ذلك.|Kom nu, altså!|هيا، يعني!
+fyld|jo|كما تعرف / طبعاً|1|عندما يكون الشيء معروفاً للطرفين: «Det er jo søndag» = إنه الأحد كما تعرف|—|Butikken er jo lukket i dag.|المتجر مغلق اليوم كما تعرف.|Du kender ham jo.|أنت تعرفه طبعاً.
+fyld|da|بالتأكيد / طبعاً (توكيد أو تعجّب)|1|للتوكيد أو الدهشة: «Det er da klart» = هذا واضح طبعاً|—|Det er da klart!|هذا واضح طبعاً!|Hvor er han da sød!|ما ألطفه!
+fyld|vel|أليس كذلك؟ / على ما أظن|1|عندما تتوقّع موافقة: «Du kommer vel?» = ستأتي، أليس كذلك؟|—|Du kommer vel i morgen?|ستأتي غداً، أليس كذلك؟|Det er vel okay.|أظن أن هذا مقبول.
+fyld|lige|لحظة / فقط (تجعل الطلب لطيفاً)|1|تجعل الطلب أخفّ: «Kan du lige hjælpe?» = هل تساعدني قليلاً؟|—|Kan du lige række mig saltet?|هل تناولني الملح لحظة؟|Jeg skal lige ringe.|يجب أن أتصل فقط.
+fyld|bare|فقط / ببساطة / تفضّل|1|للتشجيع والتسهيل: «Bare kom ind!» = تفضّل ادخل!|—|Sæt dig bare ned.|تفضّل اجلس.|Det er bare for sjov.|إنه للمزاح فقط.
+fyld|faktisk|في الحقيقة|1|لتصحيح أو مفاجأة|—|Jeg er faktisk ret træt.|أنا في الحقيقة متعب جداً.|Det er faktisk rigtigt.|هذا صحيح في الحقيقة.
+fyld|egentlig|أصلاً / في الحقيقة|1|للسؤال بلطف أو تصحيح|—|Hvad hedder du egentlig?|ما اسمك أصلاً؟|Jeg ville egentlig gerne blive hjemme.|كنت في الحقيقة أريد البقاء في البيت.
+fyld|nemlig|بالضبط / لأنّ|1|للموافقة القوية «Nemlig!» = بالضبط!، أو للتفسير|—|Nemlig!|بالضبط!|Jeg kan ikke komme, jeg er nemlig syg.|لا أستطيع المجيء، لأنني مريض.
+fyld|nok|غالباً / على الأرجح|1|لعدم التأكّد: «Han kommer nok» = غالباً سيأتي|—|Det bliver nok regn i morgen.|غالباً ستمطر غداً.|Det skal nok gå.|ستسير الأمور على ما يرام.
+fyld|vist|يبدو أنّ / على ما أظن|1|عندما لست متأكداً: «Han er vist syg» = يبدو أنه مريض|—|Han er vist syg i dag.|يبدو أنه مريض اليوم.|Det er vist ham.|أظن أنه هو.
+fyld|ikke? / ik'?|أليس كذلك؟|2|في آخر الجملة لطلب الموافقة — شائعة جداً، و«ik'» عامية|«ik'» في الكتابة الرسمية|Det er koldt i dag, ikke?|الجو بارد اليوم، أليس كذلك؟|Vi ses i morgen, ik'?|نلتقي غداً، صحيح؟
+fyld|hva'?|ها؟ / أليس كذلك؟ / ماذا؟|3|بين الأصدقاء في آخر الجملة «Fedt, hva'?» = رائع، صحيح؟|مع الغرباء كسؤال «ماذا قلت؟» — تبدو وقحة|Det var fedt, hva'?|كان رائعاً، صحيح؟|Hva' så?|ما الأخبار؟
+fyld|øh / øhm|إمم / آآ (تردّد)|1|عندما تفكّر أثناء الكلام — طبيعي جداً|كثرتها في الامتحان الشفهي|Øh, jeg ved ikke helt.|إمم، لا أعرف تماماً.|Det er, øh, lidt svært.|إنه، آآ، صعب قليلاً.
+fyld|ligesom|مثل / يعني (حشو عند الشباب)|3|مثل «like» الإنجليزية عند الشباب|في الكلام الرسمي — الإكثار منها يبدو غير ناضج|Han var ligesom helt vildt sur.|كان يعني غاضباً جداً.|Det er ligesom svært at forklare.|إنه يعني صعب الشرح.
+fyld|nå|آه / حسناً / إذن|1|لبدء الحديث أو الانتقال أو الدهشة الخفيفة|—|Nå, hvordan går det?|إذن، كيف الحال؟|Nå, sådan!|آه، هكذا إذن!
+fyld|nå men|حسناً إذن (لإنهاء الحديث)|1|عندما تريد إنهاء الحديث أو الانتقال|—|Nå men, jeg må videre.|حسناً إذن، يجب أن أمضي.|Nå men, vi ses!|حسناً، نراك!
+fyld|nåh!|آه! (فهمت الآن)|1|عندما تفهم شيئاً فجأة|—|Nåh, det er derfor!|آه، لهذا السبب!|Nåh, nu forstår jeg.|آه، الآن فهمت.
+fyld|jamen|لكن / حسناً لكن|1|في بداية الجملة للاعتراض الخفيف أو التبرير|—|Jamen, det sagde du ikke!|لكنك لم تقل ذلك!|Jamen dog!|يا للعجب!
+fyld|jaså?|حقاً؟ / أهكذا؟|1|للتعبير عن الاهتمام أو الشكّ|—|Jaså, flytter I?|حقاً، ستنتقلون؟|Jaså, det mener du?|أهكذا ترى؟
+fyld|ja ja|نعم نعم (قد تعني نفاد الصبر)|2|«ja ja» بسرعة قد تعني «حسناً، كفى»|مع المدير عندما يعطيك تعليمات — قد تبدو كأنك لا تهتمّ|Ja ja, jeg kommer nu!|نعم نعم، أنا قادم الآن!|Ja ja, det ved jeg godt.|نعم نعم، أعرف ذلك.
+fyld|jo jo / jo da|بلى بالتأكيد|1|ردّ إيجابي على سؤال منفي|—|Har du ikke spist? – Jo da!|ألم تأكل؟ – بلى بالتأكيد!|Jo jo, det går fint.|بلى بلى، الأمور جيدة.
+fyld|nej da|لا أبداً|1|نفي لطيف|—|Er du sur? – Nej da!|هل أنت غاضب؟ – لا أبداً!|Nej da, det gør ikke noget.|لا أبداً، لا يهمّ.
+fyld|pyt|لا بأس / لا يهمّ|1|كلمة دنماركية شهيرة: عندما يحدث خطأ صغير وتريد أن تنساه|عن أمور جدّية ومؤلمة لغيرك|Pyt med det!|لا يهمّ!|Pyt, vi prøver igen.|لا بأس، سنحاول مرة أخرى.
+fyld|træls|مزعج / سيئ (من لهجة يولاند)|2|شائعة جداً في يولاند وآرهوس: «Det er træls» = هذا مزعج|في الكتابة الرسمية|Hvor er det træls!|كم هذا مزعج!|Det var træls, at du ikke kunne komme.|كان مؤسفاً أنك لم تستطع المجيء.
+fyld|fedt|رائع (عامي)|1|في كل الكلام اليومي، حتى في العمل|في الكتابة الرسمية|Fedt, tak!|رائع، شكراً!|Det lyder fedt.|يبدو رائعاً.
+fyld|nice|لطيف / رائع (من الإنجليزية)|2|عند الشباب والزملاء|مع المسنّين وفي الكتابة|Nice, godt gået!|رائع، أحسنت!|Det er en nice bil.|إنها سيارة رائعة.
+fyld|hyggeligt|لطيف / ممتع ودافئ|1|كلمة دنماركية مهمّة جداً: لكل جوّ لطيف ودافئ مع الناس|—|Det var hyggeligt at se dig.|كان لطيفاً أن أراك.|Hvor er her hyggeligt!|ما ألطف المكان هنا!
+fyld|okay / okej|حسناً|1|في كل الكلام اليومي|في الكتابة الرسمية جداً|Okay, vi ses kl. 5.|حسناً، نلتقي الساعة 5.|Er det okay?|هل هذا مقبول؟
+fyld|hold da op!|يا إلهي! (دهشة)|1|للدهشة الإيجابية أو السلبية — مهذّبة|—|Hold da op, hvor er du blevet stor!|يا إلهي، كم كبرت!|Hold da op, hvor er det dyrt!|يا إلهي، كم هو غالٍ!
+fyld|hov!|أوه! (انتبه / مفاجأة صغيرة)|1|عندما تلاحظ شيئاً فجأة أو لتنبيه أحد|—|Hov, du har tabt din pung!|أوه، أسقطت محفظتك!|Hov, det var ikke meningen.|أوه، لم أقصد.
+fyld|ups!|أوبس!|1|خطأ صغير|—|Ups, undskyld!|أوبس، آسف!|Ups, nu væltede glasset.|أوبس، انقلب الكأس.
+fyld|av!|آي! (ألم)|1|عند الألم|—|Av, det gjorde ondt!|آي، هذا آلمني!|Av for den!|آي، هذا مؤلم! (عن خبر سيئ)
+fyld|puha!|أوف! (تعب أو ارتياح)|1|بعد شيء متعب أو مخيف|—|Puha, det var hårdt!|أوف، كان ذلك متعباً!|Puha, det gik godt.|أوف، الحمد لله سارت الأمور جيداً.
+fyld|uha!|أوه! (خوف أو برد)|1|للتعبير عن الخوف أو البرد أو الإعجاب|—|Uha, hvor er det koldt!|أوه، كم الجو بارد!|Uha, det lyder farligt.|أوه، يبدو خطيراً.
+fyld|øv!|أوف! (خيبة)|1|عند خيبة أمل صغيرة|—|Øv, det regner.|أوف، إنها تمطر.|Øv, jeg tabte.|أوف، خسرت.
+fyld|ad! / føj!|يع! (قرف)|1|للتعبير عن القرف|عن طعام شخص آخر أمامه|Ad, der er en flue i suppen!|يع، هناك ذبابة في الحساء!|Føj, hvor lugter det!|يع، ما هذه الرائحة!
+fyld|forresten|بالمناسبة|1|لتغيير الموضوع|—|Forresten, har du set Lars?|بالمناسبة، هل رأيت لارس؟|Hvad hedder hun forresten?|بالمناسبة، ما اسمها؟
+fyld|i hvert fald|على الأقل / بالتأكيد|1|للتوكيد أو التحديد|—|Jeg kommer i hvert fald.|أنا سآتي بالتأكيد.|Det var i hvert fald sjovt.|على الأقل كان ممتعاً.
+fyld|alligevel|على أيّ حال / مع ذلك|1|عندما يحدث شيء رغم شيء آخر|—|Det regnede, men vi gik alligevel.|كانت تمطر، لكننا خرجنا على أيّ حال.|Tak alligevel!|شكراً على أيّ حال!
+fyld|gider (ikke)|ليس لديّ خاطر / مزاج|2|«Jeg gider ikke» = لا رغبة لي — شائعة جداً|مع المدير عن مهامّ العمل — تبدو كسولة|Jeg gider ikke gå ud i aften.|ليس لديّ خاطر للخروج الليلة.|Gider du lige hjælpe?|هل عندك خاطر تساعدني؟
+fyld|orke (ikke)|لا طاقة لي|2|«Jeg orker ikke mere» = لم يبقَ لي طاقة|—|Jeg orker ikke at lave mad.|لا طاقة لي للطبخ.|Jeg orker det ikke!|لا أحتمل ذلك!
+fyld|osv.|إلخ (og så videre)|1|في الكلام والكتابة|—|Vi købte mælk, brød, ost osv.|اشترينا حليباً وخبزاً وجبناً إلخ.|Han snakkede om arbejde, penge osv.|تحدّث عن العمل والمال إلخ.
+`;
+const SMAAORD2 = `
+fyld|ærgerligt|مؤسف / خسارة|1|عندما يحدث شيء مؤسف صغير أو كبير — مهذّبة ومقبولة في كل مكان|—|Det var ærgerligt, at du ikke kunne komme.|كان مؤسفاً أنك لم تستطع المجيء.|Hvor ærgerligt!|يا للأسف!
+fyld|synd|حرام / مؤسف|1|«Det er synd for ham» = مسكين، يؤسفني أمره. و«Hvor synd!» = يا للأسف|—|Det er synd for hende.|مسكينة / يؤسفني أمرها.|Hvor er det synd!|يا للأسف!
+fyld|surt / det er surt|مؤسف / سيئ الحظ|2|عن موقف سيئ: «Det er surt» = هذا حظّ سيئ|—|Det er surt at blive syg i ferien.|من سوء الحظ أن تمرض في العطلة.|Surt show!|حظّ سيئ!
+fyld|irriterende|مزعج|1|مقبولة في كل مكان|—|Hvor er det irriterende!|كم هذا مزعج!|Lyden er irriterende.|الصوت مزعج.
+fyld|pinligt|محرج|1|لموقف محرج|—|Hvor pinligt!|يا للإحراج!|Det var lidt pinligt.|كان محرجاً قليلاً.
+fyld|dejligt|رائع / جميل|1|من أكثر الكلمات استعمالاً للمشاعر الإيجابية|—|Hvor dejligt!|ما أروع ذلك!|Det er dejligt vejr i dag.|الطقس جميل اليوم.
+fyld|skønt|رائع / بديع|1|للتعبير عن السعادة: «Hvor skønt!»|—|Skønt at se dig!|رائع أن أراك!|Det var skønt at komme hjem.|كان رائعاً العودة إلى البيت.
+fyld|lækkert|لذيذ / رائع|1|عن الطعام، وأيضاً عن أشياء جميلة|—|Mmm, det er lækkert!|مممم، إنه لذيذ!|Sikke en lækker bil.|يا لها من سيارة رائعة.
+fyld|super|ممتاز|1|شائعة جداً: «Super, tak!»|—|Super, så ses vi!|ممتاز، إذن نلتقي!|Det var super godt.|كان ممتازاً جداً.
+fyld|perfekt|ممتاز تماماً|1|للموافقة|—|Perfekt, tak!|ممتاز، شكراً!|Det passer perfekt.|هذا يناسب تماماً.
+fyld|fint / fint nok|جيد / لا بأس|1|«Fint nok» = لا بأس، موافق (بدون حماس كبير)|—|Fint nok, vi gør det.|لا بأس، سنفعل ذلك.|Det går fint.|الأمور جيدة.
+fyld|det er lige meget|لا يهمّ|1|عندما لا يهمّك الاختيار|قد تبدو كأنك لا تهتمّ إذا قلتها لشخص يسألك رأيك بجدّية|Det er lige meget for mig.|الأمر سيّان عندي.|Kaffe eller te? – Lige meget.|قهوة أم شاي؟ – لا يهمّ.
+fyld|ligegyldigt|غير مهمّ|2|«Det er ligegyldigt» = لا قيمة له|عن شيء مهمّ لغيرك — تبدو قاسية|Det er ligegyldigt nu.|لم يعد مهمّاً الآن.|En ligegyldig detalje.|تفصيل غير مهمّ.
+fyld|typisk!|نموذجي! (هذا ما توقّعته — بتهكّم)|2|عندما يحدث شيء سيئ متوقّع: «Typisk!»|—|Typisk! Nu regner det igen.|طبعاً! الآن تمطر مرة أخرى.|Det er så typisk ham.|هذا نموذجي منه.
+fyld|selvfølgelig|بالطبع|1|في كل مكان|—|Selvfølgelig hjælper jeg.|بالطبع سأساعد.|Ja, selvfølgelig!|نعم، بالطبع!
+fyld|klart!|طبعاً! / بالتأكيد|1|موافقة سريعة|—|Klart, det gør jeg!|طبعاً، سأفعل!|Det er klart.|هذا واضح.
+fyld|helt sikkert|بالتأكيد|1|موافقة قوية|—|Jeg kommer helt sikkert.|سآتي بالتأكيد.|Helt sikkert!|بالتأكيد!
+fyld|overhovedet / slet|إطلاقاً / أبداً|1|مع النفي للتوكيد: «slet ikke»، «overhovedet ikke»|—|Det er slet ikke rigtigt.|هذا غير صحيح إطلاقاً.|Jeg forstår det overhovedet ikke.|لا أفهم ذلك إطلاقاً.
+fyld|tja / mjah|حسناً… لا أدري (تردّد)|2|عندما لست متحمّساً أو لا تعرف|في الامتحان الشفهي كجواب كامل|Tja, det ved jeg ikke rigtig.|حسناً… لا أعرف حقاً.|Mjah, måske.|همم، ربما.
+fyld|næ / nej|لا (næ = عامية ناعمة)|2|«Næ» أخفّ وأكثر عامية من «nej»|في المواقف الرسمية|Næ, det tror jeg ikke.|لا، لا أظن.|Næ, hvor sødt!|لا! ما ألطف ذلك! (دهشة)
+fyld|nix|لا (عامية مرحة)|2|مع الأطفال والأصدقاء|في العمل الرسمي|Nix, det får du ikke!|لا، لن تحصل عليه!|Nix pille!|لا تلمس!
+fyld|jep / jo|نعم (jep = عامية)|2|«Jep» = نعم بسرعة، بين الأصدقاء والزملاء|في المواقف الرسمية|Jep, det er rigtigt.|نعم، هذا صحيح.|Jep, jeg kommer.|نعم، سآتي.
+fyld|det siger du ikke!|لا تقل ذلك! (دهشة)|1|للتعبير عن الدهشة من خبر|—|Har han fået job? Det siger du ikke!|حصل على عمل؟ لا تقل ذلك!|Det siger du ikke!|لا أصدّق!
+fyld|så så|هدوء هدوء / حسناً حسناً|1|لتهدئة شخص، خاصة طفل|—|Så så, det er ikke så slemt.|هدوء هدوء، ليس الأمر بهذا السوء.|Så så, lille skat.|هدوء يا صغيري.
+fyld|nå nå|آه آه (اهتمام أو تهكّم خفيف)|2|عندما تسمع شيئاً مثيراً|—|Nå nå, har du fået kæreste?|آه آه، صار عندك حبيبة؟|Nå nå, så I skal flytte?|آه، إذن ستنتقلون؟
+fyld|ses! / vi ses|نراك!|1|وداع ودّي|في الرسائل الرسمية|Ses i morgen!|نراك غداً!|Vi ses!|نراك!
+fyld|smut!|انصرف! (لطيفة مع الأطفال، وقد تكون جافّة)|3|مع الأطفال بمزاح، أو «Jeg smutter» = سأذهب|لا تقلها لشخص بالغ لا تعرفه|Smut ud og leg!|اخرجوا والعبوا!|Jeg smutter nu.|سأذهب الآن.
+bande|for satan|اللعنة! (غضب)|4|عند غضب أو صدمة قوية بين الأصدقاء|أمام الأطفال والمسنّين والمدير والزبائن|For satan, nu er bilen gået i stykker!|اللعنة، تعطّلت السيارة الآن!|For satan da!|اللعنة!
+bande|pis!|تبّاً! (حرفياً: بول)|3|عند خطأ أو حظّ سيئ|في المواقف الرسمية وأمام الأطفال|Pis, jeg har glemt min pung!|تبّاً، نسيت محفظتي!|Pis også!|تبّاً!
+bande|helvedes / satans (som tillægsord)|لعين (صفة)|4|«den helvedes computer» = الحاسوب اللعين|في أيّ موقف رسمي|Den satans printer virker ikke!|الطابعة اللعينة لا تعمل!|Sikke et helvedes vejr!|يا له من طقس لعين!
+bande|forbandet / forbistret|ملعون (forbistret ألطف)|2|forbistret قديمة ومضحكة ومقبولة، forbandet أقوى قليلاً|—|Det forbistrede vejr!|هذا الطقس الملعون!|En forbandet dag!|يوم ملعون!
+bande|sørme|والله (لطيفة جداً)|1|بديل مهذّب لـ sgu، مقبولة في كل مكان|—|Det er sørme flot!|إنه جميل والله!|Han har sørme ret.|معه حقّ والله.
+bande|hold kæft!|اسكت! / يا إلهي! (معنيان)|4|بين الأصدقاء للدهشة: «Hold kæft, hvor er det flot!» = يا إلهي، كم هو جميل!|كأمر «اسكت» لشخص = وقح جداً|Hold kæft, hvor var det sjovt!|يا إلهي، كم كان ممتعاً!|Hold kæft, det er dyrt!|يا إلهي، إنه غالٍ!
+bande|skråt op!|اذهب إلى الجحيم! (رفض وقح)|5|لا تستعملها — افهمها فقط إذا سمعتها|في كل مكان تقريباً: وقحة جداً|Han sagde bare "skråt op" og gik.|قال فقط «اذهب إلى الجحيم» وغادر.|—|—
+bande|skrid!|انقلع! (اطرد شخصاً)|5|لا تستعملها — وقحة جداً|في كل مكان|Hun råbte "skrid!" til ham.|صرخت فيه «انقلع!».|—|—
+bande|klap i!|اسكت! (وقحة)|4|بين الأصدقاء بمزاح فقط|مع أيّ شخص بجدّية|Klap nu i, jeg prøver at sove!|اسكت الآن، أحاول أن أنام!|—|—
+bande|lad være med at være så røvet|لا تكن سخيفاً/لئيماً هكذا (عامية)|4|بين الأصدقاء فقط|في أيّ موقف رسمي|Lad være med at være så røvet!|لا تكن لئيماً هكذا!|—|—
+bande|møg-|سيئ جداً (بادئة: møgvejr، møgunge)|3|møgvejr = طقس سيئ جداً، مقبولة نسبياً|møgunge (طفل مزعج) — إهانة للأطفال|Sikke noget møgvejr!|يا له من طقس سيئ!|Det er en møgdag.|إنه يوم سيئ جداً.
+bande|ad helvede til|سيئ جداً / ذهب إلى الجحيم|4|«Det gik ad helvede til» = سارت الأمور بشكل كارثي|في المواقف الرسمية|Det hele gik ad helvede til.|سار كل شيء بشكل كارثي.|—|—
+`;
+const KDONT2 = `
+Typiske sprogfejl|Jeg har 30 år.|Jeg er 30 år (gammel).|عمري 30 سنة.|في الدنماركية «أنا 30 سنة»، وليس «عندي 30 سنة»
+Typiske sprogfejl|Hvordan hedder du?|Hvad hedder du?|ما اسمك؟|الاسم يُسأل عنه بـ «hvad» وليس «hvordan»
+Typiske sprogfejl|Hvor gammel du er?|Hvor gammel er du?|كم عمرك؟|في السؤال يأتي الفعل قبل الفاعل
+Typiske sprogfejl|I går jeg gik i byen.|I går gik jeg i byen.|أمس ذهبت إلى المدينة.|قاعدة V2: الفعل دائماً في المكان الثاني
+Typiske sprogfejl|Jeg ved ham.|Jeg kender ham.|أعرفه.|«kende» للأشخاص والأماكن، و«vide» للمعلومات
+Typiske sprogfejl|Jeg kender ikke, hvor han bor.|Jeg ved ikke, hvor han bor.|لا أعرف أين يسكن.|للمعلومة نستعمل «vide»
+Typiske sprogfejl|Jeg er kold.|Jeg fryser.|أشعر بالبرد.|«Jeg er kold» تعني أنك شخص بارد المشاعر!
+Typiske sprogfejl|Jeg er varm.|Jeg har det varmt. / Jeg sveder.|أشعر بالحرّ.|قل «Jeg har det varmt» للحرارة
+Typiske sprogfejl|Jeg glæder til ferien.|Jeg glæder mig til ferien.|أتطلّع إلى العطلة.|«glæde sig» فعل انعكاسي يحتاج الضمير
+Typiske sprogfejl|Jeg venter dig.|Jeg venter på dig.|أنتظرك.|«vente på» دائماً مع حرف الجر
+Typiske sprogfejl|Jeg lytter musik.|Jeg lytter til musik.|أستمع إلى الموسيقى.|«lytte til» دائماً مع til
+Typiske sprogfejl|Jeg kigger tv.|Jeg ser tv.|أشاهد التلفاز.|للتلفاز والأفلام نستعمل «se»
+Typiske sprogfejl|Jeg gør mad.|Jeg laver mad.|أطبخ.|«lave mad» = يطبخ
+Typiske sprogfejl|Jeg tænker, at filmen er god.|Jeg synes, at filmen er god.|أرى أن الفيلم جيد.|للرأي نستعمل «synes»، و«tænke» للتفكير
+Typiske sprogfejl|Han er mere bedre.|Han er bedre.|هو أفضل.|«bedre» مقارنة جاهزة، لا تحتاج «mere»
+Typiske sprogfejl|Jeg er bange af hunde.|Jeg er bange for hunde.|أخاف من الكلاب.|«bange for» دائماً
+Typiske sprogfejl|Jeg er interesseret om sport.|Jeg er interesseret i sport.|أنا مهتمّ بالرياضة.|«interesseret i» دائماً
+Typiske sprogfejl|Han giftede hende.|Han blev gift med hende.|تزوّجها.|«blive gift med» أو «gifte sig med»
+Typiske sprogfejl|Jeg har brug at sove.|Jeg har brug for at sove.|أحتاج أن أنام.|«have brug for» دائماً مع for
+Typiske sprogfejl|Jeg er færdig fra skolen.|Jeg er færdig med skolen.|أنهيت المدرسة.|«færdig med»
+Typiske sprogfejl|Jeg skal gå til hjem.|Jeg skal hjem.|يجب أن أذهب إلى البيت.|«hjem» وحدها تعني «إلى البيت»
+Typiske sprogfejl|Jeg er hjem.|Jeg er hjemme.|أنا في البيت.|المكان = hjemme، والحركة = hjem
+Typiske sprogfejl|Jeg har været i Danmark siden fem år.|Jeg har været i Danmark i fem år.|أنا في الدنمارك منذ خمس سنوات.|للمدّة نستعمل «i»، و«siden» لنقطة بداية: siden 2020
+Typiske sprogfejl|For to år siden jeg kom til Danmark.|For to år siden kom jeg til Danmark.|قبل سنتين جئت إلى الدنمارك.|V2 مرة أخرى
+Typiske sprogfejl|Det er min første gang i Danmark.|Det er første gang, jeg er i Danmark.|إنها أول مرة أكون فيها في الدنمارك.|الصيغة الدنماركية الطبيعية
+Typiske sprogfejl|Jeg vil vand.|Jeg vil gerne have vand.|أودّ ماءً.|«Jeg vil» وحدها تبدو كطفل يطلب
+Typiske sprogfejl|Han har ret i det. (stavet: han har rat)|Han har ret.|معه حقّ.|«ret» = حقّ، و«rat» = مقود السيارة
+Typiske sprogfejl|Jeg siger ham det.|Jeg siger det til ham. / Jeg fortæller ham det.|أقوله له. / أخبره به.|«sige til» أو «fortælle»
+Typiske sprogfejl|Jeg skal arbejde i morgen tidligt.|Jeg skal arbejde tidligt i morgen. / i morgen tidlig|يجب أن أعمل صباح الغد باكراً.|العبارة الثابتة: «i morgen tidlig»
+Typiske sprogfejl|Mange folk|Mange mennesker / mange|كثير من الناس.|«folk» وحدها تكفي: «folk siger…»
+Typiske sprogfejl|Han kom ikke, fordi han var ikke syg.|Han kom ikke, fordi han ikke var syg.|لم يأتِ لأنه لم يكن مريضاً.|في الجملة التابعة «ikke» قبل الفعل
+Typiske sprogfejl|Jeg har ikke tid at komme.|Jeg har ikke tid til at komme.|ليس عندي وقت للمجيء.|«tid til at»
+Typiske sprogfejl|Det er godt for mig at komme.|Det passer mig fint at komme.|يناسبني أن آتي.|«passe» = يناسب
+Typiske sprogfejl|Jeg låner dig min bil.|Jeg låner dig min bil. / Du kan låne min bil.|أُعيرك سيارتي. / تستطيع استعارة سيارتي.|انتبه: «låne» تعني يُعير ويستعير
+Typiske sprogfejl|Jeg mangler dig. (= jeg savner dig)|Jeg savner dig.|أشتاق إليك.|«savne» = يشتاق، و«mangle» = ينقصه شيء
+Typiske sprogfejl|Kan jeg få en hjælp?|Kan jeg få lidt hjælp?|هل أحصل على بعض المساعدة؟|«hjælp» لا تُعدّ
+Typiske sprogfejl|Jeg har mange arbejde.|Jeg har meget arbejde.|عندي عمل كثير.|للأشياء غير المعدودة: «meget»
+Typiske sprogfejl|Han er meget mere højere.|Han er meget højere.|هو أطول بكثير.|«højere» مقارنة جاهزة
+Høflighed i hverdagen|(siger ingenting, når man går forbi nogen i en smal gang)|Undskyld!|عفواً!|قل «Undskyld» عندما تمرّ قرب شخص أو تلمسه بالخطأ
+Høflighed i hverdagen|(går ind i bussen uden at sige noget)|Hej! (til chaufføren)|مرحباً!|كثيرون يحيّون سائق الحافلة
+Høflighed i hverdagen|Velbekomme! (når man selv er gæst og takker)|Tak for mad! (gæsten) – Velbekomme! (værten)|شكراً على الطعام! – بالهناء!|الضيف يقول «Tak for mad»، والمضيف يردّ «Velbekomme»
+Høflighed i hverdagen|God appetit! (før maden)|Velbekomme! / Bare tag for jer!|بالهناء! / تفضّلوا خذوا!|«God appetit» تُفهم، لكن الدنماركيين يقولون غالباً «Værsgo» أو «Bare tag for jer»
+Høflighed i hverdagen|Værsågod. (stavet)|Værsgo.|تفضّل.|في الكلام والكتابة الحديثة: «værsgo»
+Høflighed i hverdagen|(ringer på hos naboen kl. 22)|Ringer eller skriver før kl. 21.|يتصل أو يكتب قبل الساعة 21.|الاتصال أو الزيارة المتأخّرة تُعتبر قلّة احترام
+Høflighed i hverdagen|(kommer på besøg uden at have aftalt det)|Skriver først: "Må jeg kigge forbi?"|يكتب أولاً: «هل أمرّ عليكم؟»|الدنماركيون يحبّون الاتفاق المسبق على الزيارات
+Høflighed i hverdagen|(beholder skoene på i et hjem)|Spørger: "Skal jeg tage skoene af?"|يسأل: «هل أخلع حذائي؟»|في معظم البيوت الدنماركية يخلع الناس أحذيتهم
+Høflighed i hverdagen|(springer over i køen)|Stiller sig bagerst i køen.|يقف في آخر الطابور.|احترام الطابور مهمّ جداً
+Høflighed i hverdagen|(lader døren smække i foran en anden)|Holder døren for den næste.|يُمسك الباب للشخص التالي.|عادة لطيفة ومتوقّعة
+Høflighed i hverdagen|(svarer ikke på en sms om en aftale)|Svarer kort: "Tak, det passer fint!" / "Desværre, jeg kan ikke."|يردّ باختصار: «شكراً، يناسبني!» / «للأسف لا أستطيع.»|عدم الردّ يُعتبر قلّة احترام
+Høflighed i hverdagen|(siger "Hej" og går ind på kontoret uden at banke på)|Banker på og siger: "Har du lige et øjeblik?"|يطرق ويقول: «هل عندك لحظة؟»|اطرق الباب حتى لو كان مفتوحاً
+Høflighed i hverdagen|Hej, jeg skal bruge…|Hej! Undskyld, jeg skal lige bruge…|مرحباً! عذراً، أحتاج فقط…|«undskyld» و«lige» تجعلان الطلب ألطف
+På arbejdet|Jeg kan ikke det. (og går)|Det har jeg ikke prøvet før. Kan du vise mig, hvordan man gør?|لم أجرّب ذلك من قبل. هل تريني كيف يُفعل؟|طلب التعلّم يُقدَّر أكثر من الرفض
+På arbejdet|Hvorfor skal jeg gøre det?|Okay. Må jeg spørge, hvad formålet er?|حسناً. هل لي أن أسأل ما الهدف؟|السؤال عن الهدف بأدب مقبول جداً
+På arbejdet|(kommer 10 minutter for sent uden at sige noget)|Skriver: "Jeg er 10 minutter forsinket pga. toget. Undskyld."|يكتب: «سأتأخّر 10 دقائق بسبب القطار. آسف.»|أبلغ دائماً إذا تأخّرت
+På arbejdet|(spiser kollegaens mad fra køleskabet)|Spørger: "Er det din? Må jeg tage lidt?"|يسأل: «هل هذا لك؟ هل آخذ قليلاً؟»|لا تأخذ طعام الآخرين بدون إذن
+På arbejdet|Du har lavet en fejl! (foran alle)|Har du to minutter? Jeg tror, der er en lille fejl her.|هل عندك دقيقتان؟ أظن أن هناك خطأ صغيراً هنا.|انتقد على انفراد وبلطف
+I mail og sms|HEJ! HVORNÅR KOMMER DU?|Hej! Hvornår kommer du?|مرحباً! متى ستأتي؟|الأحرف الكبيرة تعني الصراخ
+I mail og sms|(ingen hilsen, kun spørgsmål)|Hej Lars. Hvornår er mødet i morgen? Venlig hilsen Amad|مرحباً لارس. متى الاجتماع غداً؟ مع التحية، عماد|التحية والتوقيع مهمّان حتى في الرسالة القصيرة للعمل
+`;
+
+</script>
+<script>
 /* Extra sections for Dansk ordbog: Samtaler, Tal & tid, Diktat, Ordpar, Prøve. */
 (function(){
 const $ = s => document.querySelector(s);
@@ -16859,6 +18398,15 @@ body.pxmode #px{display:block}
 #px .clock{width:120px;height:120px;margin:4px auto}
 #px .wc{color:var(--mut);font-size:13px;text-align:end;margin-top:4px}
 #px .info b{color:var(--red)}
+#px .kmeter{display:inline-flex;gap:3px;direction:ltr;margin-inline-end:6px}
+#px .kmeter i{width:9px;height:9px;border-radius:50%;background:var(--line);display:inline-block}
+#px .kmeter i.on{background:var(--red)}
+#px .klv{display:flex;align-items:center;gap:8px;margin:14px 0 6px;font-weight:800;font-size:14px;color:var(--mut)}
+#px .kph{display:block;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin:0 0 8px;box-shadow:var(--sh);cursor:pointer;color:var(--ink);font-family:inherit}
+#px .kph .d{font:700 18px/1.4 "Red Hat Display",sans-serif;direction:ltr;text-align:left}
+#px .kph .a{font-size:15px;margin-top:2px}
+#px .kph .n{font-size:12.5px;color:var(--et);margin-top:3px}
+
 #px .rate{direction:ltr;position:sticky;top:0;z-index:4;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:8px 0 10px;margin-bottom:6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
 #px .rate input[type=range]{flex:1 1 160px;accent-color:#c8102e;height:28px}
 #px .rate b{font:800 18px "Red Hat Display",sans-serif;color:var(--red);min-width:62px;direction:ltr;display:inline-block}
@@ -16935,7 +18483,7 @@ function clockSvg(h,m){ const a=(m/60)*360, b=((h%12)/12)*360 + (m/60)*30; const
   return `<svg class="clock" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="none" stroke="#c8102e" stroke-width="4"/>${ticks}${hand(b,30,5)}${hand(a,44,3)}<circle cx="60" cy="60" r="4" fill="#c8102e"/></svg>`; }
 
 /* ---------- mount & navigation ---------- */
-const TABS=[['xS','💬','Samtaler','حوارات'],['xL','🎧','Lyt','الاستماع'],['xT','🔢','Tal & tid','الأرقام والوقت'],['xD','✍️','Diktat','إملاء'],['xO','👂','Ordpar','أزواج النطق'],['xE','🎓','Prøve','الامتحان']];
+const TABS=[['xS','💬','Samtaler','حوارات'],['xK','🗣️','Sådan siger man','كيف تقول'],['xL','🎧','Lyt','الاستماع'],['xT','🔢','Tal & tid','الأرقام والوقت'],['xD','✍️','Diktat','إملاء'],['xO','👂','Ordpar','أزواج النطق'],['xE','🎓','Prøve','الامتحان']];
 let view='', sub={}, px, kind;
 function mount(){
   kind=document.querySelector('.seg.kind'); if(!kind) return;
@@ -16947,7 +18495,7 @@ function mount(){
 function enter(id){ view=id; document.body.classList.add('pxmode'); kind.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed', String(b.id===id))); stop(); render(); }
 function leave(){ if(!document.body.classList.contains('pxmode')) return; document.body.classList.remove('pxmode'); kind.querySelectorAll('#'+TABS.map(t=>t[0]).join(',#')).forEach(b=>b.setAttribute('aria-pressed','false')); stop(); view=''; }
 function chipsHtml(list, cur, key){ return `<div class="pchips">${list.map(([v,da,ar])=>`<button data-sub="${key}" data-v="${esc(v)}" aria-pressed="${v===cur}">${da?`<b>${esc(da)}</b>`:''}${esc(ar||'')}</button>`).join('')}</div>`; }
-function render(){ stop(); const f={xS:rS,xL:rL,xT:rT,xD:rD,xO:rO,xE:rE}[view]; if(f) px.innerHTML=f(); }
+function render(){ stop(); const f={xS:rS,xK:rK,xL:rL,xT:rT,xD:rD,xO:rO,xE:rE}[view]; if(f) px.innerHTML=f();  px.querySelectorAll('.pchips button[aria-pressed=true]').forEach(b=>{ try{ b.scrollIntoView({block:'nearest',inline:'center'}); }catch(e){} }); }
 const head=(da,ar)=>`<h2 class="pxh">${esc(da)}</h2><p class="pxa">${esc(ar)}</p>`;
 
 /* ===== Samtaler ===== */
@@ -17092,6 +18640,34 @@ function rE(){
 let timerI=null;
 
 
+
+/* ===== Sådan siger man ===== */
+const KLV=['','Direkte','Neutral','Høflig','Meget høflig','Formel'];
+const KLVA=['','مباشر','عادي','مهذّب','مهذّب جداً','رسمي'];
+const KFUN=(function(){ const out=[]; let cur=null; String(typeof KOMM!=='undefined'?KOMM:'').split('\n').forEach(l=>{ l=l.trim(); if(!l) return; if(l[0]==='#'){ const [id,em,da,ar,tip]=l.slice(1).split('|'); cur={id,em,da,ar,tip:tip||'',items:[]}; out.push(cur); } else if(cur){ const [lv,d,a,n]=l.split('|'); if(d) cur.items.push({lv:+lv||2,d,a,n:n||''}); } }); return out; })();
+
+const SMA = String((typeof SMAAORD!=='undefined'?SMAAORD:'')+'\n'+(typeof SMAAORD2!=='undefined'?SMAAORD2:'')).trim().split('\n').map(l=>{ const [g,w,ar,lv,use,avoid,d1,a1,d2,a2]=l.split('|'); return {g,w,ar,lv:+lv||1,use,avoid,ex:[[d1,a1],[d2,a2]].filter(e=>e[0]&&e[0]!=='—')}; }).filter(x=>x.ar);
+const DONT = String((typeof KDONT!=='undefined'?KDONT:'')+'\n'+(typeof KDONT2!=='undefined'?KDONT2:'')).trim().split('\n').map(l=>{ const [sit,wr,ri,ar,why]=l.split('|'); return {sit,wr,ri,ar,why}; }).filter(x=>x.ri);
+const RUDE=['','مقبولة تقريباً في كل مكان','عامية خفيفة','عامية قوية — مع الأصدقاء فقط','قليلة أدب — انتبه!','وقحة جداً — لا تستعملها'];
+const CAS=['','عادية في كل مكان','عامية — الكلام اليومي','عامية جداً — مع الأصدقاء','',''];
+function rSpecial(id){
+  if(id==='dont'){ const sits=[...new Set(DONT.map(x=>x.sit))]; return `<div class="sec info"><h3><span class="da">🚫 Sig det – sig det ikke</span> قل هذا، ولا تقل ذاك</h3><p>أخطاء شائعة في الكلام مع الدنماركيين، والبديل الصحيح المهذّب.</p></div>`+sits.map(si=>`<div class="klv"><span class="da" style="font-family:'Red Hat Display',sans-serif;color:var(--red)">${esc(si)}</span></div>`+DONT.filter(x=>x.sit===si).map(x=>`<div class="kph" style="cursor:default"><div class="d" style="color:#c62828;text-decoration:line-through;font-size:16px">❌ ${esc(x.wr)}</div><div class="d" data-say="${esc(x.ri)}" style="cursor:pointer;color:#1a7f37">✅ ${esc(x.ri)} 🔊</div><div class="a">${esc(x.ar)}</div><div class="n">👉 ${esc(x.why)}</div></div>`).join('')).join(''); }
+  const g=id==='bande'?'bande':'fyld'; const list=SMA.filter(x=>x.g===g).sort((a,b)=>a.lv-b.lv||a.w.localeCompare(b.w,'da'));
+  const intro = g==='bande' ? `<div class="sec info"><h3><span class="da">🌶️ Bandeord og forstærkere</span> الشتائم وكلمات التوكيد</h3><p>الدنماركيون يستعملون كلمات «قوية» كثيراً في الكلام اليومي للتوكيد، لكن <b>ليس في الامتحان، ولا مع المدير في موقف رسمي، ولا أمام الأطفال</b>. 🌶️ = درجة القوّة وقلّة الأدب (1 مقبولة ← 5 وقحة جداً).</p><p>💡 نصيحة: إذا لم تكن متأكداً، استعمل الكلمات اللطيفة: <span class="da">vildt, mega, sørme, pokker, søren</span>.</p></div>` : `<div class="sec info"><h3><span class="da">💬 Småord i talesprog</span> الكلمات الصغيرة في الكلام</h3><p>كلمات صغيرة ليس لها قاعدة، لكن الدنماركيين يستعملونها في كل جملة تقريباً. إذا فهمتها صار كلامك طبيعياً مثلهم.</p></div>`;
+  return intro+list.map(x=>`<div class="kph" style="cursor:default"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div class="d" data-say="${esc(x.w.replace(/\(.*?\)|\//g,' '))}" style="cursor:pointer;color:var(--red)">${esc(x.w)} 🔊</div><div style="direction:ltr;font-size:14px;white-space:nowrap">${g==='bande'?'🌶️'.repeat(x.lv)+'<span style="opacity:.25">'+'🌶️'.repeat(5-x.lv)+'</span>':''}</div></div><div class="a" style="font-weight:800">${esc(x.ar)}</div>${g==='bande'?`<div class="n" style="color:${x.lv>=4?'#c62828':'var(--et)'}">${esc(RUDE[x.lv])}</div>`:`<div class="n">${esc(CAS[x.lv]||'')}</div>`}<div class="a" style="margin-top:6px">✅ <b>متى:</b> ${esc(x.use)}</div>${x.avoid&&x.avoid!=='—'?`<div class="a">❌ <b>متى لا:</b> ${esc(x.avoid)}</div>`:''}${x.ex.map(e=>`<div class="d" data-say="${esc(e[0])}" style="cursor:pointer;font-size:16px;margin-top:6px">▸ ${esc(e[0])}</div><div class="a" style="color:var(--mut)">${esc(e[1])}</div>`).join('')}</div>`).join('');
+}
+function rK(){
+  const id=sub.kf||(KFUN[0]&&KFUN[0].id); const f=KFUN.find(x=>x.id===id)||KFUN[0]; if(!f) return '';
+  const kid=sub.kf||(KFUN[0]&&KFUN[0].id); const SPEC=[['dont','🚫 Sig / sig ikke','قل ولا تقل'],['fyld','💬 Småord','كلمات الكلام'],['bande','🌶️ Bandeord','الشتائم والتوكيد']];
+  let s=head('Sådan siger man','كيف تقول الأشياء بأدب — مرتّبة من المباشر إلى الرسمي')+chipsHtml(SPEC.concat(KFUN.map(x=>[x.id,x.em+' '+x.da,x.ar])),kid,'kf');
+  if(SPEC.some(z=>z[0]===kid)) return s+rSpecial(kid);
+  s+=`<div class="sec info"><h3><span class="da">${esc(f.em+' '+f.da)}</span> ${esc(f.ar)}</h3>${f.tip?`<p>💡 ${esc(f.tip)}</p>`:''}<p class="pxa" style="margin:6px 0 0">عدد الدوائر الحمراء = درجة الاحترام: دائرة واحدة = مباشر، خمس دوائر = رسمي جداً.</p></div>`;
+  const items=f.items.slice().sort((a,b)=>a.lv-b.lv); let last=0;
+  items.forEach((x,i)=>{ if(x.lv!==last){ last=x.lv; s+=`<div class="klv"><span class="kmeter">${[1,2,3,4,5].map(k=>`<i class="${k<=x.lv?'on':''}"></i>`).join('')}</span><span class="da" style="font-family:'Red Hat Display',sans-serif;color:var(--red)">${KLV[x.lv]}</span> · ${KLVA[x.lv]}</div>`; }
+    s+=`<button class="kph" data-say="${esc(x.d.replace(/…/g,''))}"><div class="d">${esc(x.d)}</div><div class="a">${esc(x.a)}</div>${x.n?`<div class="n">👉 ${esc(x.n)}</div>`:''}</button>`; });
+  return s;
+}
+
 /* ===== Lyt ===== */
 let le=null, lecount=0, lpitch=[], LPOOL=null;
 function lpool(){ if(LPOOL) return LPOOL; if(!dpool) dpool=buildPool(); const extra=LS_LIST.map(x=>({da:x.d,ar:x.a})); const seen=new Set(); LPOOL=[]; dpool.concat(extra).forEach(o=>{ if(seen.has(o.da)) return; seen.add(o.da); const n=o.da.split(/\s+/).length; LPOOL.push({da:o.da,ar:o.ar,lvl:n<=6?'let':n<=11?'mellem':'svaer'}); }); return LPOOL; }
@@ -17169,7 +18745,7 @@ function onClick(e){
   const t=e.target;
   if(view==='xL'){ const sb0=t.closest('[data-sub]'); if(sb0){ sub[sb0.dataset.sub]=sb0.dataset.v; if(sb0.dataset.sub==='lm'){ lopen=null; lq=null; le=null; } if(sb0.dataset.sub==='el') le=null; if(sb0.dataset.sub==='ll') lopen=null; render(); return; } if(lClick(t)) return; }
   const sb=t.closest('[data-sub]'); if(sb){ sub[sb.dataset.sub]=sb.dataset.v; if(sb.dataset.sub==='tm'||sb.dataset.sub==='tr') tq=null; if(sb.dataset.sub==='dl') dq=null; if(sb.dataset.sub==='og'||sb.dataset.sub==='om') oq=null; if(sb.dataset.sub==='em') popen=null; if(sb.dataset.sub==='slv'||sb.dataset.sub==='sct') dlg=null; render(); return; }
-  const sy=t.closest('[data-say]'); if(sy && !t.closest('button,select,input,textarea,label')){ speak([{t:sy.dataset.say, rate: sy.dataset.slow?.7:.85, el:sy}]); return; }
+  const sy=t.closest('[data-say]'); if(sy && (sy.classList.contains('kph') || !t.closest('button,select,input,textarea,label'))){ speak([{t:sy.dataset.say, rate: sy.dataset.slow?.7:.85, el:sy}]); return; }
   const dg=t.closest('[data-dlg]'); if(dg){ dlg=DIALOGS.find(d=>d.id===dg.dataset.dlg); render(); scrollTo(0,0); return; }
   const li=t.closest('.msg'); if(li && dlg){ const i=+li.dataset.li; if(li.classList.contains('hideda')){ li.classList.remove('hideda'); } const l=dlg.lines[i]; speak([{t:l.d,rate:slow?.7:.95,pitch:pitchFor(dlg,l.who),el:li}]); return; }
   const po=t.closest('[data-popen]'); if(po){ popen=+po.dataset.popen; render(); scrollTo(0,0); return; }
@@ -17265,6 +18841,32 @@ h2.cat .cat-ar{font-size:15px;color:var(--mut);font-weight:600}
 .c.ul .ex .da{font-weight:700;font-size:18px;line-height:1.6}
 .c.ul .ex .da+*{font-size:13px;color:var(--mut)}
 </style>
+<style>
+/* ---- home v3 + performance ---- */
+.bar,#px .rate{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--bg)!important}
+.c{content-visibility:auto;contain-intrinsic-size:auto 360px}
+#px .pcard,#px .kph,#px .lcard,#px .msg{content-visibility:auto;contain-intrinsic-size:auto 120px}
+.seg.kind{display:block!important}
+.hgrp{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px 12px 14px;margin:0 0 14px;box-shadow:0 1px 2px rgba(60,10,20,.05),0 8px 24px rgba(60,10,20,.06)}
+.hgh{display:flex;align-items:baseline;gap:8px;padding:2px 4px 10px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.hgh .hgi{font-size:20px;align-self:center}
+.hgh b{font:800 17px/1 "Red Hat Display",sans-serif;color:var(--red);direction:ltr}
+.hgh small{color:var(--mut);font-size:13px;font-weight:600}
+.hgg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(min-width:700px){.hgg{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}}
+.seg.kind .hgg button{flex:none!important;width:100%;min-height:96px;border-radius:18px;background:light-dark(#fff,#1b1517)!important;border:1px solid var(--line);box-shadow:none;padding:12px 4px 10px!important}
+.seg.kind .hgg button .ic{width:44px;height:44px;border-radius:14px;font-size:22px;background:linear-gradient(140deg,light-dark(#fff0f2,#3a2227),light-dark(#fde1e5,#2c1a1e));margin-bottom:6px}
+.seg.kind .hgg button .da{font-size:14px}
+.seg.kind .hgg button .lb{font-size:11.5px}
+.seg.kind .hgg button[aria-pressed=true]{border:1.5px solid color-mix(in srgb,var(--red) 55%,var(--line))!important;box-shadow:none!important}
+.seg.kind .hgg button[aria-pressed=true] .da{color:var(--red)!important}
+.seg.kind .hgg button[aria-pressed=true] .lb{color:var(--mut)!important}
+.seg.kind .hgg button[aria-pressed=true] .ic{background:linear-gradient(140deg,light-dark(#fff0f2,#3a2227),light-dark(#fde1e5,#2c1a1e))!important}
+.seg.kind .hgg button:active{transform:scale(.95);background:light-dark(#fff3f4,#241a1d)!important}
+header .wrap{padding-block:18px}
+header h1{font-size:28px}
+.tabs .wrap{padding-block:16px 30px}
+</style>
 <button id="totop" aria-label="إلى الأعلى">↑</button>
 <style>
 body:not(.sect) main,body:not(.sect) .bar,body:not(.sect) #rd,body:not(.sect) #px,body:not(.sect) section.tip{display:none!important}
@@ -17288,9 +18890,16 @@ const bar=document.createElement('div'); bar.id='secbar'; bar.innerHTML='<div cl
 const hdr=document.querySelector('header'); hdr.parentNode.insertBefore(bar,hdr.nextSibling);
 function show(b){ bar.querySelector('.ic').textContent=(b.querySelector('.ic')||{}).textContent||''; bar.querySelector('b').textContent=(b.querySelector('.da')||{}).textContent||''; bar.querySelector('small').textContent=(b.querySelector('.lb')||{}).textContent||''; }
 function home(push){ document.body.classList.remove('sect'); try{speechSynthesis.cancel();}catch(e){} scrollTo(0,0); }
-k.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; show(b); if(!document.body.classList.contains('sect')){ document.body.classList.add('sect'); try{ history.pushState({sect:1},''); }catch(_){} } setTimeout(()=>scrollTo(0,0),30); });
+k.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; show(b); if(!document.body.classList.contains('sect')){ document.body.classList.add('sect'); try{ history.pushState({sect:1},''); }catch(_){} } scrollTo(0,0); });
 document.getElementById('secback').addEventListener('click',()=>{ if(history.state&&history.state.sect){ history.back(); } else home(); });
 addEventListener('popstate',()=>{ if(document.body.classList.contains('sect')) home(); });
+function group(){ if(k.dataset.grouped) return; k.dataset.grouped='1';
+  const G=[['📚','Ordforråd','المفردات',['kN','kA','kAP','kV','kP','kU','kF']],['🎧','Udtale og lytning','النطق والاستماع',['kL','xL','xO']],['💬','Tale og kommunikation','الكلام والتواصل',['xS','xK']],['📖','Grammatik og tekster','القواعد والنصوص',['kG','kR']],['🏆','Øvelser og prøve','التمارين والامتحان',['kS','xD','xT','xE']]];
+  const used=new Set();
+  G.forEach(([ic,da,ar,ids])=>{ const sec=document.createElement('div'); sec.className='hgrp'; sec.innerHTML=`<div class="hgh"><span class="hgi">${ic}</span><b>${da}</b><small>${ar}</small></div><div class="hgg"></div>`; const gg=sec.querySelector('.hgg'); ids.forEach(id=>{ const b=document.getElementById(id); if(b){ gg.appendChild(b); used.add(id); } }); if(gg.children.length) k.appendChild(sec); });
+  const rest=[...k.querySelectorAll(':scope > button')]; if(rest.length){ const sec=document.createElement('div'); sec.className='hgrp'; sec.innerHTML='<div class="hgh"><span class="hgi">✨</span><b>Mere</b><small>المزيد</small></div><div class="hgg"></div>'; rest.forEach(b=>sec.querySelector('.hgg').appendChild(b)); k.appendChild(sec); }
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',()=>setTimeout(group,0)); else setTimeout(group,0);
 })();</script>
 <script>addEventListener('scroll',()=>{const b=document.getElementById('totop');if(b)b.classList.toggle('show',scrollY>500)},{passive:true});addEventListener('click',e=>{if(e.target.id==='totop')scrollTo({top:0,behavior:'smooth'})});</script>
 </body>
