@@ -6,7 +6,7 @@
   "scope": "./dansk",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#C8102E",
+  "theme_color": "#FFFFFF",
   "lang": "ar",
   "icons": [
     {"src": "icon-dansk.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},

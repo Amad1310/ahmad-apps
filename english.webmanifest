@@ -6,7 +6,7 @@
   "scope": "./english",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#1F3A93",
+  "theme_color": "#FFFFFF",
   "lang": "ar",
   "icons": [
     {"src": "icon-english.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
