@@ -1,0 +1,25 @@
+{
+  "id": "./matematik.html",
+  "name": "Matematik A",
+  "short_name": "Matematik",
+  "start_url": "./matematik.html",
+  "scope": "./matematik",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#173b9c",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "icon-matematik.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-matematik.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
